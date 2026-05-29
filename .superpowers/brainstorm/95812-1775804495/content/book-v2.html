@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JJT — Book Hero v2</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0c0c0c;
+  color: #F5EFE3;
+  font-family: Georgia, ui-serif, serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* prevent page scroll, we handle it */
+  height: 100vh;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(20px, 5%, 60px);
+  transition: background 0.6s cubic-bezier(0.22,1,0.36,1),
+              box-shadow 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.nav.solid {
+  background: #F5EFE3;
+  box-shadow: 0 1px 0 rgba(26,26,26,0.08);
+}
+.nav-logo img {
+  height: 34px; width: auto; object-fit: contain;
+  transition: filter 0.5s ease;
+}
+.nav.solid .nav-logo img { filter: none; }
+.nav:not(.solid) .nav-logo img { filter: brightness(0) invert(1) opacity(0.85); }
+.nav-links {
+  display: flex; align-items: center; gap: 32px; list-style: none;
+}
+.nav-links a {
+  font-family: system-ui, sans-serif; font-size: 10.5px;
+  letter-spacing: 0.17em; text-transform: uppercase; text-decoration: none;
+  transition: color 0.3s;
+}
+.nav.solid .nav-links a { color: #777; }
+.nav:not(.solid) .nav-links a { color: rgba(245,239,227,0.45); }
+.nav-links a:hover { color: #893C3B !important; }
+.nav-cta {
+  background: #893C3B !important; color: #F5EFE3 !important;
+  padding: 9px 20px; letter-spacing: 0.15em !important;
+  transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.88; }
+.nav:not(.solid) .nav-cta { background: #CBA763 !important; color: #1a1a1a !important; }
+
+/* ── AMBIENT GLOW (behind book) ── */
+.ambient {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(137,60,59,0.12) 0%, transparent 70%);
+  transition: opacity 1s ease;
+}
+
+/* ── BOOK STAGE ── */
+.stage {
+  width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+}
+
+/* ── BOOK CONTAINER ── */
+.book-wrap {
+  position: relative;
+  /* perspective set via JS to stay centered */
+  perspective: 1600px;
+  perspective-origin: center center;
+  width: min(86vw, 1000px);
+  height: min(72vh, 620px);
+}
+
+/* ── BOOK SHADOW on surface ── */
+.book-shadow {
+  position: absolute;
+  bottom: -40px; left: 5%; right: 5%; height: 50px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.55) 0%, transparent 70%);
+  filter: blur(8px);
+  transform: scaleY(0.5);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+/* ── PAGE STACK EDGE (spine illusion) ── */
+.page-stack {
+  position: absolute; top: 3px; bottom: 3px; left: -4px; width: 8px;
+  background: linear-gradient(90deg,
+    rgba(200,190,175,0.6) 0%,
+    rgba(220,210,196,0.8) 40%,
+    rgba(200,190,175,0.5) 100%
+  );
+  z-index: 0;
+  border-radius: 1px 0 0 1px;
+}
+
+/* ── SPREAD ── */
+.spread {
+  position: absolute; inset: 0;
+  display: flex;
+  border-radius: 1px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.08),
+    0 30px 80px rgba(0,0,0,0.7),
+    0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* ── PAGES ── */
+.pg {
+  flex: 1; height: 100%;
+  padding: clamp(28px,4.5%,50px) clamp(24px,4%,46px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden; position: relative;
+}
+.pg-l {
+  background: #F5EFE3;
+  background-image: repeating-linear-gradient(
+    transparent, transparent 27px,
+    rgba(26,26,26,0.042) 27px, rgba(26,26,26,0.042) 28px
+  );
+  background-position: 0 54px;
+  border-right: 4px solid #893C3B;
+}
+.pg-r {
+  background: #EDE5D5;
+  background-image: repeating-linear-gradient(
+    transparent, transparent 27px,
+    rgba(26,26,26,0.034) 27px, rgba(26,26,26,0.034) 28px
+  );
+  background-position: 0 54px;
+}
+/* gutter inner shadow */
+.pg-l::after {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0; width: 28px;
+  background: linear-gradient(to left, rgba(0,0,0,0.06), transparent);
+  pointer-events: none;
+}
+.pg-r::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0; width: 28px;
+  background: linear-gradient(to right, rgba(0,0,0,0.05), transparent);
+  pointer-events: none;
+}
+
+/* watermark / chapter bg */
+.wm {
+  position: absolute; bottom: -10px; right: -8px;
+  font-size: clamp(90px,16vw,155px); font-weight: 900;
+  color: rgba(137,60,59,0.045); line-height: 1;
+  pointer-events: none; user-select: none;
+}
+.ch-bg {
+  position: absolute; top: 10px; right: 12px;
+  font-size: clamp(65px,11vw,100px); font-weight: 900;
+  color: rgba(137,60,59,0.05); line-height: 1;
+  pointer-events: none; user-select: none;
+}
+.pg-num {
+  font-family: ui-monospace, monospace; font-size: 10px;
+  font-style: italic; color: #c0b8a8; letter-spacing: 0.05em;
+}
+
+/* ── LEFT PAGE ── */
+.eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-family: system-ui, sans-serif; font-size: clamp(7.5px,0.85vw,9.5px);
+  letter-spacing: 0.3em; text-transform: uppercase; color: #893C3B;
+  margin-bottom: clamp(8px,1.5vw,14px);
+}
+.eyebrow::before {
+  content: ''; display: inline-block;
+  width: 26px; height: 1px; background: #893C3B; flex-shrink: 0;
+}
+.pg-logo {
+  height: clamp(24px,3.5%,38px); width: auto; object-fit: contain;
+  margin-bottom: clamp(6px,1.2vw,12px); opacity: 0.85;
+}
+.hero-h1 {
+  font-size: clamp(26px,4.2vw,52px); font-weight: 900;
+  color: #1a1a1a; line-height: 1.03; letter-spacing: -0.04em;
+  margin-bottom: clamp(10px,1.8vw,18px);
+}
+.hero-h1 .accent { color: #893C3B; }
+.hero-body {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10.5px,1.1vw,12.5px); line-height: 1.78; color: #666;
+  max-width: 300px; margin-bottom: clamp(12px,2.2vw,20px);
+}
+.hero-body::first-letter {
+  font-size: 3em; font-weight: 900; color: #893C3B;
+  float: left; line-height: 0.72; margin-right: 5px; margin-top: 7px;
+}
+.cta-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.btn-main {
+  background: #893C3B; color: #F5EFE3;
+  font-family: system-ui, sans-serif; font-size: clamp(7.5px,0.85vw,9.5px);
+  font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: clamp(8px,1.1vw,11px) clamp(14px,1.8vw,18px);
+  text-decoration: none; white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.btn-main:hover { opacity: 0.85; }
+.btn-ghost {
+  font-family: system-ui, sans-serif; font-size: clamp(7.5px,0.85vw,9.5px);
+  color: #893C3B; text-decoration: underline; letter-spacing: 0.12em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.mode-pills { display: flex; gap: 5px; }
+.pill {
+  font-family: system-ui, sans-serif; font-size: clamp(6.5px,0.75vw,8.5px);
+  letter-spacing: 0.18em; text-transform: uppercase; padding: 3px 9px; border: 1px solid;
+}
+.pill.on { background: #893C3B; border-color: #893C3B; color: #fff; }
+.pill.off { border-color: rgba(26,26,26,0.18); color: #bbb; }
+
+/* ── RIGHT PAGE ── */
+.vision {
+  font-size: clamp(13px,1.8vw,18px); line-height: 1.45; color: #1a1a1a;
+  margin-bottom: clamp(12px,2vw,20px);
+}
+.vision strong { color: #893C3B; }
+.blk { padding-left: 13px; border-left: 2px solid; margin-bottom: clamp(9px,1.6vw,16px); }
+.blk-lbl {
+  font-family: ui-monospace, monospace; font-size: clamp(7px,0.72vw,8.5px);
+  letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 3px;
+}
+.blk-txt {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10px,1vw,11.5px); line-height: 1.7; color: #777;
+}
+.langs { display: flex; flex-wrap: wrap; gap: 4px; }
+.lang {
+  font-family: system-ui, sans-serif; font-size: clamp(8px,0.85vw,10px);
+  padding: clamp(3px,0.4vw,4px) clamp(8px,1vw,11px);
+  border: 1px solid rgba(26,26,26,0.14); color: #aaa;
+}
+.lang.hi { color: #893C3B; border-color: rgba(137,60,59,0.2); }
+
+/* ── COVER FLIP ── */
+.cover-flip {
+  position: absolute; inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: grab;
+  z-index: 20;
+}
+.cover-flip:active { cursor: grabbing; }
+
+.cover-front, .cover-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* FRONT */
+.cover-front {
+  background: linear-gradient(162deg,
+    #a84f4e 0%, #893C3B 30%, #6b2c2c 62%, #4a1818 100%
+  );
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+  box-shadow: inset -6px 0 20px rgba(0,0,0,0.3);
+}
+.cover-spine {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 22px;
+  background: linear-gradient(90deg, #110202 0%, #2e0a0a 55%, #521c1c 100%);
+  box-shadow: inset -5px 0 12px rgba(0,0,0,0.4);
+}
+/* big faint JJT behind everything */
+.cover-wm {
+  position: absolute; font-weight: 900;
+  font-size: min(44vw, 440px);
+  color: rgba(203,167,99,0.035); line-height: 1;
+  letter-spacing: -0.06em; pointer-events: none; user-select: none;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.cover-inner {
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(7px,1.3vw,13px); position: relative;
+  padding: 0 40px;
+}
+.cover-logo {
+  height: clamp(54px,7.5vw,90px); width: auto; object-fit: contain;
+  filter: brightness(0) invert(1) sepia(0.4) saturate(0.35) brightness(0.9);
+  opacity: 0.84;
+}
+.cover-name {
+  font-size: clamp(44px,7.5vw,84px); font-weight: 900;
+  color: #CBA763; letter-spacing: 0.16em; line-height: 1;
+}
+.cover-rule { width: 60px; height: 1px; background: rgba(203,167,99,0.28); }
+.cover-sub {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(8.5px,1vw,11px);
+  color: rgba(203,167,99,0.58); letter-spacing: 0.34em;
+  text-transform: uppercase; text-align: center; line-height: 1.75;
+}
+.cover-foot {
+  position: absolute; bottom: clamp(16px,2.5%,26px);
+  font-family: system-ui, sans-serif; font-size: 8.5px;
+  color: rgba(203,167,99,0.22); letter-spacing: 0.24em; text-transform: uppercase;
+}
+
+/* Dynamic curl shadow on front face — updated via JS */
+.front-curl {
+  position: absolute; inset: 0; pointer-events: none;
+  background: transparent;
+}
+
+/* BACK of cover (cream, lined) */
+.cover-back {
+  background: #EDE5D5;
+  background-image: repeating-linear-gradient(
+    transparent, transparent 27px,
+    rgba(26,26,26,0.034) 27px, rgba(26,26,26,0.034) 28px
+  );
+  background-position: 0 54px;
+  transform: rotateY(180deg);
+}
+
+/* Cast shadow from cover onto spread */
+.cast-shadow {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 120px;
+  background: linear-gradient(to right, rgba(0,0,0,0.28), transparent);
+  pointer-events: none; z-index: 10;
+  opacity: 0;
+  transform-origin: left;
+}
+
+/* Corner drag hint */
+.corner-hint {
+  position: absolute; bottom: 0; right: 0;
+  width: 52px; height: 52px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 5;
+}
+.corner-hint::before {
+  content: '';
+  position: absolute; bottom: 0; right: 0;
+  border-style: solid;
+  border-width: 0 0 52px 52px;
+  border-color: transparent transparent rgba(203,167,99,0.18) transparent;
+  transition: border-color 0.2s;
+}
+.corner-hint:hover::before { border-color: transparent transparent rgba(203,167,99,0.38) transparent; }
+.corner-hint::after {
+  content: '↗';
+  position: absolute; bottom: 6px; right: 8px;
+  font-size: 11px; color: rgba(203,167,99,0.5);
+  font-family: system-ui, sans-serif;
+  animation: cornerPulse 2.2s ease-in-out infinite;
+}
+@keyframes cornerPulse { 0%,100%{opacity:0.3;} 60%{opacity:0.9;} }
+
+/* ── PROGRESS INDICATOR ── */
+.progress-bar {
+  position: absolute; bottom: -24px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 10px; align-items: center;
+}
+.pdot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(203,167,99,0.18);
+  border: 1px solid rgba(203,167,99,0.28);
+  transition: background 0.4s, transform 0.4s;
+  cursor: pointer;
+}
+.pdot.active {
+  background: #CBA763;
+  transform: scale(1.3);
+}
+
+/* ── SCROLL CUE ── */
+.scroll-cue {
+  position: absolute; bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  font-family: system-ui, sans-serif; font-size: 8.5px;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: rgba(245,239,227,0.28);
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 5;
+}
+.cue-line {
+  width: 1px; height: 30px;
+  background: linear-gradient(to bottom, transparent, rgba(203,167,99,0.45));
+  animation: cuePulse 2s ease-in-out infinite;
+}
+@keyframes cuePulse { 0%,100%{opacity:0.3;transform:scaleY(0.7);} 50%{opacity:1;transform:scaleY(1);} }
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo"><img src="logo.jpg" alt="JJT" /></a>
+  <ul class="nav-links">
+    <li><a href="#"><span style="font-family:ui-monospace,monospace;font-size:9px;color:#CBA763;letter-spacing:0.15em">Ch.I</span> &nbsp;Subjects</a></li>
+    <li><a href="#"><span style="font-family:ui-monospace,monospace;font-size:9px;color:#CBA763;letter-spacing:0.15em">Ch.II</span> &nbsp;Our Tutors</a></li>
+    <li><a href="#"><span style="font-family:ui-monospace,monospace;font-size:9px;color:#CBA763;letter-spacing:0.15em">Ch.III</span> &nbsp;About</a></li>
+    <li><a href="#" class="nav-cta">Enroll →</a></li>
+  </ul>
+</nav>
+
+<!-- STAGE -->
+<div class="stage">
+  <div class="book-wrap" id="bookWrap">
+
+    <div class="book-shadow" id="bookShadow"></div>
+    <div class="page-stack"></div>
+
+    <!-- SPREAD (always behind) -->
+    <div class="spread">
+      <div class="pg pg-l">
+        <div class="wm">JJ</div>
+        <div>
+          <div class="eyebrow">JJ Tutorial Singapore</div>
+          <img src="logo.jpg" class="pg-logo" alt="" />
+          <h1 class="hero-h1">
+            Unlocking<br>
+            <span class="accent">Abilities.</span><br>
+            Maximising<br>
+            Potential.
+          </h1>
+          <p class="hero-body">Singapore's tuition centre built around educators who genuinely care. Not an app, not an algorithm — real tutors with empathy and expertise.</p>
+          <div class="cta-row">
+            <a href="#" class="btn-main">Begin Your Journey</a>
+            <a href="#" class="btn-ghost">Meet Our Tutors →</a>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(26,26,26,0.08);padding-top:10px">
+          <span class="pg-num">i</span>
+          <div class="mode-pills">
+            <span class="pill on">In-Person</span>
+            <span class="pill off">Online</span>
+          </div>
+        </div>
+      </div>
+      <div class="pg pg-r">
+        <div class="ch-bg">I</div>
+        <div>
+          <p class="vision">Every partner and tutee,<br><strong>our pride and talent.</strong></p>
+          <div class="blk" style="border-color:#CBA763">
+            <div class="blk-lbl" style="color:#CBA763">Our Mission</div>
+            <div class="blk-txt">Developing professionals with future-ready skills and knowledge. Equipping youths with well-rounded education and mentorship.</div>
+          </div>
+          <div class="blk" style="border-color:#893C3B">
+            <div class="blk-lbl" style="color:#893C3B">Our Motto</div>
+            <div class="blk-txt" style="font-style:italic">Unlocking Abilities, Maximising Potential.</div>
+          </div>
+          <div class="langs">
+            <span class="lang hi">English</span>
+            <span class="lang hi">中文</span>
+            <span class="lang">தமிழ்</span>
+            <span class="lang">Bahasa</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(26,26,26,0.08);padding-top:10px">
+          <span style="font-family:system-ui;font-size:9.5px;color:#c0b8a8">Unlocking Abilities · Maximising Potential</span>
+          <span class="pg-num">ii</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cast shadow from flipping cover -->
+    <div class="cast-shadow" id="castShadow"></div>
+
+    <!-- COVER -->
+    <div class="cover-flip" id="cover">
+      <div class="cover-front">
+        <div class="cover-spine"></div>
+        <div class="cover-wm">JJT</div>
+        <div class="cover-inner">
+          <img src="logo.jpg" class="cover-logo" alt="JJT Logo" />
+          <div class="cover-name">JJT</div>
+          <div class="cover-rule"></div>
+          <div class="cover-sub">JJ Tutorial Singapore<br>Unlocking Abilities</div>
+        </div>
+        <div class="cover-foot">Maximising Potential · Singapore</div>
+        <div class="front-curl" id="frontCurl"></div>
+        <div class="corner-hint" id="cornerHint"></div>
+      </div>
+      <div class="cover-back"></div>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="progress-bar">
+      <div class="pdot active" id="pd0" onclick="snapTo(0)"></div>
+      <div class="pdot" id="pd1" onclick="snapTo(1)"></div>
+    </div>
+
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="scroll-cue" id="scrollCue">
+    <div class="cue-line"></div>
+    scroll or drag
+  </div>
+</div>
+
+<script>
+const cover      = document.getElementById('cover');
+const frontCurl  = document.getElementById('frontCurl');
+const castShadow = document.getElementById('castShadow');
+const nav        = document.getElementById('nav');
+const ambient    = document.getElementById('ambient');
+const scrollCue  = document.getElementById('scrollCue');
+const bookShadow = document.getElementById('bookShadow');
+const pd0 = document.getElementById('pd0');
+const pd1 = document.getElementById('pd1');
+
+// ── State ──
+let current  = 0;      // current angle 0 → -180
+let target   = 0;
+let raf      = null;
+let progress = 0;      // 0 = closed, 1 = open
+
+// ── Easing ──
+function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+
+function lerpAngle(a, b, t) {
+  // smooth exponential decay lerp — feels much more physical
+  return a + (b - a) * 0.072;
+}
+
+function applyVisuals(p) {
+  // p: 0 = cover closed, 1 = cover fully open (back face showing)
+
+  // ── Curl shadow on front face ──
+  const theta = p * Math.PI; // 0 → π
+  const fold  = Math.sin(theta);          // peaks at 90°
+  const edgeL = p < 0.5 ? (p * 2) : 0;   // darkens on right edge as it lifts
+  const edgeR = p >= 0.5 ? ((p-0.5)*2) : 0; // lightens on left edge as it swings away
+
+  frontCurl.style.background = `
+    linear-gradient(to left,
+      rgba(0,0,0,${0.32 * fold * Math.max(edgeL, 0.1)}) 0%,
+      rgba(0,0,0,${0.12 * fold}) 30%,
+      transparent 65%
+    )
+  `;
+
+  // ── Cast shadow onto spread beneath ──
+  const castOpacity = fold * 0.75;
+  castShadow.style.opacity  = castOpacity;
+  castShadow.style.width    = `${60 + 80 * Math.max(0, 0.5 - Math.abs(p - 0.5))}px`;
+
+  // ── Book ambient glow ──
+  const glow = 0.08 + 0.06 * (1 - p);
+  ambient.style.background = `radial-gradient(ellipse 60% 50% at 50% 50%, rgba(137,60,59,${glow}) 0%, transparent 70%)`;
+
+  // ── Nav ──
+  nav.classList.toggle('solid', p > 0.85);
+
+  // ── Scroll cue ──
+  scrollCue.style.opacity = p < 0.08 ? '1' : '0';
+
+  // ── Book shadow ──
+  bookShadow.style.opacity = 0.6 + 0.3 * p;
+
+  // ── Progress dots ──
+  pd0.classList.toggle('active', p < 0.5);
+  pd1.classList.toggle('active', p >= 0.5);
+}
+
+function setAngle(angle) {
+  angle = Math.max(-180, Math.min(0, angle));
+  current = angle;
+  progress = Math.abs(angle) / 180;
+  cover.style.transform = `rotateY(${angle}deg)`;
+  applyVisuals(progress);
+}
+
+function tick() {
+  const diff = target - current;
+  if (Math.abs(diff) > 0.08) {
+    setAngle(current + diff * 0.072);
+    raf = requestAnimationFrame(tick);
+  } else {
+    setAngle(target);
+    raf = null;
+  }
+}
+
+function startAnim() {
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+
+function snapTo(page) {
+  target = page === 0 ? 0 : -180;
+  startAnim();
+}
+
+// ── Scroll (wheel) ──
+let wheelAccum = 0;
+window.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  // Accumulate and drive target directly — feels smooth
+  const delta = e.deltaY * 0.0018;
+  wheelAccum += delta;
+  wheelAccum = Math.max(0, Math.min(1, wheelAccum));
+  target = -180 * wheelAccum;
+  startAnim();
+}, { passive: false });
+
+// ── Drag ──
+let dragging  = false;
+let dragStartX = 0;
+let dragStartAngle = 0;
+
+cover.addEventListener('mousedown', e => {
+  dragging = true;
+  dragStartX = e.clientX;
+  dragStartAngle = current;
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+});
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const w = cover.offsetWidth;
+  const dx = e.clientX - dragStartX;
+  const delta = (dx / w) * -180;
+  const a = Math.max(-180, Math.min(0, dragStartAngle + delta));
+  setAngle(a);
+  target = a;
+});
+window.addEventListener('mouseup', e => {
+  if (!dragging) return;
+  dragging = false;
+  // snap to nearest page
+  const p = Math.abs(current) / 180;
+  target = p > 0.5 ? -180 : 0;
+  wheelAccum = p > 0.5 ? 1 : 0;
+  startAnim();
+});
+
+// Touch support
+cover.addEventListener('touchstart', e => {
+  dragging = true;
+  dragStartX = e.touches[0].clientX;
+  dragStartAngle = current;
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+}, { passive: true });
+window.addEventListener('touchmove', e => {
+  if (!dragging) return;
+  const w = cover.offsetWidth;
+  const dx = e.touches[0].clientX - dragStartX;
+  const delta = (dx / w) * -180;
+  const a = Math.max(-180, Math.min(0, dragStartAngle + delta));
+  setAngle(a);
+  target = a;
+}, { passive: true });
+window.addEventListener('touchend', () => {
+  if (!dragging) return;
+  dragging = false;
+  const p = Math.abs(current) / 180;
+  target = p > 0.5 ? -180 : 0;
+  wheelAccum = p > 0.5 ? 1 : 0;
+  startAnim();
+});
+
+// Corner click
+document.getElementById('cornerHint').addEventListener('click', e => {
+  e.stopPropagation(); snapTo(1);
+});
+
+// Initial state
+setAngle(0);
+</script>
+</body>
+</html>

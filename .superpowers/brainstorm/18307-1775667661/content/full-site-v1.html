@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JJT — Full Site Mockup</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --maroon: #893C3B;
+  --gold: #CBA763;
+  --cream: #F5EFE3;
+  --cream-alt: #EDE5D5;
+  --ink: #1a1a1a;
+  --muted: #555;
+  --subtle: #999;
+  --border: rgba(26,26,26,0.09);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Georgia, ui-serif, serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px,5%,60px);
+  transition: background 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+}
+nav.solid {
+  background: var(--cream);
+  box-shadow: 0 1px 0 var(--border);
+}
+nav.over-book {
+  background: transparent;
+  box-shadow: none;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  transition: filter 0.4s;
+}
+nav.over-book .nav-logo img { filter: brightness(0) invert(1); }
+.nav-wordmark {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--maroon);
+  transition: color 0.4s;
+}
+nav.over-book .nav-wordmark { color: var(--gold); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--maroon); }
+nav.over-book .nav-links a { color: rgba(245,239,227,0.6); }
+nav.over-book .nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--maroon);
+  color: var(--cream) !important;
+  padding: 8px 18px;
+  font-size: 10px !important;
+  letter-spacing: 0.18em !important;
+  transition: background 0.3s;
+}
+nav.over-book .nav-cta { background: var(--gold); color: var(--ink) !important; }
+
+/* ═══════════════════════════════════════
+   ABOVE-BOOK INTRO
+═══════════════════════════════════════ */
+.intro-strip {
+  padding-top: 60px; /* nav height */
+  background: var(--cream);
+  text-align: center;
+  padding-bottom: 0;
+  position: relative;
+  z-index: 2;
+}
+.intro-inner {
+  padding: 60px 20px 48px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.intro-eyebrow {
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.intro-heading {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.intro-heading .accent { color: var(--maroon); }
+.intro-sub {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(13px, 1.4vw, 15px);
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+.scroll-cue {
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.arrow-anim {
+  width: 1px; height: 36px;
+  background: linear-gradient(to bottom, transparent, var(--maroon));
+  animation: arrowPulse 1.8s ease-in-out infinite;
+}
+@keyframes arrowPulse {
+  0%,100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ═══════════════════════════════════════
+   BOOK SECTION — sticky scroll container
+═══════════════════════════════════════ */
+.book-scroll-container {
+  /* tall enough for snap logic — actual height will be set by JS */
+  height: 500vh;
+  position: relative;
+  background: #0f0f0f;
+}
+.book-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+/* Fade book section in/out based on scroll */
+.book-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.1s;
+}
+.book-fade.top { background: linear-gradient(to bottom, var(--cream) 0%, transparent 100%); top: 0; height: 120px; }
+.book-fade.bot { background: linear-gradient(to top, var(--cream) 0%, transparent 100%); bottom: 0; height: 120px; }
+
+/* ── Stage ── */
+.stage {
+  width: min(90vw, 1080px);
+  height: min(78vh, 660px);
+  position: relative;
+}
+
+/* ── Cover ── */
+.cover {
+  position: absolute; inset: 0;
+  background: linear-gradient(155deg, #9e4848 0%, #893C3B 35%, #6b2c2c 65%, #481515 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 8px 24px rgba(0,0,0,0.4);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.cover.active { opacity: 1; pointer-events: all; }
+.cover-spine {
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 20px;
+  background: linear-gradient(90deg, #150303 0%, #3a1010 70%, #5a2020 100%);
+  box-shadow: inset -3px 0 8px rgba(0,0,0,0.3);
+}
+.cover-wm {
+  position: absolute;
+  font-size: min(38vw, 380px);
+  font-weight: 900;
+  color: rgba(203,167,99,0.04);
+  line-height: 1; letter-spacing: -0.06em;
+  pointer-events: none; user-select: none;
+}
+.cover-logo {
+  width: clamp(60px, 8vw, 96px); height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1) sepia(0.5) saturate(0.5);
+  opacity: 0.7;
+  margin-bottom: 20px;
+  position: relative;
+}
+.cover-title {
+  font-size: clamp(60px, 10vw, 110px);
+  font-weight: 900; color: var(--gold);
+  letter-spacing: 0.14em; line-height: 1;
+  position: relative;
+}
+.cover-divider {
+  width: 80px; height: 1px;
+  background: rgba(203,167,99,0.3);
+  margin: 14px 0;
+  position: relative;
+}
+.cover-sub {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10px,1.2vw,13px);
+  color: rgba(203,167,99,0.6);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.8;
+  position: relative;
+}
+.cover-foot {
+  position: absolute; bottom: 28px;
+  font-family: system-ui, sans-serif;
+  font-size: 10px; color: rgba(203,167,99,0.28);
+  letter-spacing: 0.22em; text-transform: uppercase;
+}
+
+/* ── Page Spread ── */
+.spread {
+  position: absolute; inset: 0;
+  display: flex;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.45), 0 8px 24px rgba(0,0,0,0.3);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.spread.active { opacity: 1; pointer-events: all; }
+
+.page-l {
+  flex: 1; height: 100%;
+  background: var(--cream);
+  background-image: repeating-linear-gradient(transparent,transparent 27px,rgba(26,26,26,0.045) 27px,rgba(26,26,26,0.045) 28px);
+  background-position: 0 56px;
+  border-right: 5px solid var(--maroon);
+  padding: clamp(32px,5%,60px) clamp(28px,4.5%,56px);
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.page-r {
+  flex: 1; height: 100%;
+  background: var(--cream-alt);
+  background-image: repeating-linear-gradient(transparent,transparent 27px,rgba(26,26,26,0.04) 27px,rgba(26,26,26,0.04) 28px);
+  background-position: 0 56px;
+  padding: clamp(32px,5%,60px) clamp(28px,4.5%,56px);
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+
+/* Page furniture */
+.pg { position: absolute; bottom: 20px; font-family: Georgia,serif; font-size: 11px; color: #bbb; font-style: italic; }
+.pg.l { left: clamp(28px,4.5%,56px); }
+.pg.r { right: clamp(28px,4.5%,56px); }
+.wm {
+  position: absolute; bottom: -8px; right: -8px;
+  font-size: clamp(110px,17vw,180px); font-weight: 900;
+  color: rgba(137,60,59,0.045); line-height: 1;
+  pointer-events: none; user-select: none;
+}
+.ch-bg-num {
+  position: absolute; top: 12px; right: 16px;
+  font-size: clamp(72px,13vw,130px); font-weight: 900;
+  color: rgba(137,60,59,0.055); line-height: 1;
+  pointer-events: none; user-select: none; font-family: Georgia,serif;
+}
+
+/* Typography */
+.eyebrow {
+  font-family: system-ui,sans-serif;
+  font-size: clamp(9px,0.9vw,11px);
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--maroon);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.eyebrow::before { content:''; display:inline-block; width:28px;height:1px;background:var(--maroon); }
+.h1-hero {
+  font-size: clamp(36px,5.5vw,66px);
+  font-weight: 900; color: var(--ink);
+  line-height: 1.04; letter-spacing: -0.04em;
+  margin-bottom: 20px; flex-shrink: 0;
+}
+.h1-hero .accent { color: var(--maroon); }
+.body-copy {
+  font-family: system-ui,sans-serif;
+  font-size: clamp(12px,1.25vw,14px);
+  line-height: 1.8; color: var(--muted);
+  margin-bottom: 28px; max-width: 360px;
+}
+.body-copy::first-letter {
+  font-size: 3em; font-weight: 900; color: var(--maroon);
+  float: left; line-height: 0.72; margin-right: 5px; margin-top: 8px;
+  font-family: Georgia,serif;
+}
+.cta-row { display:flex; gap:14px; align-items:center; margin-bottom:18px; }
+.btn-p {
+  background: var(--maroon); color: var(--cream);
+  font-family: system-ui,sans-serif;
+  font-size: clamp(9px,0.95vw,11px); font-weight:600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 12px 22px; white-space: nowrap; cursor: pointer;
+}
+.btn-g {
+  font-family: system-ui,sans-serif;
+  font-size: clamp(9px,0.95vw,11px);
+  color: var(--maroon); text-decoration: underline;
+  letter-spacing: 0.12em; white-space: nowrap;
+}
+.pills { display:flex; gap:6px; }
+.pill {
+  font-family: system-ui,sans-serif;
+  font-size: clamp(8px,0.82vw,10px);
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid rgba(26,26,26,0.18); color: var(--subtle);
+}
+.pill.on { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+
+.blk-label {
+  font-family: system-ui,sans-serif;
+  font-size: clamp(8px,0.82vw,10px);
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 7px;
+}
+.vision-txt {
+  font-size: clamp(17px,2.3vw,24px);
+  color: var(--ink); line-height: 1.4;
+}
+.vision-txt strong { color: var(--maroon); }
+.bar-block {
+  padding-left: 14px;
+  border-left: 3px solid var(--gold);
+}
+.bar-block.red { border-left-color: var(--maroon); }
+.sm-txt {
+  font-family: system-ui,sans-serif;
+  font-size: clamp(11px,1.15vw,13px);
+  line-height: 1.8; color: var(--muted);
+}
+.sm-txt.italic { font-style:italic; font-family: Georgia,serif; }
+.lang-row { display:flex; flex-wrap:wrap; gap:6px; }
+.lang-tag {
+  font-family: system-ui,sans-serif;
+  font-size: clamp(9px,0.88vw,11px);
+  padding: 4px 10px;
+  border: 1px solid rgba(26,26,26,0.13);
+  color: var(--maroon);
+}
+.lang-tag.m { color: var(--subtle); }
+
+.ch-label {
+  font-family: system-ui,sans-serif;
+  font-size: clamp(8px,0.82vw,10px);
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px;
+}
+.ch-title {
+  font-size: clamp(38px,5.8vw,66px);
+  font-weight: 900; color: var(--ink);
+  line-height: 1.04; letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+.gold-rule { width:40px; height:2px; background:var(--gold); margin-bottom:22px; }
+.big-q {
+  font-size: clamp(17px,2.2vw,23px);
+  color: var(--ink); line-height: 1.55;
+}
+.big-q em { color: var(--maroon); font-style:normal; }
+
+.subj-tbl { width:100%; border-collapse:collapse; }
+.subj-tbl tr { border-bottom:1px solid rgba(26,26,26,0.08); }
+.subj-tbl tr:last-child { border-bottom:none; }
+.subj-tbl td {
+  padding: clamp(6px,1vh,10px) 0;
+  font-family: system-ui,sans-serif;
+  font-size: clamp(11px,1.2vw,13px);
+  color: var(--ink);
+}
+.subj-tbl td:first-child {
+  color: var(--gold); font-family: Georgia,serif;
+  font-style: italic; font-size: clamp(11px,1.2vw,13px);
+  width:30px;
+}
+.subj-tbl td:last-child { text-align:right; color:var(--maroon); font-size:11px; }
+
+/* ── Nav Dots ── */
+.ndots {
+  position: fixed; right:24px; top:50%;
+  transform: translateY(-50%);
+  display:flex; flex-direction:column; gap:13px;
+  align-items:center; z-index:300;
+  opacity:0; transition:opacity 0.4s;
+  pointer-events:none;
+}
+.ndots.visible { opacity:1; pointer-events:all; }
+.nd {
+  width:7px; height:7px; border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  cursor:pointer; transition:all 0.25s;
+  position:relative;
+}
+.nd:hover { background:rgba(255,255,255,0.5); }
+.nd.on { background:#fff; width:9px; height:9px; }
+.nd-tip {
+  position:absolute; right:18px; top:50%;
+  transform:translateY(-50%);
+  white-space:nowrap;
+  font-family:system-ui,sans-serif;
+  font-size:10px; color:#fff;
+  background:rgba(0,0,0,0.5);
+  padding: 3px 8px;
+  border-radius:2px;
+  letter-spacing:0.08em;
+  opacity:0; pointer-events:none; transition:opacity 0.2s;
+}
+.nd:hover .nd-tip { opacity:1; }
+
+/* ═══════════════════════════════════════
+   BELOW-BOOK SECTIONS (normal scroll)
+═══════════════════════════════════════ */
+.section-below {
+  background: var(--cream);
+  position: relative; z-index: 2;
+}
+
+/* Marquee */
+.marquee-strip {
+  background: var(--maroon);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-inner {
+  display: inline-flex; gap: 0;
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-item {
+  font-family: system-ui,sans-serif;
+  font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(245,239,227,0.75);
+  padding: 0 28px;
+}
+.marquee-dot { color: var(--gold); padding: 0; }
+
+/* Section header */
+.sec-header {
+  padding: clamp(56px,8vh,88px) clamp(24px,6%,80px) 0;
+  max-width: 1200px; margin: 0 auto;
+}
+.sec-num {
+  font-family: system-ui,sans-serif;
+  font-size: 10px; letter-spacing:0.25em;
+  text-transform:uppercase; color:var(--gold);
+  margin-bottom: 10px;
+}
+.sec-title {
+  font-size: clamp(30px,4.5vw,52px);
+  font-weight:900; color:var(--ink);
+  letter-spacing:-0.04em; line-height:1.07;
+}
+.sec-rule { width:40px; height:2px; background:var(--gold); margin-top:16px; }
+
+/* Tutors grid */
+.tutors-grid {
+  padding: clamp(32px,5vh,56px) clamp(24px,6%,80px) clamp(56px,8vh,88px);
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3,1fr); gap:24px;
+}
+.tutor-card {
+  background: var(--cream-alt);
+  border: 1px solid var(--border);
+  padding: clamp(20px,3%,32px);
+}
+.tc-head { display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; }
+.tc-av {
+  width:52px; height:52px; border-radius:50%;
+  background:rgba(137,60,59,0.1); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:system-ui; font-weight:700; font-size:14px; color:var(--maroon);
+}
+.tc-name { font-size:clamp(15px,1.8vw,18px); font-weight:700; color:var(--ink); margin-bottom:3px; }
+.tc-role {
+  font-family:system-ui; font-size:10px;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--subtle);
+}
+.tc-bio {
+  font-family:system-ui; font-size:clamp(12px,1.2vw,13px);
+  line-height:1.7; color:var(--muted);
+}
+.tc-live {
+  margin-top:12px;
+  display:flex; align-items:center; gap:6px;
+  font-family:system-ui; font-size:10px; color:var(--subtle);
+}
+.live-dot { width:6px;height:6px;border-radius:50%;background:var(--gold); }
+
+/* CTA section */
+.cta-section {
+  background: var(--maroon);
+  padding: clamp(64px,10vh,110px) clamp(24px,6%,80px);
+  text-align:center; position:relative; overflow:hidden;
+}
+.cta-section::before {
+  content:'JJT';
+  position:absolute; font-size:min(40vw,360px);
+  font-weight:900; color:rgba(245,239,227,0.04);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  line-height:1; pointer-events:none; letter-spacing:-0.05em;
+}
+.cta-ey {
+  font-family:system-ui; font-size:10px;
+  letter-spacing:0.3em; text-transform:uppercase;
+  color:rgba(203,167,99,0.6); margin-bottom:16px; position:relative;
+}
+.cta-h {
+  font-size:clamp(38px,6vw,72px);
+  font-weight:900; color:var(--cream);
+  letter-spacing:-0.04em; line-height:1.04;
+  margin-bottom:14px; position:relative;
+}
+.cta-sub {
+  font-family:system-ui; font-size:clamp(13px,1.4vw,15px);
+  color:rgba(245,239,227,0.5); margin-bottom:32px; position:relative;
+}
+.cta-btn {
+  display:inline-block; background:var(--gold); color:var(--ink);
+  font-family:system-ui; font-size:11px; font-weight:700;
+  letter-spacing:0.22em; text-transform:uppercase;
+  padding:16px 36px; position:relative; cursor:pointer;
+}
+
+/* Footer */
+footer {
+  background: var(--ink);
+  padding: clamp(48px,7vh,80px) clamp(24px,6%,80px);
+}
+.footer-grid {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:2fr 1fr 1fr;
+  gap:clamp(24px,4%,64px);
+}
+.f-brand { font-size:clamp(22px,3vw,30px); font-weight:900; color:var(--gold); letter-spacing:0.08em; margin-bottom:6px; }
+.f-tagline { font-family:system-ui; font-size:11px; color:#555; letter-spacing:0.1em; margin-bottom:16px; }
+.f-ml { font-size:14px; color:rgba(203,167,99,0.22); letter-spacing:0.15em; }
+.f-col-head { font-family:system-ui; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:#555; margin-bottom:14px; }
+.f-links { display:flex; flex-direction:column; gap:10px; }
+.f-link { font-family:system-ui; font-size:13px; color:#666; text-decoration:none; }
+.footer-bottom {
+  max-width:1200px; margin:40px auto 0;
+  padding-top:20px; border-top:1px solid rgba(245,239,227,0.06);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.f-copy { font-family:system-ui; font-size:11px; color:#333; }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav" class="solid">
+  <a href="#" class="nav-logo">
+    <img src="logo.jpg" alt="JJT" onerror="this.style.display='none'">
+    <span class="nav-wordmark">JJT</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Subjects</a></li>
+    <li><a href="#">Tutors</a></li>
+    <li><a href="#" class="nav-cta">Enroll →</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ INTRO STRIP ══════════ -->
+<div class="intro-strip">
+  <div class="intro-inner">
+    <div class="intro-eyebrow">JJ Tutorial Singapore</div>
+    <h1 class="intro-heading">
+      Unlocking <span class="accent">Abilities.</span><br>
+      Maximising Potential.
+    </h1>
+    <p class="intro-sub">
+      Singapore's tuition centre built around real educators — tutors with empathy, expertise, and a genuine commitment to your growth.
+    </p>
+    <div class="scroll-cue">
+      Scroll to open the book
+      <div class="arrow-anim"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BOOK SECTION ══════════ -->
+<div class="book-scroll-container" id="bookContainer">
+  <div class="book-sticky" id="bookSticky">
+    <div class="book-fade top"></div>
+    <div class="book-fade bot"></div>
+    <div class="stage" id="stage">
+
+      <!-- COVER -->
+      <div class="cover active" data-label="Cover">
+        <div class="cover-spine"></div>
+        <div class="cover-wm">JJT</div>
+        <img src="logo.jpg" class="cover-logo" alt="JJT Logo" onerror="this.style.display='none'">
+        <div class="cover-title">JJT</div>
+        <div class="cover-divider"></div>
+        <div class="cover-sub">J.J. Tutorial<br>Singapore</div>
+        <div class="cover-foot">Unlocking Abilities · Maximising Potential</div>
+      </div>
+
+      <!-- SPREAD 1: HERO -->
+      <div class="spread" data-label="Our Story">
+        <div class="page-l">
+          <div class="wm">JJ</div>
+          <div class="eyebrow">JJ Tutorial Singapore</div>
+          <div class="h1-hero">
+            Unlocking<br>
+            <span class="accent">Abilities.</span><br>
+            Maximising<br>
+            Potential.
+          </div>
+          <p class="body-copy">Singapore's tuition centre built around educators who genuinely care. Not an app, not an algorithm — real tutors, real relationships.</p>
+          <div class="cta-row">
+            <div class="btn-p">Begin Your Journey</div>
+            <div class="btn-g">Meet Our Tutors →</div>
+          </div>
+          <div class="pills">
+            <div class="pill on">In-Person</div>
+            <div class="pill">Online</div>
+          </div>
+          <div class="pg l">i</div>
+        </div>
+        <div class="page-r">
+          <div style="display:flex;flex-direction:column;gap:24px;justify-content:center;flex:1">
+            <div>
+              <div class="blk-label">Our Vision</div>
+              <div class="vision-txt">Every partner and tutee,<br><strong>our pride and talent.</strong></div>
+            </div>
+            <div class="bar-block">
+              <div class="blk-label">Our Mission</div>
+              <div class="sm-txt">Developing professionals with future-ready skills. Equipping youths with well-rounded education and mentorship.</div>
+            </div>
+            <div class="bar-block red">
+              <div class="blk-label">Our Motto</div>
+              <div class="sm-txt italic">Unlocking Abilities, Maximising Potential</div>
+            </div>
+            <div class="lang-row">
+              <span class="lang-tag">English</span>
+              <span class="lang-tag">中文</span>
+              <span class="lang-tag m">தமிழ்</span>
+              <span class="lang-tag m">Bahasa</span>
+            </div>
+          </div>
+          <div class="pg r">ii</div>
+        </div>
+      </div>
+
+      <!-- SPREAD 2: PHILOSOPHY -->
+      <div class="spread" data-label="Philosophy">
+        <div class="page-l">
+          <div class="ch-bg-num">01</div>
+          <div class="ch-label">Chapter One</div>
+          <div class="ch-title">Our<br>Philosophy</div>
+          <div class="gold-rule"></div>
+          <div class="big-q">
+            We didn't build a platform.<br>
+            We built a <em>community<br>of educators</em><br>
+            who actually show up.
+          </div>
+          <div class="pg l">iii</div>
+        </div>
+        <div class="page-r" style="justify-content:center;gap:22px">
+          <p class="sm-txt" style="font-size:clamp(12px,1.3vw,14px);line-height:1.85;color:#4a4a4a">
+            Every tutor at JJT is trained, vetted, and equipped with resources we've developed ourselves. We believe the best learning happens when a student feels understood — not processed.
+            <br><br>
+            That's why we hire for empathy first, credentials second.
+          </p>
+          <div class="bar-block" style="padding:16px 16px 16px 18px">
+            <p class="sm-txt italic" style="font-size:clamp(13px,1.5vw,16px);color:#3a3a3a;line-height:1.65">
+              "We didn't want to be another agency. We wanted to be the tutors students actually remember."
+            </p>
+          </div>
+          <div class="pg r">iv</div>
+        </div>
+      </div>
+
+      <!-- SPREAD 3: SUBJECTS -->
+      <div class="spread" data-label="Subjects">
+        <div class="page-l">
+          <div class="ch-bg-num">02</div>
+          <div class="ch-label">Chapter Two</div>
+          <div class="ch-title">What We<br>Teach</div>
+          <div class="gold-rule"></div>
+          <p class="sm-txt" style="color:#666">8 subjects. Every major level — PSLE, O-Level, and A-Level.</p>
+          <div class="pg l">v</div>
+        </div>
+        <div class="page-r">
+          <table class="subj-tbl">
+            <tbody>
+              <tr><td>i</td><td>English Language</td><td>→</td></tr>
+              <tr><td>ii</td><td>Chinese Language</td><td>→</td></tr>
+              <tr><td>iii</td><td>Elementary Mathematics</td><td>→</td></tr>
+              <tr><td>iv</td><td>Additional Mathematics</td><td>→</td></tr>
+              <tr><td>v</td><td>Physics</td><td>→</td></tr>
+              <tr><td>vi</td><td>Chemistry</td><td>→</td></tr>
+              <tr><td>vii</td><td>Combined Science</td><td>→</td></tr>
+              <tr><td>viii</td><td>History</td><td>→</td></tr>
+            </tbody>
+          </table>
+          <div class="pg r">vi</div>
+        </div>
+      </div>
+
+    </div><!-- /stage -->
+  </div><!-- /book-sticky -->
+</div><!-- /book-scroll-container -->
+
+<!-- ══════════ BELOW BOOK — NORMAL WEBSITE ══════════ -->
+<div class="section-below">
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span class="marquee-item">English</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Chinese</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Mathematics</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Physics</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Chemistry</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Combined Science</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">History</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">In-Person & Online</span><span class="marquee-dot">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">English</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Chinese</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Mathematics</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Physics</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Chemistry</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Combined Science</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">History</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">In-Person & Online</span><span class="marquee-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- TUTORS -->
+  <div class="sec-header">
+    <div class="sec-num">Chapter Three</div>
+    <div class="sec-title">Meet Our Tutors</div>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="tutors-grid">
+    <div class="tutor-card">
+      <div class="tc-head">
+        <div class="tc-av">JT</div>
+        <div><div class="tc-name">Mr. J. Tan</div><div class="tc-role">Co-Founder · TR-001</div></div>
+      </div>
+      <div class="tc-bio">A-Level Physics specialist with 8+ years of experience consistently producing top students in Singapore.</div>
+      <div class="tc-live"><span class="live-dot"></span> Live from database</div>
+    </div>
+    <div class="tutor-card">
+      <div class="tc-head">
+        <div class="tc-av">SL</div>
+        <div><div class="tc-name">Ms. S. Lim</div><div class="tc-role">Tutor · TR-002</div></div>
+      </div>
+      <div class="tc-bio">English Language specialist for O-Level and PSLE. Known for her structured approach and patient teaching style.</div>
+      <div class="tc-live"><span class="live-dot"></span> Live from database</div>
+    </div>
+    <div class="tutor-card">
+      <div class="tc-head">
+        <div class="tc-av">KW</div>
+        <div><div class="tc-name">Mr. K. Wong</div><div class="tc-role">Tutor · TR-003</div></div>
+      </div>
+      <div class="tc-bio">E-Maths and A-Maths for O-Level. Strong track record of students moving from fails to distinctions.</div>
+      <div class="tc-live"><span class="live-dot"></span> Live from database</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-ey">Get Started</div>
+    <div class="cta-h">Ready to begin?</div>
+    <div class="cta-sub">Join JJT SG — online or in person, we're here for you.</div>
+    <div class="cta-btn">Enroll via WhatsApp →</div>
+  </div>
+
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">JJT</div>
+      <div class="f-tagline">JJ Tutorial Singapore</div>
+      <div class="f-ml" style="margin-top:20px">学习 · கல்வி · Belajar</div>
+    </div>
+    <div>
+      <div class="f-col-head">Navigation</div>
+      <div class="f-links">
+        <a href="#" class="f-link">Subjects</a>
+        <a href="#" class="f-link">Our Tutors</a>
+        <a href="#" class="f-link">About JJT</a>
+        <a href="#" class="f-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-head">Get in Touch</div>
+      <div class="f-links">
+        <a href="#" class="f-link">WhatsApp Us</a>
+        <a href="#" class="f-link">Instagram</a>
+        <a href="#" class="f-link">Email</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2026 JJ Tutorial Singapore. All rights reserved.</div>
+    <div class="f-copy">Unlocking Abilities · Maximising Potential</div>
+  </div>
+</footer>
+
+<!-- NAV DOTS (visible only over book section) -->
+<div class="ndots" id="ndots"></div>
+
+<script>
+// ── BOOK STATE MACHINE ──
+const covers = document.querySelector('.cover');
+const spreads = [...document.querySelectorAll('.spread')];
+const all = [covers, ...spreads];
+const labels = ['Cover', 'Our Story', 'Philosophy', 'Subjects'];
+let current = 0;
+
+const ndots = document.getElementById('ndots');
+labels.forEach((lbl, i) => {
+  const d = document.createElement('div');
+  d.className = 'nd' + (i===0?' on':'');
+  d.innerHTML = `<span class="nd-tip">${lbl}</span>`;
+  d.onclick = () => goTo(i);
+  ndots.appendChild(d);
+});
+
+function goTo(idx) {
+  if (idx < 0 || idx >= all.length) return;
+  all[current].classList.remove('active');
+  ndots.children[current].classList.remove('on');
+  current = idx;
+  all[current].classList.add('active');
+  ndots.children[current].classList.add('on');
+}
+
+// ── SCROLL LOGIC ──
+const bookContainer = document.getElementById('bookContainer');
+const nav = document.getElementById('nav');
+
+function onScroll() {
+  const rect = bookContainer.getBoundingClientRect();
+  const winH = window.innerHeight;
+  const inBook = rect.top < winH * 0.5 && rect.bottom > winH * 0.5;
+  const containerHeight = bookContainer.offsetHeight;
+  const scrolled = -rect.top; // px scrolled into container
+  const total = containerHeight - winH;
+
+  // Nav style
+  if (inBook) {
+    nav.classList.add('over-book');
+    nav.classList.remove('solid');
+    ndots.classList.add('visible');
+  } else {
+    nav.classList.remove('over-book');
+    nav.classList.add('solid');
+    ndots.classList.remove('visible');
+  }
+
+  // Page index from scroll (4 states over the container)
+  if (scrolled > 0 && total > 0) {
+    const progress = Math.max(0, Math.min(1, scrolled / total));
+    const pageIdx = Math.round(progress * (all.length - 1));
+    if (pageIdx !== current) goTo(pageIdx);
+  } else if (scrolled <= 0) {
+    goTo(0);
+  }
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>

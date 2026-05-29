@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Tutors · JJ Tutorial Singapore</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon:  #893C3B;
+      --maroon-d:#4a1818;
+      --gold:    #CBA763;
+      --cream:   #F5EFE3;
+      --cream2:  #EDE5D5;
+      --ink:     #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px; padding: 0 clamp(24px,5vw,56px);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-bg {
+      position: absolute; inset: 0;
+      background: rgba(58,10,10,0.55);
+      backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid rgba(203,167,99,0.1);
+    }
+    .nav-logo { height: 36px; width: 36px; object-fit: contain; border-radius: 50%; position: relative; z-index: 1; }
+    .nav-links { display: flex; gap: 36px; align-items: center; position: relative; z-index: 1; }
+    .nav-links a {
+      font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(245,239,227,0.58);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-enrol {
+      background: var(--gold) !important; color: var(--ink) !important;
+      padding: 9px 22px; font-weight: 600 !important;
+    }
+    .nav-enrol:hover { opacity: 0.84; }
+
+    /* ── PAGE HEADER ─────────────────────────────── */
+    .ph {
+      position: relative; min-height: 62vh;
+      display: flex; align-items: flex-end; overflow: hidden;
+      padding: clamp(140px,18vh,200px) clamp(44px,7vw,110px) clamp(64px,9vh,108px);
+    }
+    .ph-bg { position: absolute; inset: 0; background: linear-gradient(148deg, #4a1818 0%, #2e0c0c 40%, #1a0606 100%); }
+    .ph-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 110% 90% at 18% 50%, rgba(137,60,59,0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .ph-wm {
+      position: absolute; bottom: -42px; right: clamp(20px,3vw,52px);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(180px,28vw,360px); font-weight: 900;
+      color: rgba(203,167,99,0.04); line-height: 0.9; letter-spacing: -0.05em;
+      pointer-events: none; user-select: none;
+    }
+    .ph-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 0 clamp(40px,5vw,80px);
+      align-items: end;
+      width: 100%; max-width: 1280px; margin: 0 auto;
+    }
+    .ph-crumb {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase;
+      color: rgba(203,167,99,0.5); margin-bottom: 24px;
+    }
+    .ph-crumb a { color: rgba(245,239,227,0.4); text-decoration: none; }
+    .ph-crumb a:hover { color: var(--gold); }
+    .ph-crumb-sep { color: rgba(203,167,99,0.3); }
+    .ph-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 500; letter-spacing: 0.38em;
+      text-transform: uppercase; color: rgba(203,167,99,0.46);
+      margin-bottom: clamp(22px,3.5vh,36px);
+    }
+    .ph-eyebrow::before { content: ''; width: 36px; height: 1px; background: rgba(203,167,99,0.35); flex-shrink: 0; }
+    .ph-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px,7vw,90px); font-weight: 900;
+      line-height: 1.03; letter-spacing: -0.034em; color: var(--cream);
+    }
+    .ph-h1 .gold { color: var(--gold); }
+    .ph-side {
+      max-width: 320px;
+      padding-left: clamp(32px,4vw,64px);
+      border-left: 1px solid rgba(203,167,99,0.12);
+      padding-bottom: 8px;
+    }
+    .ph-side-lbl {
+      font-size: 8.5px; letter-spacing: 0.32em; text-transform: uppercase;
+      color: rgba(203,167,99,0.46); margin-bottom: 12px;
+    }
+    .ph-side-txt { font-size: 13px; line-height: 1.78; color: rgba(245,239,227,0.5); }
+    @media (max-width: 760px) {
+      .ph-content { grid-template-columns: 1fr; }
+      .ph-side { border-left: none; padding-left: 0; margin-top: 32px;
+                 border-top: 1px solid rgba(203,167,99,0.12); padding-top: 24px; }
+    }
+
+    /* ── PHILOSOPHY ──────────────────────────────── */
+    .philo {
+      max-width: 1280px; margin: 0 auto;
+      padding: clamp(72px,10vh,128px) clamp(44px,7vw,110px) clamp(48px,7vh,96px);
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: clamp(40px,6vw,96px);
+      align-items: start;
+    }
+    @media (max-width: 880px) { .philo { grid-template-columns: 1fr; gap: 36px; } }
+    .philo-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.38em;
+      text-transform: uppercase; color: var(--maroon);
+      margin-bottom: 22px;
+    }
+    .philo-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--maroon); flex-shrink: 0; }
+    .philo-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px,4.4vw,52px); font-weight: 900;
+      line-height: 1.05; letter-spacing: -0.032em; color: var(--ink);
+    }
+    .philo-h2 .a { color: var(--maroon); }
+    .philo-body {
+      font-size: 14.5px; line-height: 1.86; color: #555;
+    }
+    .philo-body p + p { margin-top: 16px; }
+    .philo-body strong { color: var(--ink); font-weight: 600; }
+    .philo-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      margin-top: 36px; border-top: 1px solid rgba(26,26,26,0.1);
+    }
+    .philo-stat { padding: 22px 16px 0 0; }
+    .philo-stat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px,3.2vw,40px); font-weight: 900;
+      color: var(--maroon); line-height: 1; letter-spacing: -0.02em;
+    }
+    .philo-stat-l {
+      font-size: 8.5px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: #888; margin-top: 8px;
+    }
+
+    /* ── FEATURED TUTOR ──────────────────────────── */
+    .feat-wrap { background: var(--cream2); }
+    .feat {
+      max-width: 1280px; margin: 0 auto;
+      padding: clamp(72px,10vh,128px) clamp(44px,7vw,110px);
+      display: grid; grid-template-columns: 0.85fr 1fr;
+      gap: clamp(40px,6vw,80px);
+      align-items: center;
+    }
+    @media (max-width: 880px) { .feat { grid-template-columns: 1fr; } }
+    .feat-portrait {
+      position: relative; aspect-ratio: 4/5;
+      background: linear-gradient(148deg, #4a1818 0%, #2a0c0c 100%);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .feat-photo {
+      position: absolute; inset: 0; z-index: 0;
+      width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+      opacity: 1; filter: none;
+    }
+    .feat-portrait::before {
+      content: '';
+      position: absolute; inset: 14px;
+      border: 1px solid rgba(203,167,99,0.22);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .feat-portrait::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: repeating-linear-gradient(45deg,
+        rgba(203,167,99,0.04) 0 1px, transparent 1px 14px);
+      pointer-events: none;
+    }
+    .feat-portrait.has-photo::after {
+      background: transparent;
+    }
+    .feat-mono {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(120px,18vw,220px); font-weight: 900;
+      color: var(--gold); line-height: 1; letter-spacing: -0.04em;
+      position: relative; z-index: 1;
+    }
+    .feat-tag {
+      position: absolute; top: 28px; left: 28px;
+      font-size: 8.5px; letter-spacing: 0.32em; text-transform: uppercase;
+      color: rgba(203,167,99,0.6); z-index: 2;
+    }
+    .feat-cap {
+      position: absolute; bottom: 28px; left: 28px; right: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 8.5px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: rgba(203,167,99,0.42); z-index: 2;
+    }
+    .feat-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.38em;
+      text-transform: uppercase; color: var(--maroon);
+      margin-bottom: 22px;
+    }
+    .feat-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--maroon); flex-shrink: 0; }
+    .feat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px,5vw,62px); font-weight: 900;
+      line-height: 1.02; letter-spacing: -0.032em; color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .feat-role {
+      font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--maroon); font-weight: 600; margin-bottom: 28px;
+    }
+    .feat-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: clamp(16px,1.7vw,21px);
+      line-height: 1.55; color: #333;
+      padding: 18px 0 18px 22px; border-left: 2px solid var(--gold);
+      margin-bottom: 28px;
+    }
+    .feat-bio { font-size: 13.5px; line-height: 1.82; color: #666; margin-bottom: 28px; }
+    .feat-creds {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(26,26,26,0.1);
+      padding-top: 22px;
+    }
+    .feat-cred-l {
+      font-size: 8px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: #999; margin-bottom: 6px;
+    }
+    .feat-cred-v {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px; font-weight: 700; color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* ── TUTOR GRID ──────────────────────────────── */
+    .sec {
+      max-width: 1280px; margin: 0 auto;
+      padding: clamp(72px,10vh,128px) clamp(44px,7vw,110px);
+    }
+    .sec-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+      margin-bottom: clamp(40px,6vh,72px);
+      border-bottom: 1px solid rgba(26,26,26,0.1);
+      padding-bottom: 24px;
+    }
+    .sec-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.38em;
+      text-transform: uppercase; color: var(--maroon);
+      margin-bottom: 14px;
+    }
+    .sec-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--maroon); flex-shrink: 0; }
+    .sec-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px,4.4vw,56px); font-weight: 900;
+      line-height: 1.05; letter-spacing: -0.032em; color: var(--ink);
+      max-width: 720px;
+    }
+    .sec-h2 .a { color: var(--maroon); }
+    .sec-note {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 14px;
+      color: #888; max-width: 320px; line-height: 1.6;
+    }
+
+    .tutors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(20px,2.4vw,32px);
+    }
+    @media (max-width: 980px) { .tutors-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  { .tutors-grid { grid-template-columns: 1fr; } }
+
+    .tutor {
+      background: var(--cream);
+      border: 1px solid rgba(26,26,26,0.08);
+      padding: 0;
+      display: flex; flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .tutor:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(74,24,24,0.12);
+    }
+    .tutor-portrait {
+      position: relative; aspect-ratio: 4/3.4;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .tutor-photo {
+      position: absolute; inset: 0; z-index: 0;
+      width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+      opacity: 1; filter: none;
+    }
+    .tutor-portrait::before {
+      content: '';
+      position: absolute; inset: 10px;
+      border: 1px solid rgba(203,167,99,0.2);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .tutor-mono {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(64px,7vw,96px); font-weight: 900;
+      color: var(--gold); line-height: 1; letter-spacing: -0.03em;
+      position: relative; z-index: 2;
+    }
+    .tutor-portrait.has-photo .tutor-mono {
+      display: none;
+    }
+    .tutor-portrait.has-photo .tutor-tag { display: none; }
+    .tutor-tag {
+      position: absolute; top: 16px; left: 16px;
+      font-size: 7.5px; letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(203,167,99,0.6); z-index: 2;
+    }
+    .tutor-body {
+      padding: clamp(22px,2.4vw,28px);
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .tutor-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px,2vw,24px); font-weight: 900;
+      color: var(--ink); line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .tutor-role {
+      font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--maroon); font-weight: 600; margin-bottom: 16px;
+    }
+    .tutor-bio {
+      font-size: 12.5px; line-height: 1.76; color: #666;
+      margin-bottom: 20px; flex: 1;
+    }
+    .tutor-meta {
+      border-top: 1px solid rgba(26,26,26,0.08);
+      padding-top: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tutor-meta-row {
+      display: flex; justify-content: space-between; gap: 12px;
+      font-size: 9.5px; line-height: 1.4;
+    }
+    .tutor-meta-l { color: #999; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; flex-shrink: 0; }
+    .tutor-meta-v { color: var(--ink); text-align: right; font-weight: 500; }
+    .tutor-subjs { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; justify-content: flex-end; }
+    .tutor-subj {
+      font-size: 7.5px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 3px 8px; border: 1px solid rgba(137,60,59,0.22);
+      color: var(--maroon);
+    }
+
+    /* ── PAGINATION ──────────────────────────────── */
+    .pager {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+      margin-top: clamp(40px,6vh,72px);
+      padding-top: 28px;
+      border-top: 1px solid rgba(26,26,26,0.1);
+    }
+    .pager-meta {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 13px; color: #888;
+    }
+    .pager-meta b {
+      font-style: normal; font-weight: 900;
+      color: var(--ink); font-size: 15px;
+    }
+    .pager-ctrls { display: flex; align-items: center; gap: 6px; }
+    .pager-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--maroon);
+      background: transparent;
+      border: 1px solid rgba(137,60,59,0.28);
+      padding: 12px 22px; cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+    .pager-btn:hover:not(:disabled) {
+      background: var(--maroon); color: var(--cream);
+      border-color: var(--maroon);
+    }
+    .pager-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+    .pager-dots { display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+    .pager-dot {
+      width: 32px; height: 32px;
+      background: transparent;
+      border: 1px solid rgba(137,60,59,0.22);
+      font-family: 'Playfair Display', serif;
+      font-size: 12px; font-weight: 700; color: var(--maroon);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pager-dot:hover { background: rgba(137,60,59,0.08); }
+    .pager-dot.on {
+      background: var(--maroon); color: var(--cream);
+      border-color: var(--maroon);
+    }
+    .tutor[hidden] { display: none; }
+
+    /* color variants for tutor portraits */
+    .pt-1 { background: linear-gradient(148deg, #4a1818 0%, #2a0c0c 100%); }
+    .pt-2 { background: linear-gradient(148deg, #2e2e2e 0%, #0f0f0f 100%); }
+    .pt-3 { background: linear-gradient(148deg, #1d3a2c 0%, #0c1d16 100%); }
+    .pt-4 { background: linear-gradient(148deg, #3a2e1d 0%, #1d160c 100%); }
+    .pt-5 { background: linear-gradient(148deg, #4a1818 0%, #893C3B 100%); }
+    .pt-6 { background: linear-gradient(148deg, #232a3a 0%, #0c1018 100%); }
+    .pt-7 { background: linear-gradient(148deg, #3a1d2e 0%, #1d0c16 100%); }
+    .pt-8 { background: linear-gradient(148deg, #2c3a1d 0%, #16200c 100%); }
+    .pt-9 { background: linear-gradient(148deg, #1d2a3a 0%, #0c1320 100%); }
+    .tutor-portrait::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: repeating-linear-gradient(45deg, rgba(203,167,99,0.04) 0 1px, transparent 1px 12px);
+      pointer-events: none;
+    }
+    .tutor-portrait.has-photo::after {
+      background: transparent;
+    }
+
+    /* ── READY ───────────────────────────────────── */
+    .ready {
+      position: relative; min-height: 88vh;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .ready-bg { position: absolute; inset: 0; background: linear-gradient(148deg, #4a1818 0%, #2e0c0c 40%, #1a0606 100%); }
+    .ready-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 110% 90% at 82% 50%, rgba(137,60,59,0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .ready-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 0 clamp(40px,5vw,80px);
+      align-items: center; width: 100%; max-width: 1280px;
+      padding: clamp(88px,12vh,140px) clamp(44px,7vw,110px);
+    }
+    .ready-left { display: flex; flex-direction: column; align-items: flex-start; }
+    .ready-right {
+      display: flex; flex-direction: column;
+      border-left: 1px solid rgba(203,167,99,0.12);
+      padding-left: clamp(32px,4vw,64px);
+    }
+    .ready-step {
+      padding: clamp(16px,2.4vh,24px) 0;
+      border-bottom: 1px solid rgba(203,167,99,0.1);
+      width: 280px; max-width: 36vw;
+    }
+    .ready-step:last-child { border-bottom: none; }
+    .ready-step-n {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px,2.4vw,32px); font-weight: 900;
+      color: var(--gold); line-height: 1; display: block;
+    }
+    .ready-step-l {
+      font-size: 8.5px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: rgba(245,239,227,0.32); display: block; margin-top: 6px;
+    }
+    .ready-step-d { font-size: 12px; line-height: 1.6; color: rgba(245,239,227,0.46); margin-top: 8px; }
+    .ready-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 500; letter-spacing: 0.38em;
+      text-transform: uppercase; color: rgba(203,167,99,0.46);
+      margin-bottom: clamp(22px,3.5vh,36px);
+    }
+    .ready-eyebrow::before { content: ''; width: 36px; height: 1px; background: rgba(203,167,99,0.35); flex-shrink: 0; }
+    .ready-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px,6vw,78px); font-weight: 900;
+      line-height: 1.03; letter-spacing: -0.034em; color: var(--cream);
+      margin-bottom: clamp(10px,1.5vh,18px);
+    }
+    .ready-h2 .gold { color: var(--gold); }
+    .ready-rule { width: 56px; height: 1px; background: rgba(203,167,99,0.22); margin: clamp(20px,3vh,32px) 0; }
+    .ready-sub {
+      font-size: clamp(13px,1.35vw,16px); line-height: 1.78;
+      color: rgba(245,239,227,0.4); max-width: 440px;
+      margin-bottom: clamp(36px,5vh,56px);
+    }
+    .ready-btns { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .rbtn-p {
+      background: var(--gold); color: var(--ink);
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+      padding: 15px 36px; text-decoration: none;
+      transition: opacity 0.2s, transform 0.18s;
+    }
+    .rbtn-p:hover { opacity: 0.84; transform: translateY(-2px); }
+    .rbtn-g {
+      font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(245,239,227,0.36); text-decoration: underline;
+      text-underline-offset: 4px; transition: color 0.2s;
+    }
+    .rbtn-g:hover { color: rgba(245,239,227,0.68); }
+    @media (max-width: 880px) {
+      .ready-content { grid-template-columns: 1fr; gap: 56px 0; }
+      .ready-right { border-left: none; border-top: 1px solid rgba(203,167,99,0.12); padding-left: 0; padding-top: 32px; }
+      .ready-step { width: 100%; max-width: none; }
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer { background: #0d0b0a; color: var(--cream); }
+    .ft-grid {
+      padding: clamp(52px,7vw,90px) clamp(40px,7vw,82px) clamp(36px,4vw,54px);
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 52px;
+    }
+    @media (max-width: 760px) { .ft-grid { grid-template-columns: 1fr; gap: 36px; } }
+    .ft-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .ft-logo {
+      height: 52px; width: 52px; object-fit: contain; border-radius: 50%;
+      background: rgba(245,239,227,0.04);
+      padding: 3px; border: 1px solid rgba(203,167,99,0.18);
+    }
+    .ft-brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .ft-brand-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--cream); letter-spacing: -0.01em; line-height: 1; }
+    .ft-brand-loc { font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    .ft-tag { font-size: 11px; line-height: 1.8; color: rgba(245,239,227,0.25); }
+    .ft-lbl { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+    .ft-a { display: block; font-size: 12px; margin-bottom: 11px; color: rgba(245,239,227,0.34); text-decoration: none; transition: color 0.2s; }
+    .ft-a:hover { color: var(--gold); }
+    .ft-bot {
+      padding: 20px clamp(40px,7vw,82px);
+      border-top: 1px solid rgba(245,239,227,0.044);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .ft-copy { font-size: 10px; color: rgba(245,239,227,0.17); }
+    .ft-langs { font-size: 13px; letter-spacing: 0.15em; color: rgba(245,239,227,0.09); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ══════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-bg"></div>
+    <a href="JJ Tutorial Landing Page.html" style="position:relative;z-index:1;"><img src="jjtutorial_logo.jpg" alt="JJT" class="nav-logo"></a>
+    <div class="nav-links">
+      <a href="Subjects.html">Subjects</a>
+      <a href="Tutors.html" class="active">Our Tutors</a>
+      <a href="JJ Tutorial Landing Page.html#book-section">About</a>
+      <a href="https://wa.me/" target="_blank" class="nav-enrol">Enrol →</a>
+    </div>
+  </nav>
+
+  <!-- ═══════ PAGE HEADER ═══════════════════════════ -->
+  <header class="ph">
+    <div class="ph-bg"></div>
+    <div class="ph-vignette" aria-hidden="true"></div>
+    <span class="ph-wm" aria-hidden="true">Tutors</span>
+
+    <div class="ph-content">
+      <div>
+        <nav class="ph-crumb" aria-label="Breadcrumb">
+          <a href="JJ Tutorial Landing Page.html">Home</a>
+          <span class="ph-crumb-sep">/</span>
+          <span>Our Tutors</span>
+        </nav>
+        <p class="ph-eyebrow">Chapter II · The People</p>
+        <h1 class="ph-h1">
+          Real Tutors.<br>
+          <span class="gold">Real Care.</span>
+        </h1>
+      </div>
+      <aside class="ph-side">
+        <p class="ph-side-lbl">In Brief</p>
+        <p class="ph-side-txt">
+          Every JJT tutor is trained, vetted and equipped with our own resources.
+          We hire for empathy first, credentials second — both are non-negotiable.
+        </p>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ═══════ PHILOSOPHY ════════════════════════════ -->
+  <section class="philo">
+    <div>
+      <p class="philo-eyebrow">Our Pedagogy</p>
+      <h2 class="philo-h2">Hired for<br><span class="a">empathy</span> first.</h2>
+    </div>
+    <div>
+      <div class="philo-body">
+        <p>Every tutor at JJT is a graduate of NUS, NTU, SMU, or an overseas equivalent — and every one of them sits a structured interview, a teaching demo, and a six-week probation before stepping into a classroom of ours.</p>
+        <p>But credentials only tell us they can do the work. What we hire for, finally, is whether they can <strong>see the student in front of them</strong> — listen, diagnose, and adapt. Tutors who can't do that don't stay.</p>
+      </div>
+      <div class="philo-stats">
+        <div class="philo-stat">
+          <div class="philo-stat-n" data-tutor-count>18+</div>
+          <div class="philo-stat-l">Active Tutors</div>
+        </div>
+        <div class="philo-stat">
+          <div class="philo-stat-n">100%</div>
+          <div class="philo-stat-l">Graduate Educators</div>
+        </div>
+        <div class="philo-stat">
+          <div class="philo-stat-n">6wk</div>
+          <div class="philo-stat-l">Probation Period</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FEATURED TUTOR ════════════════════════ -->
+  <div class="feat-wrap">
+    <section class="feat" data-live-featured-tutor>
+      <div class="feat-portrait pt-1">
+        <span class="feat-tag">Co-Founder</span>
+        <span class="feat-mono">JS</span>
+        <div class="feat-cap">
+          <span>Lead Tutor · 2021–</span>
+          <span>NUS</span>
+        </div>
+      </div>
+      <div>
+        <p class="feat-eyebrow">Founder Spotlight</p>
+        <h2 class="feat-name">Junior Suwarno</h2>
+        <p class="feat-role">Co-Founder · Chinese Language &amp; Mathematics</p>
+        <blockquote class="feat-quote">
+          From MOE classrooms to the JJT floor, Junior turns messy gaps into clear,
+          repeatable breakthroughs — part teacher, part diagnostician, part calm in
+          the exam storm.
+        </blockquote>
+        <p class="feat-bio">
+          Active since 2021, Junior anchors JJT's teaching culture: precise Math
+          diagnosis, sharp Chinese coaching, and the kind of patient follow-through
+          that keeps students moving after confidence has cracked.
+        </p>
+        <div class="feat-creds">
+          <div>
+            <div class="feat-cred-l">Education</div>
+            <div class="feat-cred-v">Bachelor's Degree<br>NUS · Chinese Studies</div>
+          </div>
+          <div>
+            <div class="feat-cred-l">Teaching</div>
+            <div class="feat-cred-v">370+ est. lessons<br>Since 2021</div>
+          </div>
+          <div>
+            <div class="feat-cred-l">Subjects</div>
+            <div class="feat-cred-v">Mathematics<br>Chinese Language</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════ TUTORS GRID ══════════════════════════ -->
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <p class="sec-eyebrow">The Faculty</p>
+        <h2 class="sec-h2">Meet the<br><span class="a">whole team.</span></h2>
+      </div>
+      <p class="sec-note"><span data-tutor-count-plain>18</span> specialists. One standard of care. Browse by subject or message us for a match.</p>
+    </div>
+
+    <div class="tutors-grid" data-live-tutors>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-2">
+          <span class="tutor-tag">Senior Tutor</span>
+          <span class="tutor-mono">SR</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Sarah R.</h3>
+          <p class="tutor-role">English &amp; Literature</p>
+          <p class="tutor-bio">Cambridge English Literature graduate, now in her seventh year of teaching. Known for the marginalia she leaves on essays — students keep them.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.A. Eng Lit, Cambridge</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">7 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">English</span>
+              <span class="tutor-subj">Literature</span>
+              <span class="tutor-subj">GP</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-3">
+          <span class="tutor-tag">Subject Specialist</span>
+          <span class="tutor-mono">TK</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Tan Keng</h3>
+          <p class="tutor-role">Physics &amp; Chemistry</p>
+          <p class="tutor-bio">NTU Physics graduate with a Masters in Materials Science. Famously patient with first-principles confusion — and ruthless on careless arithmetic.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">M.Sc Materials, NTU</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">5 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Physics</span>
+              <span class="tutor-subj">Chemistry</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-4">
+          <span class="tutor-tag">Senior Tutor</span>
+          <span class="tutor-mono">LW</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Lim Wei</h3>
+          <p class="tutor-role">Mathematics</p>
+          <p class="tutor-bio">NUS Applied Math, ex-MOE teacher. Built our internal H2 Maths workbook — students sit it before sitting their school paper.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Sc Applied Math, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">9 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Pri · Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Math</span>
+              <span class="tutor-subj">A-Math</span>
+              <span class="tutor-subj">H2 Math</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-5">
+          <span class="tutor-tag">Mother Tongue Lead</span>
+          <span class="tutor-mono">CH</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Chen Hui · 陈慧</h3>
+          <p class="tutor-role">Chinese · Higher Chinese</p>
+          <p class="tutor-bio">NTU Chinese Studies graduate. Native bilingual, taught at a top SAP school for four years before joining JJT. Leads our 口试 prep cohort.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.A. Chinese, NTU</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">6 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Pri · Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">华文</span>
+              <span class="tutor-subj">高级华文</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-6">
+          <span class="tutor-tag">Subject Specialist</span>
+          <span class="tutor-mono">AN</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Aaron N.</h3>
+          <p class="tutor-role">Biology</p>
+          <p class="tutor-bio">SMU Biology &amp; Biochemistry, then a year teaching in a JC. Specialises in diagram-heavy answers and the molecular biology students dread.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Sc Biology, SMU</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">4 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Biology</span>
+              <span class="tutor-subj">Combined Sci</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-7">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">PL</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Priya L.</h3>
+          <p class="tutor-role">English &amp; GP</p>
+          <p class="tutor-bio">First-class honours in English from NUS. Writes for an arts journal on the side, which is exactly the kind of habit you want in your essay tutor.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.A. English, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">3 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Pri · Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">English</span>
+              <span class="tutor-subj">GP</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-8">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">MK</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Marcus K.</h3>
+          <p class="tutor-role">Computer Science</p>
+          <p class="tutor-bio">NUS Computer Science with industry stints at two startups. Reviews student code line by line — bad variable names included.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Comp CS, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">3 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Computing</span>
+              <span class="tutor-subj">H2 Comp</span>
+              <span class="tutor-subj">Python</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-9">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">RY</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Rachel Y.</h3>
+          <p class="tutor-role">Chemistry</p>
+          <p class="tutor-bio">NTU Chemistry, currently pursuing a PhD in organic synthesis. Gets organic chemistry to click — even for students who'd given up.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Sc Chemistry, NTU</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">4 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Chemistry</span>
+              <span class="tutor-subj">Organic</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-3">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">DH</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Daniel H.</h3>
+          <p class="tutor-role">Mathematics</p>
+          <p class="tutor-bio">Maths Olympiad alum, now in his second year at JJT. The tutor we send when a student is afraid of being wrong out loud.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Sc Math, NUS (in prog.)</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">2 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Pri · Sec</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Math</span>
+              <span class="tutor-subj">A-Math</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-4">
+          <span class="tutor-tag">Subject Specialist</span>
+          <span class="tutor-mono">ML</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Mei Lin Q.</h3>
+          <p class="tutor-role">Geography</p>
+          <p class="tutor-bio">NUS Geography with fieldwork credits in Southeast Asia. Loves a good case study — and turns them into the structured answers examiners want to see.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Soc.Sci Geog, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">5 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Geography</span>
+              <span class="tutor-subj">Humanities</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-2">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">JT</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Joshua T.</h3>
+          <p class="tutor-role">History</p>
+          <p class="tutor-bio">SMU History &amp; Politics. Trains students to read sources with suspicion and to write essays that argue, rather than essays that simply describe.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.A. History, SMU</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">4 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">History</span>
+              <span class="tutor-subj">Social Studies</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-6">
+          <span class="tutor-tag">Senior Tutor</span>
+          <span class="tutor-mono">WO</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Wendy O.</h3>
+          <p class="tutor-role">Economics</p>
+          <p class="tutor-bio">NUS Economics, ex-RI tutor. Drills evaluation explicitly so it stops being the invisible mark band students leave on the table.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">M.Sc Econ, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">8 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">H1 Econ</span>
+              <span class="tutor-subj">H2 Econ</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-7">
+          <span class="tutor-tag">Artist-Educator</span>
+          <span class="tutor-mono">EC</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Eunice C.</h3>
+          <p class="tutor-role">Art &amp; Design</p>
+          <p class="tutor-bio">NAFA Fine Arts and a practising painter exhibited locally. Mentors sketchbook development, coursework portfolios and the written component few students enjoy.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.F.A. Fine Arts, NAFA</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">5 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Art</span>
+              <span class="tutor-subj">Portfolio</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-8">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">HB</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Hakim B.</h3>
+          <p class="tutor-role">Physics</p>
+          <p class="tutor-bio">NTU Engineering Physics, now coaching JC H2 students in mechanics and electromagnetism. Builds intuition first, then the maths to back it up.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Eng Phys, NTU</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">3 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Physics</span>
+              <span class="tutor-subj">H2 Physics</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-9">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">SM</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Sophia M.</h3>
+          <p class="tutor-role">Biology</p>
+          <p class="tutor-bio">NUS Life Sciences, currently a researcher at A*STAR. Brings real-lab context into syllabus content — and an obsession with neat diagram labelling.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Sc Life Sci, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">3 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Biology</span>
+              <span class="tutor-subj">H2 Bio</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-5">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">KL</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Kenji L.</h3>
+          <p class="tutor-role">Computer Science</p>
+          <p class="tutor-bio">NUS Computing with an interest in competitive programming. Teaches algorithmic thinking before syntax — students leave knowing why their code works.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.Comp CS, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">2 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Computing</span>
+              <span class="tutor-subj">Python</span>
+              <span class="tutor-subj">Algorithms</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-1">
+          <span class="tutor-tag">Tutor</span>
+          <span class="tutor-mono">AS</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Anika S.</h3>
+          <p class="tutor-role">English Literature</p>
+          <p class="tutor-bio">NUS English Lit with a postgrad in Comparative Literature. Specialist in unseen poetry — the paper most students panic over and most tutors avoid.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">M.A. Comp Lit, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">5 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">Literature</span>
+              <span class="tutor-subj">English</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="tutor-portrait pt-4">
+          <span class="tutor-tag">Mother Tongue Tutor</span>
+          <span class="tutor-mono">BH</span>
+        </div>
+        <div class="tutor-body">
+          <h3 class="tutor-name">Bernard H. · 黄</h3>
+          <p class="tutor-role">Higher Chinese</p>
+          <p class="tutor-bio">NUS Chinese Studies, native speaker and former MOE relief teacher. Specialises in 口试 and the 议论文 essay band most students plateau on.</p>
+          <div class="tutor-meta">
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Degree</span><span class="tutor-meta-v">B.A. Chinese, NUS</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Teaching</span><span class="tutor-meta-v">4 years</span></div>
+            <div class="tutor-meta-row"><span class="tutor-meta-l">Levels</span><span class="tutor-meta-v">Sec · JC</span></div>
+            <div class="tutor-subjs">
+              <span class="tutor-subj">高级华文</span>
+              <span class="tutor-subj">H1 Chinese</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <nav class="pager" id="tutorPager" aria-label="Tutors pagination">
+      <p class="pager-meta">
+        Showing <b id="pageRange">1 – 6</b> of <b id="pageTotal">18</b> tutors
+      </p>
+      <div class="pager-ctrls">
+        <button class="pager-btn" id="prevPage" type="button" aria-label="Previous page">← Prev</button>
+        <div class="pager-dots" id="pageDots" role="tablist"></div>
+        <button class="pager-btn" id="nextPage" type="button" aria-label="Next page">Next →</button>
+      </div>
+    </nav>
+  </section>
+
+  <!-- ═══════ READY ═══════════════════════════════ -->
+  <section class="ready">
+    <div class="ready-bg"></div>
+    <div class="ready-vignette" aria-hidden="true"></div>
+
+    <div class="ready-content">
+      <div class="ready-left">
+        <p class="ready-eyebrow">Begin Your Journey</p>
+        <h2 class="ready-h2">
+          Met someone<br>
+          you like?<br>
+          <span class="gold">Book them<br>this week.</span>
+        </h2>
+        <div class="ready-rule" aria-hidden="true"></div>
+        <p class="ready-sub">
+          Message us with the tutor's name, your child's level and subject —
+          we'll set up a trial lesson within a few days.
+        </p>
+        <div class="ready-btns">
+          <a href="https://wa.me/" target="_blank" class="rbtn-p">Enrol via WhatsApp →</a>
+          <a href="Subjects.html" class="rbtn-g">Browse subjects ↗</a>
+        </div>
+      </div>
+
+      <div class="ready-right">
+        <div class="ready-step">
+          <span class="ready-step-n">01</span>
+          <span class="ready-step-l">Reach Out</span>
+          <p class="ready-step-d">Message us with your child's level and subject.</p>
+        </div>
+        <div class="ready-step">
+          <span class="ready-step-n">02</span>
+          <span class="ready-step-l">Get Matched</span>
+          <p class="ready-step-d">We pair you with a tutor who fits in personality and pedagogy.</p>
+        </div>
+        <div class="ready-step">
+          <span class="ready-step-n">03</span>
+          <span class="ready-step-l">Begin Lessons</span>
+          <p class="ready-step-d">Trial lesson within the week, in-person or online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ════════════════════════════════ -->
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand-row">
+          <img src="jjtutorial_logo.jpg" alt="JJ Tutorial" class="ft-logo">
+          <div class="ft-brand-text">
+            <div class="ft-brand-name">JJ Tutorial</div>
+            <div class="ft-brand-loc">Singapore</div>
+          </div>
+        </div>
+        <p class="ft-tag">Unlocking Abilities,<br>Maximising Potential.</p>
+      </div>
+      <div>
+        <p class="ft-lbl">Navigate</p>
+        <a href="Subjects.html" class="ft-a">Subjects</a>
+        <a href="Tutors.html" class="ft-a">Our Tutors</a>
+        <a href="JJ Tutorial Landing Page.html#book-section" class="ft-a">About Us</a>
+        <a href="https://wa.me/" target="_blank" class="ft-a">Contact</a>
+      </div>
+      <div>
+        <p class="ft-lbl">Contact</p>
+        <a href="https://wa.me/" target="_blank" class="ft-a">WhatsApp Us</a>
+        <p class="ft-lbl" style="margin-top:18px;">Follow</p>
+        <a href="#" class="ft-a">Instagram</a>
+        <a href="#" class="ft-a">LinkedIn</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© 2026 JJ Tutorial Singapore. All rights reserved.</span>
+      <span class="ft-langs">学习 · கல்வி · Belajar</span>
+    </div>
+  </footer>
+
+  <script src="public/js/live-tutors.js?v=20260529-5"></script>
+
+</body>
+</html>

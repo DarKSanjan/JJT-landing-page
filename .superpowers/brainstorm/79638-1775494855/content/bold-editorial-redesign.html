@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JJT — Bold Editorial Redesign</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F5EFE3; color: #1a1a1a; font-family: 'Georgia', serif; }
+
+  .page-label {
+    background: #1a1a1a;
+    color: #CBA763;
+    font-size: 9px;
+    font-family: monospace;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    text-transform: uppercase;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    background: #F5EFE3;
+    border-bottom: 1px solid rgba(26,26,26,0.1);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: baseline; gap: 6px; }
+  .nav-logo-jjt { font-size: 22px; font-weight: 900; color: #893C3B; letter-spacing: -1px; }
+  .nav-logo-sg { font-size: 10px; color: #999; letter-spacing: 2px; text-transform: uppercase; font-family: sans-serif; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { font-size: 11px; color: #555; text-decoration: none; letter-spacing: 1px; font-family: sans-serif; text-transform: uppercase; }
+  .nav-enroll { background: #893C3B; color: #fff !important; padding: 8px 18px; border-radius: 2px; }
+  .nav-toggle { font-size: 9px; font-family: monospace; color: #CBA763; border: 1px solid #CBA763; padding: 4px 8px; cursor: pointer; }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 88vh;
+    padding: 60px 40px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid #893C3B;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: -20px; right: -10px;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(137,60,59,0.05);
+    line-height: 1;
+    pointer-events: none;
+    font-family: sans-serif;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    font-family: sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #893C3B;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: #893C3B; }
+  .hero-headline {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.0;
+    color: #1a1a1a;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+  .hero-headline em { color: #893C3B; font-style: normal; }
+  .hero-sub {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+    max-width: 340px;
+    margin-bottom: 32px;
+    font-family: sans-serif;
+  }
+  .hero-ctas { display: flex; gap: 12px; align-items: center; }
+  .btn-primary { background: #893C3B; color: #fff; padding: 14px 28px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-family: sans-serif; border: none; cursor: pointer; }
+  .btn-secondary { color: #893C3B; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-family: sans-serif; text-decoration: underline; cursor: pointer; }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding-bottom: 40px;
+    gap: 20px;
+  }
+  .hero-motto-block {
+    text-align: right;
+  }
+  .hero-motto-label { font-size: 9px; letter-spacing: 3px; color: #999; font-family: sans-serif; text-transform: uppercase; margin-bottom: 8px; }
+  .hero-motto { font-size: 20px; color: #1a1a1a; line-height: 1.4; }
+  .hero-motto strong { color: #CBA763; }
+  .hero-glyph-row { display: flex; gap: 16px; align-items: center; opacity: 0.18; }
+  .hero-glyph-row span { font-size: 28px; color: #893C3B; }
+  .hero-mode-pill {
+    display: flex;
+    gap: 4px;
+    border: 1px solid rgba(137,60,59,0.2);
+    padding: 4px;
+    border-radius: 2px;
+  }
+  .mode-tag { font-size: 9px; font-family: sans-serif; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; color: #999; }
+  .mode-tag.active { background: #893C3B; color: #fff; }
+
+  /* ---- MARQUEE ---- */
+  .marquee-strip {
+    background: #893C3B;
+    color: #F5EFE3;
+    padding: 12px 0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .marquee-inner { display: inline-flex; gap: 60px; }
+  .marquee-dot { color: #CBA763; }
+
+  /* ---- MANIFESTO ---- */
+  .manifesto {
+    padding: 80px 40px;
+    border-bottom: 1px solid rgba(26,26,26,0.1);
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .manifesto-label-vert {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #999;
+    font-family: sans-serif;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding-top: 8px;
+  }
+  .manifesto-text {
+    font-size: 32px;
+    line-height: 1.4;
+    color: #1a1a1a;
+    font-weight: 400;
+  }
+  .manifesto-text strong { color: #893C3B; font-style: italic; }
+  .manifesto-text .aside {
+    display: block;
+    font-size: 13px;
+    color: #888;
+    font-family: sans-serif;
+    margin-top: 24px;
+    max-width: 500px;
+    line-height: 1.7;
+    font-style: normal;
+  }
+
+  /* ---- SUBJECTS PREVIEW ---- */
+  .subjects-preview {
+    padding: 80px 40px;
+    border-bottom: 1px solid rgba(26,26,26,0.1);
+  }
+  .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 40px; }
+  .section-title { font-size: 40px; font-weight: 900; letter-spacing: -1px; color: #1a1a1a; }
+  .section-link { font-size: 11px; font-family: sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #893C3B; text-decoration: underline; }
+  .subjects-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(26,26,26,0.1); }
+  .subject-cell {
+    background: #F5EFE3;
+    padding: 28px 20px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .subject-cell:hover { background: #893C3B; }
+  .subject-cell:hover .subject-name { color: #F5EFE3; }
+  .subject-cell:hover .subject-glyph { opacity: 0.2; color: #F5EFE3; }
+  .subject-glyph { position: absolute; bottom: -10px; right: 8px; font-size: 52px; opacity: 0.06; color: #893C3B; transition: all 0.2s; line-height: 1; }
+  .subject-num { font-size: 9px; font-family: sans-serif; color: #CBA763; letter-spacing: 2px; margin-bottom: 8px; }
+  .subject-name { font-size: 16px; font-weight: 700; color: #1a1a1a; position: relative; z-index: 1; transition: color 0.2s; }
+
+  /* ---- TUTORS PREVIEW ---- */
+  .tutors-preview {
+    padding: 80px 40px;
+    background: #1a1a1a;
+    border-bottom: 2px solid #CBA763;
+  }
+  .tutors-preview .section-title { color: #F5EFE3; }
+  .tutors-preview .section-link { color: #CBA763; }
+  .tutor-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 40px; }
+  .tutor-card {
+    background: rgba(255,255,255,0.03);
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .tutor-photo { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #893C3B, #CBA763); margin-bottom: 14px; }
+  .tutor-name { font-size: 15px; font-weight: 700; color: #F5EFE3; margin-bottom: 4px; }
+  .tutor-badge { display: inline-block; font-size: 8px; font-family: sans-serif; letter-spacing: 2px; text-transform: uppercase; background: rgba(203,167,99,0.15); color: #CBA763; padding: 2px 8px; margin-bottom: 10px; }
+  .tutor-edu { font-size: 11px; color: rgba(255,255,255,0.4); font-family: sans-serif; line-height: 1.5; }
+  .tutor-subjects { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+  .tutor-tag { font-size: 9px; font-family: sans-serif; padding: 3px 8px; border: 1px solid rgba(137,60,59,0.4); color: rgba(255,255,255,0.5); }
+  .live-badge { position: absolute; top: 16px; right: 16px; font-size: 8px; font-family: monospace; color: #CBA763; display: flex; align-items: center; gap: 4px; }
+  .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #CBA763; }
+
+  /* ---- CTA ---- */
+  .cta-section {
+    padding: 100px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    border-bottom: 1px solid rgba(26,26,26,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, transparent 60%, rgba(137,60,59,0.06)); pointer-events: none; }
+  .cta-headline { font-size: 48px; font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; }
+  .cta-headline em { color: #893C3B; font-style: normal; display: block; }
+  .cta-body { font-size: 14px; color: #666; line-height: 1.7; font-family: sans-serif; margin-bottom: 28px; }
+  .cta-form { display: flex; flex-direction: column; gap: 12px; }
+  .cta-input { border: none; border-bottom: 1px solid rgba(26,26,26,0.2); background: transparent; padding: 10px 0; font-size: 14px; font-family: sans-serif; outline: none; color: #1a1a1a; }
+  .cta-input::placeholder { color: #aaa; }
+  .cta-submit { background: #893C3B; color: #fff; padding: 14px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-family: sans-serif; border: none; cursor: pointer; margin-top: 8px; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #1a1a1a;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-brand { }
+  .footer-jjt { font-size: 32px; font-weight: 900; color: #893C3B; letter-spacing: -1px; }
+  .footer-tagline { font-size: 11px; color: rgba(255,255,255,0.3); font-family: sans-serif; margin-top: 4px; line-height: 1.5; }
+  .footer-col-title { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #CBA763; font-family: sans-serif; margin-bottom: 12px; }
+  .footer-link { display: block; font-size: 12px; color: rgba(255,255,255,0.4); font-family: sans-serif; margin-bottom: 8px; text-decoration: none; }
+  .footer-bottom { grid-column: 1/-1; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; display: flex; justify-content: space-between; }
+  .footer-copy { font-size: 10px; color: rgba(255,255,255,0.2); font-family: sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="page-label">HOME PAGE — BOLD EDITORIAL DIRECTION — MULTI-PAGE SITE</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-jjt">JJT</span>
+    <span class="nav-logo-sg">Singapore</span>
+  </div>
+  <div class="nav-links">
+    <a href="#">Subjects</a>
+    <a href="#">Our Tutors</a>
+    <a href="#">About</a>
+    <a href="#" class="nav-enroll">Enroll →</a>
+    <span class="nav-toggle">☀ / ☾</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">JJ</div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">JJ Tutorial Singapore</div>
+    <h1 class="hero-headline">
+      Unlocking<br/>
+      <em>Abilities.</em><br/>
+      Maximising<br/>
+      Potential.
+    </h1>
+    <p class="hero-sub">Singapore's tuition centre built around real educators — tutors with empathy, expertise, and a genuine commitment to your growth.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary">Start Learning</button>
+      <span class="btn-secondary">Meet Our Tutors →</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-glyph-row">
+      <span>学</span><span>கல்</span><span>Belajar</span><span>배움</span>
+    </div>
+    <div class="hero-motto-block">
+      <div class="hero-motto-label">Our Vision</div>
+      <div class="hero-motto">Every partner and tutee,<br/><strong>our pride and talent.</strong></div>
+    </div>
+    <div class="hero-mode-pill">
+      <span class="mode-tag active">In-Person</span>
+      <span class="mode-tag">Online</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>English <span class="marquee-dot">◆</span></span>
+    <span>English Literature <span class="marquee-dot">◆</span></span>
+    <span>Chinese <span class="marquee-dot">◆</span></span>
+    <span>Chemistry <span class="marquee-dot">◆</span></span>
+    <span>Biology <span class="marquee-dot">◆</span></span>
+    <span>Physics <span class="marquee-dot">◆</span></span>
+    <span>Mathematics <span class="marquee-dot">◆</span></span>
+    <span>Computer Science <span class="marquee-dot">◆</span></span>
+    <span>English <span class="marquee-dot">◆</span></span>
+    <span>English Literature <span class="marquee-dot">◆</span></span>
+    <span>Chinese <span class="marquee-dot">◆</span></span>
+    <span>Chemistry <span class="marquee-dot">◆</span></span>
+    <span>Biology <span class="marquee-dot">◆</span></span>
+    <span>Physics <span class="marquee-dot">◆</span></span>
+    <span>Mathematics <span class="marquee-dot">◆</span></span>
+    <span>Computer Science <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- MANIFESTO (replaces "Why JJT" generic cards) -->
+<section class="manifesto">
+  <div class="manifesto-label-vert">Our Philosophy</div>
+  <div>
+    <p class="manifesto-text">
+      We didn't build a platform.<br/>
+      We built a <strong>community of educators</strong><br/>
+      who actually care.
+      <span class="aside">
+        Every tutor at JJT is trained, vetted, and equipped with resources we've developed ourselves.
+        We believe the best learning happens when a student feels understood — not processed.
+        That's why we hire for empathy first, credentials second.
+      </span>
+    </p>
+  </div>
+</section>
+
+<!-- SUBJECTS PREVIEW -->
+<section class="subjects-preview">
+  <div class="section-header">
+    <h2 class="section-title">What We Teach</h2>
+    <a class="section-link">View All Subjects →</a>
+  </div>
+  <div class="subjects-grid">
+    <div class="subject-cell"><div class="subject-num">01</div><div class="subject-name">English</div><div class="subject-glyph">E</div></div>
+    <div class="subject-cell"><div class="subject-num">02</div><div class="subject-name">English Literature</div><div class="subject-glyph">✍</div></div>
+    <div class="subject-cell"><div class="subject-num">03</div><div class="subject-name">Chinese</div><div class="subject-glyph">中</div></div>
+    <div class="subject-cell"><div class="subject-num">04</div><div class="subject-name">Chemistry</div><div class="subject-glyph">⚗</div></div>
+    <div class="subject-cell"><div class="subject-num">05</div><div class="subject-name">Biology</div><div class="subject-glyph">🧬</div></div>
+    <div class="subject-cell"><div class="subject-num">06</div><div class="subject-name">Physics</div><div class="subject-glyph">⚛</div></div>
+    <div class="subject-cell"><div class="subject-num">07</div><div class="subject-name">Mathematics</div><div class="subject-glyph">∑</div></div>
+    <div class="subject-cell"><div class="subject-num">08</div><div class="subject-name">Computer Science</div><div class="subject-glyph">&lt;/&gt;</div></div>
+  </div>
+</section>
+
+<!-- TUTORS PREVIEW (dark section) -->
+<section class="tutors-preview">
+  <div class="section-header">
+    <h2 class="section-title">Meet Our Tutors</h2>
+    <a class="section-link">View All →</a>
+  </div>
+  <div class="tutor-strip">
+    <div class="tutor-card">
+      <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+      <div class="tutor-photo"></div>
+      <div class="tutor-name">Mr Junior Suwarno</div>
+      <span class="tutor-badge">Co-Founder · TR-001</span>
+      <p class="tutor-edu">NUS — Chinese Language & Studies<br/>ASJC — H2 Maths, Physics</p>
+      <div class="tutor-subjects">
+        <span class="tutor-tag">Chinese</span>
+        <span class="tutor-tag">Mathematics</span>
+      </div>
+    </div>
+    <div class="tutor-card" style="opacity:0.4;">
+      <div class="tutor-photo" style="background:rgba(255,255,255,0.1);"></div>
+      <div class="tutor-name" style="color:rgba(255,255,255,0.3);">Your Tutor</div>
+      <div style="height:60px;background:rgba(255,255,255,0.04);border-radius:2px;margin-top:10px;"></div>
+    </div>
+    <div class="tutor-card" style="opacity:0.2;">
+      <div class="tutor-photo" style="background:rgba(255,255,255,0.1);"></div>
+      <div class="tutor-name" style="color:rgba(255,255,255,0.3);">Your Tutor</div>
+      <div style="height:60px;background:rgba(255,255,255,0.04);border-radius:2px;margin-top:10px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / ENROLL TEASER -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div>
+    <h2 class="cta-headline">Ready to<br/><em>begin?</em></h2>
+    <p class="cta-body">Leave your details and our team will reach out to match you with the right tutor and programme. No obligations.</p>
+  </div>
+  <div>
+    <form class="cta-form">
+      <input class="cta-input" placeholder="Your name" type="text"/>
+      <input class="cta-input" placeholder="Email address" type="email"/>
+      <input class="cta-input" placeholder="Subject of interest" type="text"/>
+      <button class="cta-submit">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-jjt">JJT</div>
+    <div class="footer-tagline">JJ Tutorial Singapore<br/>Unlocking Abilities,<br/>Maximising Potential.</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Navigate</div>
+    <a class="footer-link">Subjects</a>
+    <a class="footer-link">Our Tutors</a>
+    <a class="footer-link">About Us</a>
+    <a class="footer-link">Enroll</a>
+    <a class="footer-link">Contact</a>
+  </div>
+  <div>
+    <div class="footer-col-title">Contact</div>
+    <a class="footer-link">hello@jjt.sg</a>
+    <a class="footer-link">WhatsApp</a>
+    <div class="footer-col-title" style="margin-top:16px;">Follow</div>
+    <a class="footer-link">Instagram</a>
+    <a class="footer-link">LinkedIn</a>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 JJ Tutorial Singapore Pte. Ltd. All rights reserved.</span>
+    <span class="footer-copy">学习 · கல்வி · Belajar</span>
+  </div>
+</footer>
+
+</body>
+</html>

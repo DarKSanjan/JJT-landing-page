@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JJT — Book Concept</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #E8E0D0; font-family: 'Georgia', serif; color: #1a1a1a; }
+
+  .page-label {
+    background: #893C3B; color: #F5EFE3;
+    font-size: 9px; font-family: monospace;
+    letter-spacing: 3px; padding: 8px 20px;
+    text-transform: uppercase;
+  }
+
+  /* ===== NAV — looks like a book header ===== */
+  nav {
+    background: #F5EFE3;
+    border-bottom: 2px solid #1a1a1a;
+    padding: 0 48px;
+    height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+  }
+  nav::after {
+    content: '';
+    position: absolute; bottom: -5px; left: 0; right: 0; height: 1px;
+    background: rgba(26,26,26,0.15);
+  }
+  .nav-logo { font-size: 20px; font-weight: 900; color: #893C3B; letter-spacing: -1px; }
+  .nav-logo span { font-size: 10px; color: #999; font-family: sans-serif; letter-spacing: 2px; text-transform: uppercase; margin-left: 8px; font-weight: 400; }
+  .nav-links { display: flex; gap: 32px; align-items: center; font-family: sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #555; }
+  .nav-chapter { color: #999; font-size: 9px; font-family: monospace; letter-spacing: 2px; }
+  .nav-enroll { background: #893C3B; color: #fff; padding: 8px 20px; font-size: 11px; letter-spacing: 1px; font-family: sans-serif; text-transform: uppercase; }
+
+  /* ===== HERO — Open Book Spread ===== */
+  .book-hero {
+    background: #F5EFE3;
+    display: grid;
+    grid-template-columns: 1fr 4px 1fr;
+    min-height: 90vh;
+    border-bottom: 2px solid #1a1a1a;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    position: relative;
+  }
+  /* Book spine in the middle */
+  .book-spine {
+    background: linear-gradient(180deg, #893C3B 0%, #6b2f2f 40%, #893C3B 100%);
+    position: relative;
+    box-shadow: -4px 0 12px rgba(0,0,0,0.15), 4px 0 12px rgba(0,0,0,0.15);
+  }
+  .book-spine::before {
+    content: 'JJT';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg);
+    font-size: 8px; letter-spacing: 4px; color: rgba(203,167,99,0.6); font-family: sans-serif;
+    white-space: nowrap;
+  }
+
+  /* Left page */
+  .book-page-left {
+    padding: 60px 52px 60px 60px;
+    background: #F5EFE3;
+    position: relative;
+    background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(26,26,26,0.04) 27px, rgba(26,26,26,0.04) 28px);
+    background-position: 0 68px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .book-page-left::before {
+    content: ''; position: absolute;
+    top: 0; right: 0; bottom: 0; width: 20px;
+    background: linear-gradient(to right, transparent, rgba(0,0,0,0.04));
+  }
+  .page-num-left {
+    font-size: 10px; font-family: monospace; color: #aaa; letter-spacing: 2px;
+  }
+  .book-chapter { font-size: 9px; font-family: sans-serif; letter-spacing: 4px; text-transform: uppercase; color: #893C3B; margin-bottom: 16px; }
+  .book-headline {
+    font-size: 58px; font-weight: 900; line-height: 1.0; letter-spacing: -2px; color: #1a1a1a;
+    margin-bottom: 20px;
+  }
+  .book-headline em { color: #893C3B; font-style: normal; }
+  .drop-cap::first-letter {
+    font-size: 80px; font-weight: 900; color: #893C3B;
+    float: left; line-height: 0.8; margin-right: 6px; margin-top: 8px;
+  }
+  .book-body {
+    font-size: 13px; line-height: 1.8; color: #555; font-family: sans-serif;
+    max-width: 340px; margin-bottom: 32px;
+  }
+  .book-ctas { display: flex; gap: 12px; align-items: center; }
+  .btn-book-primary { background: #893C3B; color: #F5EFE3; padding: 12px 24px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-family: sans-serif; border: none; cursor: pointer; }
+  .btn-book-secondary { font-size: 11px; font-family: sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #893C3B; text-decoration: underline; }
+  .page-footer-left { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid rgba(26,26,26,0.1); }
+
+  /* Right page */
+  .book-page-right {
+    padding: 60px 60px 60px 52px;
+    background: #EDE5D5;
+    position: relative;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .book-page-right::after {
+    content: ''; position: absolute;
+    top: 0; left: 0; bottom: 0; width: 20px;
+    background: linear-gradient(to left, transparent, rgba(0,0,0,0.04));
+  }
+  .page-num-right { font-size: 10px; font-family: monospace; color: #aaa; letter-spacing: 2px; text-align: right; }
+
+  .right-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 20px 0; }
+  .vision-label { font-size: 9px; font-family: sans-serif; letter-spacing: 4px; text-transform: uppercase; color: #CBA763; margin-bottom: 12px; }
+  .vision-text { font-size: 22px; line-height: 1.5; color: #1a1a1a; margin-bottom: 24px; }
+  .vision-text strong { color: #893C3B; }
+
+  .mission-block { border-left: 3px solid #CBA763; padding-left: 16px; margin-bottom: 24px; }
+  .mission-label { font-size: 9px; font-family: sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #CBA763; margin-bottom: 6px; }
+  .mission-text { font-size: 13px; color: #555; font-family: sans-serif; line-height: 1.6; }
+
+  .lang-strip {
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    padding: 16px 0; border-top: 1px solid rgba(26,26,26,0.1);
+  }
+  .lang-pill { font-size: 10px; font-family: sans-serif; color: #999; border: 1px solid rgba(26,26,26,0.15); padding: 4px 10px; }
+  .lang-pill.featured { color: #893C3B; border-color: rgba(137,60,59,0.3); }
+
+  .mode-tags { display: flex; gap: 8px; }
+  .mode-tag-book { font-size: 9px; font-family: sans-serif; letter-spacing: 2px; text-transform: uppercase; border: 1px solid rgba(26,26,26,0.2); padding: 4px 10px; color: #666; }
+  .mode-tag-book.active { background: #893C3B; border-color: #893C3B; color: #fff; }
+
+  /* ===== PAGE TURN INDICATOR ===== */
+  .page-turn-hint {
+    background: #F5EFE3;
+    border-top: 1px solid rgba(26,26,26,0.08);
+    border-bottom: 1px solid rgba(26,26,26,0.08);
+    padding: 14px 60px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-size: 10px; font-family: sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #aaa;
+  }
+  .arrow-hint { font-size: 16px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  /* ===== MARQUEE ===== */
+  .marquee-strip {
+    background: #893C3B; color: #F5EFE3;
+    padding: 12px 0; font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase; font-family: sans-serif;
+    white-space: nowrap; overflow: hidden;
+  }
+  .marquee-inner { display: inline-flex; gap: 50px; }
+  .marquee-sep { color: #CBA763; }
+
+  /* ===== CHAPTER DIVIDER ===== */
+  .chapter-divider {
+    background: #F5EFE3;
+    padding: 60px 60px 40px;
+    display: flex; align-items: baseline; gap: 20px;
+    border-bottom: 1px solid rgba(26,26,26,0.08);
+  }
+  .ch-num { font-size: 80px; font-weight: 900; color: rgba(137,60,59,0.1); line-height: 1; letter-spacing: -3px; }
+  .ch-info { }
+  .ch-label { font-size: 9px; font-family: sans-serif; letter-spacing: 4px; text-transform: uppercase; color: #CBA763; margin-bottom: 6px; }
+  .ch-title { font-size: 36px; font-weight: 900; color: #1a1a1a; letter-spacing: -1px; }
+
+  /* ===== MANIFESTO (book page style) ===== */
+  .manifesto-page {
+    background: #F5EFE3;
+    padding: 60px 60px 60px 120px;
+    border-bottom: 1px solid rgba(26,26,26,0.1);
+    position: relative;
+    background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(26,26,26,0.04) 27px, rgba(26,26,26,0.04) 28px);
+    background-position: 0 60px;
+  }
+  .manifesto-page-num { position: absolute; bottom: 24px; left: 60px; font-size: 10px; font-family: monospace; color: #aaa; }
+  .manifesto-quote { font-size: 28px; line-height: 1.5; max-width: 600px; }
+  .manifesto-quote strong { color: #893C3B; font-style: italic; }
+  .manifesto-aside {
+    margin-top: 28px; font-size: 13px; color: #777; font-family: sans-serif;
+    line-height: 1.8; max-width: 520px;
+    border-left: 2px solid #CBA763; padding-left: 16px;
+  }
+
+  /* ===== SUBJECTS (book index style) ===== */
+  .subjects-section {
+    background: #EDE5D5;
+    padding: 60px;
+    border-bottom: 1px solid rgba(26,26,26,0.1);
+  }
+  .subjects-table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+  .subjects-table tr { border-bottom: 1px solid rgba(26,26,26,0.08); cursor: pointer; }
+  .subjects-table tr:hover td { color: #893C3B; }
+  .subjects-table tr:hover .subj-glyph { opacity: 0.6; }
+  .subjects-table td { padding: 16px 8px; font-family: sans-serif; }
+  .subj-num { font-size: 11px; color: #CBA763; font-family: monospace; width: 40px; }
+  .subj-name { font-size: 18px; font-weight: 700; color: #1a1a1a; transition: color 0.2s; }
+  .subj-glyph { font-size: 20px; opacity: 0.12; text-align: right; transition: opacity 0.2s; width: 50px; }
+  .subj-arrow { font-size: 14px; color: #893C3B; opacity: 0; transition: opacity 0.2s; width: 30px; text-align: right; }
+  .subjects-table tr:hover .subj-arrow { opacity: 1; }
+
+  /* ===== TUTORS (book directory — cream, not dark) ===== */
+  .tutors-section {
+    background: #F5EFE3;
+    padding: 60px;
+    border-bottom: 2px solid #1a1a1a;
+  }
+  .tutors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 30px; }
+  .tutor-card-book {
+    border: 1px solid rgba(26,26,26,0.1);
+    padding: 24px;
+    background: #EDE5D5;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tutor-card-book:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+  .tutor-photo-book {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, #893C3B, #CBA763);
+    margin-bottom: 14px; border: 2px solid rgba(137,60,59,0.2);
+  }
+  .tutor-name-book { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+  .tutor-badge-book {
+    display: inline-block; font-size: 8px; font-family: sans-serif;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid rgba(137,60,59,0.3); color: #893C3B;
+    padding: 2px 8px; margin-bottom: 12px;
+  }
+  .tutor-bio-book { font-size: 11px; color: #777; font-family: sans-serif; line-height: 1.6; margin-bottom: 12px; }
+  .tutor-tags-book { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tutor-tag-book { font-size: 9px; font-family: sans-serif; padding: 3px 8px; background: rgba(137,60,59,0.08); color: #893C3B; }
+  .live-indicator { position: absolute; top: 16px; right: 16px; font-size: 8px; font-family: monospace; color: #CBA763; display: flex; align-items: center; gap: 4px; }
+  .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #CBA763; }
+
+  /* ===== CTA ===== */
+  .cta-book {
+    background: #893C3B; color: #F5EFE3;
+    padding: 80px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .cta-headline-book { font-size: 48px; font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; }
+  .cta-headline-book em { color: #CBA763; font-style: normal; display: block; }
+  .cta-sub-book { font-size: 13px; color: rgba(245,239,227,0.6); font-family: sans-serif; line-height: 1.7; margin-top: 16px; }
+  .cta-form-book { display: flex; flex-direction: column; gap: 14px; }
+  .cta-input-book {
+    border: none; border-bottom: 1px solid rgba(245,239,227,0.3);
+    background: transparent; padding: 10px 0; font-size: 14px; font-family: sans-serif;
+    color: #F5EFE3; outline: none;
+  }
+  .cta-input-book::placeholder { color: rgba(245,239,227,0.4); }
+  .cta-submit-book {
+    background: #CBA763; color: #1a1a1a; padding: 14px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-family: sans-serif; border: none; cursor: pointer; margin-top: 4px; font-weight: 700;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #1a1a1a; padding: 48px 60px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;
+  }
+  .footer-jjt { font-size: 36px; font-weight: 900; color: #893C3B; letter-spacing: -1.5px; }
+  .footer-tagline { font-size: 11px; color: rgba(255,255,255,0.3); font-family: sans-serif; line-height: 1.7; margin-top: 6px; }
+  .footer-col-title { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #CBA763; font-family: sans-serif; margin-bottom: 14px; }
+  .footer-link { display: block; font-size: 12px; color: rgba(255,255,255,0.4); font-family: sans-serif; margin-bottom: 10px; }
+  .footer-bottom { grid-column: 1/-1; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 10px; color: rgba(255,255,255,0.2); font-family: sans-serif; }
+  .footer-langs { font-size: 12px; color: rgba(255,255,255,0.15); letter-spacing: 4px; }
+</style>
+</head>
+<body>
+
+<div class="page-label">HOME PAGE — BOOK CONCEPT — SCROLL TO SEE FULL LAYOUT</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JJT <span>Singapore</span></div>
+  <div class="nav-links">
+    <span class="nav-chapter">Ch. I</span> Subjects
+    <span class="nav-chapter">Ch. II</span> Our Tutors
+    <span class="nav-chapter">Ch. III</span> About
+    <span class="nav-enroll">Enroll →</span>
+  </div>
+</nav>
+
+<!-- HERO: OPEN BOOK SPREAD -->
+<section class="book-hero">
+  <!-- LEFT PAGE -->
+  <div class="book-page-left">
+    <div class="page-num-left">i</div>
+    <div>
+      <div class="book-chapter">Chapter I — Introduction</div>
+      <h1 class="book-headline">
+        Unlocking<br/>
+        <em>Abilities.</em><br/>
+        Maximising<br/>
+        Potential.
+      </h1>
+      <p class="book-body drop-cap">Singapore's tuition centre built around educators who genuinely care. Not an app, not an algorithm — real tutors with empathy, expertise, and a commitment to your growth.</p>
+      <div class="book-ctas">
+        <button class="btn-book-primary">Begin Your Journey</button>
+        <span class="btn-book-secondary">Meet Our Tutors →</span>
+      </div>
+    </div>
+    <div class="page-footer-left">
+      <span style="font-size:10px;color:#aaa;font-family:sans-serif;">JJ Tutorial Singapore</span>
+      <div class="mode-tags">
+        <span class="mode-tag-book active">In-Person</span>
+        <span class="mode-tag-book">Online</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPINE -->
+  <div class="book-spine"></div>
+
+  <!-- RIGHT PAGE -->
+  <div class="book-page-right">
+    <div class="page-num-right">ii</div>
+    <div class="right-content">
+      <div class="vision-label">Our Vision</div>
+      <p class="vision-text">Every partner and tutee,<br/><strong>our pride and talent.</strong></p>
+
+      <div class="mission-block">
+        <div class="mission-label">Our Mission</div>
+        <p class="mission-text">Developing professionals with future-ready skills and knowledge. Equipping youths with well-rounded education and mentorship.</p>
+      </div>
+
+      <div class="mission-block" style="border-color:#893C3B;">
+        <div class="mission-label" style="color:#893C3B;">Our Motto</div>
+        <p class="mission-text" style="font-size:15px;font-style:italic;color:#555;">Unlocking Abilities, Maximising Potential</p>
+      </div>
+
+      <div class="lang-strip">
+        <span class="lang-pill featured">English</span>
+        <span class="lang-pill featured">中文</span>
+        <span class="lang-pill">தமிழ்</span>
+        <span class="lang-pill">Bahasa</span>
+        <span style="font-size:10px;color:#bbb;font-family:sans-serif;">& more</span>
+      </div>
+    </div>
+    <div class="page-footer-left" style="border-top-color:rgba(26,26,26,0.1);">
+      <span style="font-size:10px;color:#aaa;font-family:sans-serif;">Unlocking Abilities · Maximising Potential</span>
+      <span style="font-size:10px;font-family:monospace;color:#aaa;">2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE TURN HINT -->
+<div class="page-turn-hint">
+  <span class="arrow-hint">←</span>
+  <span>Scroll or swipe to turn the page</span>
+  <span class="arrow-hint">→</span>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>English <span class="marquee-sep">·</span></span>
+    <span>English Literature <span class="marquee-sep">·</span></span>
+    <span>Chinese <span class="marquee-sep">·</span></span>
+    <span>Chemistry <span class="marquee-sep">·</span></span>
+    <span>Biology <span class="marquee-sep">·</span></span>
+    <span>Physics <span class="marquee-sep">·</span></span>
+    <span>Mathematics <span class="marquee-sep">·</span></span>
+    <span>Computer Science <span class="marquee-sep">·</span></span>
+    <span>English <span class="marquee-sep">·</span></span>
+    <span>English Literature <span class="marquee-sep">·</span></span>
+    <span>Chinese <span class="marquee-sep">·</span></span>
+    <span>Chemistry <span class="marquee-sep">·</span></span>
+    <span>Biology <span class="marquee-sep">·</span></span>
+    <span>Physics <span class="marquee-sep">·</span></span>
+    <span>Mathematics <span class="marquee-sep">·</span></span>
+    <span>Computer Science <span class="marquee-sep">·</span></span>
+  </div>
+</div>
+
+<!-- CHAPTER DIVIDER: MANIFESTO -->
+<div class="chapter-divider">
+  <div class="ch-num">01</div>
+  <div class="ch-info">
+    <div class="ch-label">Chapter One</div>
+    <div class="ch-title">Our Philosophy</div>
+  </div>
+</div>
+
+<!-- MANIFESTO PAGE -->
+<div class="manifesto-page">
+  <p class="manifesto-quote">
+    We didn't build a platform.<br/>
+    We built a <strong>community of educators</strong><br/>
+    who actually show up.
+    <span class="manifesto-aside">
+      Every tutor at JJT is trained, vetted, and equipped with resources we've developed ourselves.
+      We believe the best learning happens when a student feels understood — not processed.
+      That's why we hire for empathy first, credentials second.
+    </span>
+  </p>
+  <div class="manifesto-page-num">— 1 —</div>
+</div>
+
+<!-- CHAPTER DIVIDER: SUBJECTS -->
+<div class="chapter-divider" style="background:#EDE5D5;">
+  <div class="ch-num">02</div>
+  <div class="ch-info">
+    <div class="ch-label">Chapter Two</div>
+    <div class="ch-title">What We Teach</div>
+  </div>
+</div>
+
+<!-- SUBJECTS: BOOK INDEX -->
+<div class="subjects-section">
+  <table class="subjects-table">
+    <tr><td class="subj-num">01</td><td class="subj-name">English</td><td class="subj-glyph">E</td><td class="subj-arrow">→</td></tr>
+    <tr><td class="subj-num">02</td><td class="subj-name">English Literature</td><td class="subj-glyph">✍</td><td class="subj-arrow">→</td></tr>
+    <tr><td class="subj-num">03</td><td class="subj-name">Chinese</td><td class="subj-glyph">中</td><td class="subj-arrow">→</td></tr>
+    <tr><td class="subj-num">04</td><td class="subj-name">Chemistry</td><td class="subj-glyph">⚗</td><td class="subj-arrow">→</td></tr>
+    <tr><td class="subj-num">05</td><td class="subj-name">Biology</td><td class="subj-glyph">🧬</td><td class="subj-arrow">→</td></tr>
+    <tr><td class="subj-num">06</td><td class="subj-name">Physics</td><td class="subj-glyph">⚛</td><td class="subj-arrow">→</td></tr>
+    <tr><td class="subj-num">07</td><td class="subj-name">Mathematics</td><td class="subj-glyph">∑</td><td class="subj-arrow">→</td></tr>
+    <tr><td class="subj-num">08</td><td class="subj-name">Computer Science</td><td class="subj-glyph">&lt;/&gt;</td><td class="subj-arrow">→</td></tr>
+  </table>
+</div>
+
+<!-- CHAPTER DIVIDER: TUTORS -->
+<div class="chapter-divider">
+  <div class="ch-num">03</div>
+  <div class="ch-info">
+    <div class="ch-label">Chapter Three</div>
+    <div class="ch-title">Meet Our Tutors</div>
+  </div>
+</div>
+
+<!-- TUTORS: CREAM DIRECTORY (not dark anymore) -->
+<div class="tutors-section">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;">
+    <span style="font-size:13px;color:#999;font-family:sans-serif;">Loaded live from database</span>
+    <a style="font-size:11px;font-family:sans-serif;letter-spacing:1px;text-transform:uppercase;color:#893C3B;text-decoration:underline;">View Full Directory →</a>
+  </div>
+  <div class="tutors-grid">
+    <div class="tutor-card-book">
+      <div class="live-indicator"><div class="live-dot"></div> LIVE</div>
+      <div class="tutor-photo-book"></div>
+      <div class="tutor-name-book">Mr Junior Suwarno</div>
+      <span class="tutor-badge-book">Co-Founder · TR-001</span>
+      <p class="tutor-bio-book">Tutoring since 2021. Taught in MOE schools including BWSS, CHIJ STC, DYSS & CHIJ SJC. NUS Chinese Language & Studies.</p>
+      <div class="tutor-tags-book">
+        <span class="tutor-tag-book">Chinese</span>
+        <span class="tutor-tag-book">Mathematics</span>
+      </div>
+    </div>
+    <div class="tutor-card-book" style="opacity:0.35;">
+      <div class="tutor-photo-book" style="background:rgba(26,26,26,0.1);"></div>
+      <div class="tutor-name-book" style="color:#aaa;">Your Tutor</div>
+      <div style="height:80px;background:rgba(26,26,26,0.05);margin-top:10px;"></div>
+    </div>
+    <div class="tutor-card-book" style="opacity:0.15;">
+      <div class="tutor-photo-book" style="background:rgba(26,26,26,0.1);"></div>
+      <div class="tutor-name-book" style="color:#aaa;">Your Tutor</div>
+      <div style="height:80px;background:rgba(26,26,26,0.05);margin-top:10px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-book">
+  <div>
+    <h2 class="cta-headline-book">Ready to<br/><em>begin?</em></h2>
+    <p class="cta-sub-book">Leave your details — we'll match you with the right tutor and programme. No obligations, no pressure.</p>
+  </div>
+  <form class="cta-form-book">
+    <input class="cta-input-book" placeholder="Your name" type="text"/>
+    <input class="cta-input-book" placeholder="Email address" type="email"/>
+    <input class="cta-input-book" placeholder="Subject of interest" type="text"/>
+    <button class="cta-submit-book">Send Enquiry →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-jjt">JJT</div>
+    <div class="footer-tagline">JJ Tutorial Singapore<br/>Unlocking Abilities,<br/>Maximising Potential.</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Navigate</div>
+    <a class="footer-link">Subjects</a>
+    <a class="footer-link">Our Tutors</a>
+    <a class="footer-link">About Us</a>
+    <a class="footer-link">Enroll</a>
+    <a class="footer-link">Contact</a>
+  </div>
+  <div>
+    <div class="footer-col-title">Contact</div>
+    <a class="footer-link">hello@jjt.sg</a>
+    <a class="footer-link">WhatsApp Us</a>
+    <div class="footer-col-title" style="margin-top:20px;">Follow</div>
+    <a class="footer-link">Instagram</a>
+    <a class="footer-link">LinkedIn</a>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 JJ Tutorial Singapore. All rights reserved.</span>
+    <span class="footer-langs">学习 · கல்வி · Belajar</span>
+  </div>
+</footer>
+
+</body>
+</html>

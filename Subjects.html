@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects & Boards · JJ Tutorial Singapore</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon:  #893C3B;
+      --maroon-d:#4a1818;
+      --gold:    #CBA763;
+      --cream:   #F5EFE3;
+      --cream2:  #EDE5D5;
+      --ink:     #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV (always scrolled-style on inner pages) ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px; padding: 0 clamp(24px,5vw,56px);
+      display: flex; align-items: center; justify-content: space-between;
+      transition: height 0.4s, padding 0.4s, background 0.4s, backdrop-filter 0.4s;
+    }
+    .nav-bg {
+      position: absolute; inset: 0;
+      background: rgba(58,10,10,0.55);
+      backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid rgba(203,167,99,0.1);
+    }
+    .nav-logo {
+      height: 36px; width: 36px; object-fit: contain; border-radius: 50%;
+      position: relative; z-index: 1;
+    }
+    .nav-links { display: flex; gap: 36px; align-items: center; position: relative; z-index: 1; }
+    .nav-links a {
+      font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(245,239,227,0.58);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-enrol {
+      background: var(--gold) !important; color: var(--ink) !important;
+      padding: 9px 22px; font-weight: 600 !important;
+    }
+    .nav-enrol:hover { opacity: 0.84; }
+
+    /* ── PAGE HEADER (dark, mirrors hero) ────────── */
+    .ph {
+      position: relative;
+      min-height: 62vh;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+      padding: clamp(140px,18vh,200px) clamp(44px,7vw,110px) clamp(64px,9vh,108px);
+    }
+    .ph-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(148deg, #4a1818 0%, #2e0c0c 40%, #1a0606 100%);
+    }
+    .ph-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 110% 90% at 18% 50%, rgba(137,60,59,0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .ph-wm {
+      position: absolute; bottom: -42px; right: clamp(20px,3vw,52px);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(180px,28vw,360px); font-weight: 900;
+      color: rgba(203,167,99,0.04); line-height: 0.9;
+      letter-spacing: -0.05em; pointer-events: none; user-select: none;
+    }
+    .ph-content {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 clamp(40px,5vw,80px);
+      align-items: end;
+      width: 100%; max-width: 1280px; margin: 0 auto;
+    }
+    .ph-crumb {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase;
+      color: rgba(203,167,99,0.5); margin-bottom: 24px;
+    }
+    .ph-crumb a { color: rgba(245,239,227,0.4); text-decoration: none; transition: color 0.2s; }
+    .ph-crumb a:hover { color: var(--gold); }
+    .ph-crumb-sep { color: rgba(203,167,99,0.3); }
+    .ph-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 500; letter-spacing: 0.38em;
+      text-transform: uppercase; color: rgba(203,167,99,0.46);
+      margin-bottom: clamp(22px,3.5vh,36px);
+    }
+    .ph-eyebrow::before {
+      content: ''; width: 36px; height: 1px;
+      background: rgba(203,167,99,0.35); flex-shrink: 0;
+    }
+    .ph-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px,7vw,90px); font-weight: 900;
+      line-height: 1.03; letter-spacing: -0.034em; color: var(--cream);
+    }
+    .ph-h1 .gold { color: var(--gold); }
+    .ph-side {
+      max-width: 320px;
+      padding-left: clamp(32px,4vw,64px);
+      border-left: 1px solid rgba(203,167,99,0.12);
+      padding-bottom: 8px;
+    }
+    .ph-side-lbl {
+      font-size: 8.5px; letter-spacing: 0.32em; text-transform: uppercase;
+      color: rgba(203,167,99,0.46); margin-bottom: 12px;
+    }
+    .ph-side-txt {
+      font-size: 13px; line-height: 1.78;
+      color: rgba(245,239,227,0.5);
+    }
+    @media (max-width: 760px) {
+      .ph-content { grid-template-columns: 1fr; }
+      .ph-side { border-left: none; padding-left: 0; margin-top: 32px;
+                 border-top: 1px solid rgba(203,167,99,0.12); padding-top: 24px; }
+    }
+
+    /* ── BOARDS SECTION ──────────────────────────── */
+    .sec {
+      padding: clamp(72px,10vh,128px) clamp(44px,7vw,110px);
+      max-width: 1280px; margin: 0 auto;
+    }
+    .sec-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+      margin-bottom: clamp(40px,6vh,72px);
+      border-bottom: 1px solid rgba(26,26,26,0.1);
+      padding-bottom: 24px;
+    }
+    .sec-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.38em;
+      text-transform: uppercase; color: var(--maroon);
+      margin-bottom: 14px;
+    }
+    .sec-eyebrow::before {
+      content: ''; width: 36px; height: 1px;
+      background: var(--maroon); flex-shrink: 0;
+    }
+    .sec-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px,4.4vw,56px); font-weight: 900;
+      line-height: 1.05; letter-spacing: -0.032em; color: var(--ink);
+      max-width: 720px;
+    }
+    .sec-h2 .a { color: var(--maroon); }
+    .sec-note {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 14px;
+      color: #888; max-width: 320px; line-height: 1.6;
+    }
+
+    /* Board cards */
+    .boards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      border-top: 1px solid rgba(26,26,26,0.08);
+      border-left: 1px solid rgba(26,26,26,0.08);
+    }
+    .board {
+      padding: clamp(28px,3.5vw,40px) clamp(24px,3vw,36px);
+      border-right: 1px solid rgba(26,26,26,0.08);
+      border-bottom: 1px solid rgba(26,26,26,0.08);
+      background: var(--cream);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .board:hover { background: var(--cream2); }
+    .board-n {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 13px;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .board-nm {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px,2.4vw,30px); font-weight: 900;
+      color: var(--ink); line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .board-full {
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--maroon); font-weight: 600; margin-bottom: 16px;
+    }
+    .board-d {
+      font-size: 12.5px; line-height: 1.7; color: #666;
+      margin-bottom: 18px;
+    }
+    .board-lvls {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .board-lvl {
+      font-size: 8.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 4px 10px; border: 1px solid rgba(137,60,59,0.22);
+      color: var(--maroon);
+    }
+
+    /* ── SUBJECTS SECTION ────────────────────────── */
+    .subj-wrap { background: var(--cream2); }
+    .subj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(26,26,26,0.08);
+      border-left: 1px solid rgba(26,26,26,0.08);
+    }
+    @media (max-width: 880px) { .subj-grid { grid-template-columns: 1fr; } }
+    .subj {
+      padding: clamp(32px,4vw,52px) clamp(28px,3.5vw,44px);
+      border-right: 1px solid rgba(26,26,26,0.08);
+      border-bottom: 1px solid rgba(26,26,26,0.08);
+      background: var(--cream);
+      position: relative;
+      transition: background 0.3s;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .subj:hover { background: #f9f4e8; }
+    .subj-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+    .subj-n {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px,5vw,64px); font-weight: 900;
+      color: var(--gold); line-height: 0.9; letter-spacing: -0.04em;
+      opacity: 0.42;
+    }
+    .subj-tag {
+      font-size: 8.5px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--maroon); font-weight: 600;
+      padding-top: 12px;
+    }
+    .subj-nm {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px,3vw,38px); font-weight: 900;
+      color: var(--ink); line-height: 1.06; letter-spacing: -0.028em;
+      margin-bottom: 14px;
+    }
+    .subj-d {
+      font-size: 13px; line-height: 1.78; color: #666;
+      margin-bottom: 24px; max-width: 460px; flex: 1;
+    }
+    .subj-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(26,26,26,0.08);
+    }
+    .subj-lvls { display: flex; gap: 5px; flex-wrap: wrap; }
+    .subj-lvl {
+      font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 4px 9px; border: 1px solid rgba(26,26,26,0.14);
+      color: #888;
+    }
+    .subj-lvl.on { color: #fff; background: var(--maroon); border-color: var(--maroon); }
+    .subj-cta {
+      font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--maroon); font-weight: 600; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .subj-cta:hover { opacity: 0.72; }
+
+    /* ── READY (matches landing) ─────────────────── */
+    .ready {
+      position: relative;
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .ready-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(148deg, #4a1818 0%, #2e0c0c 40%, #1a0606 100%);
+    }
+    .ready-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 110% 90% at 82% 50%, rgba(137,60,59,0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .ready-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 0 clamp(40px,5vw,80px);
+      align-items: center;
+      width: 100%; max-width: 1280px;
+      padding: clamp(88px,12vh,140px) clamp(44px,7vw,110px);
+    }
+    .ready-left { display: flex; flex-direction: column; align-items: flex-start; }
+    .ready-right {
+      display: flex; flex-direction: column;
+      border-left: 1px solid rgba(203,167,99,0.12);
+      padding-left: clamp(32px,4vw,64px);
+    }
+    .ready-step {
+      padding: clamp(16px,2.4vh,24px) 0;
+      border-bottom: 1px solid rgba(203,167,99,0.1);
+      width: 280px; max-width: 36vw;
+    }
+    .ready-step:last-child { border-bottom: none; }
+    .ready-step-n {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px,2.4vw,32px); font-weight: 900;
+      color: var(--gold); line-height: 1; display: block;
+    }
+    .ready-step-l {
+      font-size: 8.5px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: rgba(245,239,227,0.32); display: block; margin-top: 6px;
+    }
+    .ready-step-d {
+      font-size: 12px; line-height: 1.6;
+      color: rgba(245,239,227,0.46); margin-top: 8px;
+    }
+    .ready-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 500; letter-spacing: 0.38em;
+      text-transform: uppercase; color: rgba(203,167,99,0.46);
+      margin-bottom: clamp(22px,3.5vh,36px);
+    }
+    .ready-eyebrow::before { content: ''; width: 36px; height: 1px; background: rgba(203,167,99,0.35); flex-shrink: 0; }
+    .ready-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px,6vw,78px); font-weight: 900;
+      line-height: 1.03; letter-spacing: -0.034em; color: var(--cream);
+      margin-bottom: clamp(10px,1.5vh,18px);
+    }
+    .ready-h2 .gold { color: var(--gold); }
+    .ready-rule { width: 56px; height: 1px; background: rgba(203,167,99,0.22); margin: clamp(20px,3vh,32px) 0; }
+    .ready-sub {
+      font-size: clamp(13px,1.35vw,16px); line-height: 1.78;
+      color: rgba(245,239,227,0.4); max-width: 440px;
+      margin-bottom: clamp(36px,5vh,56px);
+    }
+    .ready-btns { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .rbtn-p {
+      background: var(--gold); color: var(--ink);
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+      padding: 15px 36px; text-decoration: none;
+      transition: opacity 0.2s, transform 0.18s;
+    }
+    .rbtn-p:hover { opacity: 0.84; transform: translateY(-2px); }
+    .rbtn-g {
+      font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(245,239,227,0.36); text-decoration: underline;
+      text-underline-offset: 4px; transition: color 0.2s;
+    }
+    .rbtn-g:hover { color: rgba(245,239,227,0.68); }
+    @media (max-width: 880px) {
+      .ready-content { grid-template-columns: 1fr; gap: 56px 0; }
+      .ready-right { border-left: none; border-top: 1px solid rgba(203,167,99,0.12); padding-left: 0; padding-top: 32px; }
+      .ready-step { width: 100%; max-width: none; }
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer { background: #0d0b0a; color: var(--cream); }
+    .ft-grid {
+      padding: clamp(52px,7vw,90px) clamp(40px,7vw,82px) clamp(36px,4vw,54px);
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 52px;
+    }
+    @media (max-width: 760px) { .ft-grid { grid-template-columns: 1fr; gap: 36px; } }
+    .ft-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .ft-logo {
+      height: 52px; width: 52px; object-fit: contain; border-radius: 50%;
+      background: rgba(245,239,227,0.04);
+      padding: 3px; border: 1px solid rgba(203,167,99,0.18);
+    }
+    .ft-brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .ft-brand-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--cream); letter-spacing: -0.01em; line-height: 1; }
+    .ft-brand-loc { font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    .ft-tag { font-size: 11px; line-height: 1.8; color: rgba(245,239,227,0.25); }
+    .ft-lbl { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+    .ft-a { display: block; font-size: 12px; margin-bottom: 11px; color: rgba(245,239,227,0.34); text-decoration: none; transition: color 0.2s; }
+    .ft-a:hover { color: var(--gold); }
+    .ft-bot {
+      padding: 20px clamp(40px,7vw,82px);
+      border-top: 1px solid rgba(245,239,227,0.044);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .ft-copy { font-size: 10px; color: rgba(245,239,227,0.17); }
+    .ft-langs { font-size: 13px; letter-spacing: 0.15em; color: rgba(245,239,227,0.09); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ══════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-bg"></div>
+    <a href="JJ Tutorial Landing Page.html" style="position:relative;z-index:1;"><img src="jjtutorial_logo.jpg" alt="JJT" class="nav-logo"></a>
+    <div class="nav-links">
+      <a href="Subjects.html" class="active">Subjects</a>
+      <a href="Tutors.html">Our Tutors</a>
+      <a href="JJ Tutorial Landing Page.html#book-section">About</a>
+      <a href="https://wa.me/" target="_blank" class="nav-enrol">Enrol →</a>
+    </div>
+  </nav>
+
+  <!-- ═══════ PAGE HEADER ═══════════════════════════ -->
+  <header class="ph">
+    <div class="ph-bg"></div>
+    <div class="ph-vignette" aria-hidden="true"></div>
+    <span class="ph-wm" aria-hidden="true">Subjects</span>
+
+    <div class="ph-content">
+      <div>
+        <nav class="ph-crumb" aria-label="Breadcrumb">
+          <a href="JJ Tutorial Landing Page.html">Home</a>
+          <span class="ph-crumb-sep">/</span>
+          <span>Subjects &amp; Boards</span>
+        </nav>
+        <p class="ph-eyebrow">Chapter I · Curriculum</p>
+        <h1 class="ph-h1">
+          Twelve Subjects.<br>
+          <span class="gold">Every Level.</span>
+        </h1>
+      </div>
+      <aside class="ph-side">
+        <p class="ph-side-lbl">At a Glance</p>
+        <p class="ph-side-txt">
+          From PSLE through to A-Levels — sciences, humanities and the arts. Plus IP, IB and IGCSE pathways for international tracks.
+        </p>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ═══════ BOARDS ════════════════════════════════ -->
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <p class="sec-eyebrow">Examination Boards</p>
+        <h2 class="sec-h2">The boards we<br><span class="a">prepare you for.</span></h2>
+      </div>
+      <p class="sec-note">Local and international pathways — taught by tutors who've sat the very same papers.</p>
+    </div>
+
+    <div class="boards">
+      <div class="board">
+        <p class="board-n">i.</p>
+        <h3 class="board-nm">PSLE</h3>
+        <p class="board-full">Primary School Leaving</p>
+        <p class="board-d">Foundation through to standard tracks. Strong fundamentals built early, with emphasis on exam technique by P6.</p>
+        <div class="board-lvls">
+          <span class="board-lvl">P3 – P6</span>
+        </div>
+      </div>
+      <div class="board">
+        <p class="board-n">ii.</p>
+        <h3 class="board-nm">GCE O-Level</h3>
+        <p class="board-full">Cambridge O-Level (SEAB)</p>
+        <p class="board-d">Sec 1 through Sec 4/5. Sharpening content mastery and answering technique across pure and combined sciences.</p>
+        <div class="board-lvls">
+          <span class="board-lvl">Sec 1 – Sec 5</span>
+        </div>
+      </div>
+      <div class="board">
+        <p class="board-n">iii.</p>
+        <h3 class="board-nm">GCE A-Level</h3>
+        <p class="board-full">Cambridge / SEAB H1 · H2 · H3</p>
+        <p class="board-d">JC1 and JC2. Deep conceptual coverage of H1 and H2 subjects, with structured essay and structured-response practice.</p>
+        <div class="board-lvls">
+          <span class="board-lvl">JC1 – JC2</span>
+        </div>
+      </div>
+      <div class="board">
+        <p class="board-n">iv.</p>
+        <h3 class="board-nm">IP</h3>
+        <p class="board-full">Integrated Programme</p>
+        <p class="board-d">For students in IP schools skipping the O-Levels. Aligned to school-specific pacing and assessment styles.</p>
+        <div class="board-lvls">
+          <span class="board-lvl">Year 1 – Year 6</span>
+        </div>
+      </div>
+      <div class="board">
+        <p class="board-n">v.</p>
+        <h3 class="board-nm">IGCSE</h3>
+        <p class="board-full">International GCSE</p>
+        <p class="board-d">Cambridge and Edexcel boards. International-track students in local and international schools alike.</p>
+        <div class="board-lvls">
+          <span class="board-lvl">Yr 9 – Yr 11</span>
+        </div>
+      </div>
+      <div class="board">
+        <p class="board-n">vi.</p>
+        <h3 class="board-nm">IB Diploma</h3>
+        <p class="board-full">International Baccalaureate</p>
+        <p class="board-d">SL and HL across all six subject groups. EE and IA mentoring offered alongside subject tuition.</p>
+        <div class="board-lvls">
+          <span class="board-lvl">DP1 – DP2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SUBJECTS ══════════════════════════════ -->
+  <div class="subj-wrap">
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">Subjects Offered</p>
+          <h2 class="sec-h2">Specialists, not<br><span class="a">generalists.</span></h2>
+        </div>
+        <p class="sec-note">Each subject is taught by a tutor whose degree, training and exam record sits inside that discipline.</p>
+      </div>
+
+      <div class="subj-grid">
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">01</span>
+            <span class="subj-tag">Language</span>
+          </div>
+          <h3 class="subj-nm">English</h3>
+          <p class="subj-d">Comprehension, composition and oral skills across primary and secondary. Structured paragraphing, vocabulary scaffolding, and exam-paper drills calibrated to the latest SEAB rubrics.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">PSLE</span>
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level GP</span>
+              <span class="subj-lvl">IGCSE</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">02</span>
+            <span class="subj-tag">Humanities</span>
+          </div>
+          <h3 class="subj-nm">English Literature</h3>
+          <p class="subj-d">Close reading and essay craft across set prose, poetry, drama and unseen texts. Argument-driven writing taught from the ground up, with feedback on every essay submitted.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB HL</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">03</span>
+            <span class="subj-tag">Mother Tongue</span>
+          </div>
+          <h3 class="subj-nm">Chinese · 华文</h3>
+          <p class="subj-d">Foundation and Higher Chinese across PSLE, O-Level and H1 A-Level. Reading comprehension, situational writing, oral exam coaching and 口试 practice in immersive small groups.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">PSLE</span>
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H1</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">04</span>
+            <span class="subj-tag">Science</span>
+          </div>
+          <h3 class="subj-nm">Chemistry</h3>
+          <p class="subj-d">Pure and combined Chemistry. From mole concept and stoichiometry through organic synthesis and chemical equilibria — built on first principles before exam-paper application.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB HL</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">05</span>
+            <span class="subj-tag">Science</span>
+          </div>
+          <h3 class="subj-nm">Biology</h3>
+          <p class="subj-d">Cell biology, genetics, physiology, ecology and the molecular foundations of life. Heavy emphasis on diagram-based answers and structured-response phrasing for tough A-Level questions.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB HL</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">06</span>
+            <span class="subj-tag">Science</span>
+          </div>
+          <h3 class="subj-nm">Physics</h3>
+          <p class="subj-d">Mechanics, waves, electromagnetism and modern physics. Tutors break the maths-physics interface for students who can solve but can't yet visualise, and vice versa.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB HL</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">07</span>
+            <span class="subj-tag">Quantitative</span>
+          </div>
+          <h3 class="subj-nm">Mathematics</h3>
+          <p class="subj-d">Elementary, Additional and H2 Mathematics. From algebra and trigonometry through calculus, complex numbers and statistics — built around mastery before speed.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">PSLE</span>
+              <span class="subj-lvl on">O-Level E/A</span>
+              <span class="subj-lvl on">A-Level H2</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">08</span>
+            <span class="subj-tag">Technology</span>
+          </div>
+          <h3 class="subj-nm">Computer Science</h3>
+          <p class="subj-d">Python, algorithms, data structures and computational problem-solving. For O-Level Computing students and A-Level H2 Computing alike — code reviewed line by line.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB CS</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">09</span>
+            <span class="subj-tag">Humanities</span>
+          </div>
+          <h3 class="subj-nm">Geography</h3>
+          <p class="subj-d">Physical and human geography, geographical investigations and case studies. Strong on structured-response technique and the data-response questions that catch students out.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB HL</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">10</span>
+            <span class="subj-tag">Humanities</span>
+          </div>
+          <h3 class="subj-nm">History</h3>
+          <p class="subj-d">Modern world history through source-based analysis and structured essays. Tutors who train you to read sources with suspicion — and write arguments that actually argue.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB HL</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">11</span>
+            <span class="subj-tag">Social Science</span>
+          </div>
+          <h3 class="subj-nm">Economics</h3>
+          <p class="subj-d">Microeconomics, macroeconomics and the case-study application that decides A-Level grades. Diagrams drilled until they're automatic; evaluation taught explicitly.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">A-Level H1</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB HL</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+
+        <article class="subj">
+          <div class="subj-head">
+            <span class="subj-n">12</span>
+            <span class="subj-tag">The Arts</span>
+          </div>
+          <h3 class="subj-nm">Art &amp; Design</h3>
+          <p class="subj-d">Studio practice, sketchbook development and the written component. Coursework portfolio guidance, exam preparation and critique sessions from a working artist-educator.</p>
+          <div class="subj-meta">
+            <div class="subj-lvls">
+              <span class="subj-lvl on">O-Level</span>
+              <span class="subj-lvl on">A-Level H2</span>
+              <span class="subj-lvl">IB VA</span>
+            </div>
+            <a href="https://wa.me/" target="_blank" class="subj-cta">Enquire →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════ READY ═══════════════════════════════ -->
+  <section class="ready">
+    <div class="ready-bg"></div>
+    <div class="ready-vignette" aria-hidden="true"></div>
+
+    <div class="ready-content">
+      <div class="ready-left">
+        <p class="ready-eyebrow">Begin Your Journey</p>
+        <h2 class="ready-h2">
+          Found your<br>
+          subject?<br>
+          <span class="gold">Find your<br>tutor next.</span>
+        </h2>
+        <div class="ready-rule" aria-hidden="true"></div>
+        <p class="ready-sub">
+          Every subject has a specialist behind it. Browse the people who'll teach
+          your child — or message us and we'll match you ourselves.
+        </p>
+        <div class="ready-btns">
+          <a href="https://wa.me/" target="_blank" class="rbtn-p">Enrol via WhatsApp →</a>
+          <a href="Tutors.html" class="rbtn-g">Meet our tutors ↗</a>
+        </div>
+      </div>
+
+      <div class="ready-right">
+        <div class="ready-step">
+          <span class="ready-step-n">01</span>
+          <span class="ready-step-l">Reach Out</span>
+          <p class="ready-step-d">Message us with your child's level and subject.</p>
+        </div>
+        <div class="ready-step">
+          <span class="ready-step-n">02</span>
+          <span class="ready-step-l">Get Matched</span>
+          <p class="ready-step-d">We pair you with a tutor who fits in personality and pedagogy.</p>
+        </div>
+        <div class="ready-step">
+          <span class="ready-step-n">03</span>
+          <span class="ready-step-l">Begin Lessons</span>
+          <p class="ready-step-d">Trial lesson within the week, in-person or online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ════════════════════════════════ -->
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand-row">
+          <img src="jjtutorial_logo.jpg" alt="JJ Tutorial" class="ft-logo">
+          <div class="ft-brand-text">
+            <div class="ft-brand-name">JJ Tutorial</div>
+            <div class="ft-brand-loc">Singapore</div>
+          </div>
+        </div>
+        <p class="ft-tag">Unlocking Abilities,<br>Maximising Potential.</p>
+      </div>
+      <div>
+        <p class="ft-lbl">Navigate</p>
+        <a href="Subjects.html" class="ft-a">Subjects</a>
+        <a href="Tutors.html" class="ft-a">Our Tutors</a>
+        <a href="JJ Tutorial Landing Page.html#book-section" class="ft-a">About Us</a>
+        <a href="https://wa.me/" target="_blank" class="ft-a">Contact</a>
+      </div>
+      <div>
+        <p class="ft-lbl">Contact</p>
+        <a href="https://wa.me/" target="_blank" class="ft-a">WhatsApp Us</a>
+        <p class="ft-lbl" style="margin-top:18px;">Follow</p>
+        <a href="#" class="ft-a">Instagram</a>
+        <a href="#" class="ft-a">LinkedIn</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© 2026 JJ Tutorial Singapore. All rights reserved.</span>
+      <span class="ft-langs">学习 · கல்வி · Belajar</span>
+    </div>
+  </footer>
+
+</body>
+</html>

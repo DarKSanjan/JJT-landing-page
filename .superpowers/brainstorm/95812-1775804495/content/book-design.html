@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JJT — Book Hero Design</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0f0f0f;
+  color: #F5EFE3;
+  font-family: Georgia, ui-serif, serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(20px, 5%, 56px);
+  background: transparent;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.nav.solid {
+  background: #F5EFE3;
+  box-shadow: 0 1px 0 rgba(26,26,26,0.09);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 32px; width: auto; object-fit: contain;
+  transition: filter 0.4s;
+}
+.nav.solid .nav-logo img { filter: none; }
+.nav:not(.solid) .nav-logo img { filter: brightness(0) invert(1); }
+.nav-links {
+  display: flex; align-items: center; gap: 28px; list-style: none;
+}
+.nav-links a {
+  font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; text-decoration: none;
+  transition: color 0.3s;
+}
+.nav.solid .nav-links a { color: #555; }
+.nav:not(.solid) .nav-links a { color: rgba(245,239,227,0.55); }
+.nav-links a:hover { color: #893C3B !important; }
+.nav-cta {
+  background: #893C3B !important;
+  color: #F5EFE3 !important;
+  padding: 8px 18px;
+}
+.nav:not(.solid) .nav-cta { background: #CBA763 !important; color: #1a1a1a !important; }
+
+/* ── SCROLL HINT (above book) ── */
+.scroll-hint {
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-family: system-ui, sans-serif; font-size: 9px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: rgba(245,239,227,0.35);
+  z-index: 10;
+  animation: fadeHint 2s ease-in-out infinite;
+}
+@keyframes fadeHint { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+.hint-line { width: 1px; height: 28px; background: linear-gradient(to bottom, transparent, rgba(203,167,99,0.5)); }
+
+/* ── BOOK STAGE ── */
+.book-stage {
+  width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  background: #0f0f0f;
+}
+
+.book-container {
+  position: relative;
+  width: min(88vw, 1020px);
+  height: min(74vh, 640px);
+  perspective: 1400px;
+  perspective-origin: center center;
+}
+
+/* ── PAGE BASE (always visible) ── */
+.page-spread {
+  position: absolute; inset: 0;
+  display: flex;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.75),
+    0 8px 24px rgba(0,0,0,0.5);
+  border-radius: 1px;
+}
+.page-l {
+  flex: 1; height: 100%;
+  background: #F5EFE3;
+  background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(26,26,26,0.048) 27px, rgba(26,26,26,0.048) 28px);
+  background-position: 0 56px;
+  border-right: 4px solid #893C3B;
+  padding: clamp(28px,5%,52px) clamp(24px,4.5%,48px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden; position: relative;
+}
+.page-r {
+  flex: 1; height: 100%;
+  background: #EDE5D5;
+  background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(26,26,26,0.038) 27px, rgba(26,26,26,0.038) 28px);
+  background-position: 0 56px;
+  padding: clamp(28px,5%,52px) clamp(24px,4.5%,48px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden; position: relative;
+}
+
+/* watermark */
+.wm {
+  position: absolute; bottom: -10px; right: -8px;
+  font-size: clamp(90px, 16vw, 160px); font-weight: 900;
+  color: rgba(137,60,59,0.05); line-height: 1;
+  pointer-events: none; user-select: none;
+}
+/* chapter bg number */
+.ch-bg {
+  position: absolute; top: 12px; right: 16px;
+  font-size: clamp(70px,12vw,110px); font-weight: 900;
+  color: rgba(137,60,59,0.055); line-height: 1;
+  pointer-events: none; user-select: none;
+}
+.pg-num {
+  font-family: ui-monospace, monospace; font-size: 10px;
+  font-style: italic; color: #bbb;
+}
+
+/* ── LEFT PAGE CONTENT ── */
+.eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-family: system-ui, sans-serif; font-size: clamp(8px,0.9vw,10px);
+  letter-spacing: 0.28em; text-transform: uppercase; color: #893C3B;
+  margin-bottom: clamp(10px,2vw,18px);
+}
+.eyebrow::before {
+  content: ''; display: inline-block;
+  width: 28px; height: 1px; background: #893C3B; flex-shrink: 0;
+}
+.logo-small {
+  height: clamp(28px, 4%, 44px); width: auto; object-fit: contain;
+  margin-bottom: clamp(8px,1.5vw,14px); opacity: 0.88;
+}
+.hero-h1 {
+  font-size: clamp(28px, 4.5vw, 56px); font-weight: 900;
+  color: #1a1a1a; line-height: 1.05; letter-spacing: -0.04em;
+  margin-bottom: clamp(12px,2vw,20px);
+}
+.hero-h1 .accent { color: #893C3B; }
+.hero-body {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(11px, 1.2vw, 13px); line-height: 1.75; color: #666;
+  max-width: 320px; margin-bottom: clamp(14px,2.5vw,22px);
+}
+.hero-body::first-letter {
+  font-size: 3.2em; font-weight: 900; color: #893C3B;
+  float: left; line-height: 0.72; margin-right: 6px; margin-top: 8px;
+}
+.cta-row { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.btn-main {
+  background: #893C3B; color: #F5EFE3;
+  font-family: system-ui, sans-serif; font-size: clamp(8px,0.9vw,10px);
+  font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: clamp(8px,1.2vw,12px) clamp(14px,2vw,20px); white-space: nowrap;
+  text-decoration: none;
+}
+.btn-ghost {
+  font-family: system-ui, sans-serif; font-size: clamp(8px,0.9vw,10px);
+  color: #893C3B; text-decoration: underline; letter-spacing: 0.12em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.mode-pills { display: flex; gap: 6px; }
+.pill {
+  font-family: system-ui, sans-serif; font-size: clamp(7px,0.8vw,9px);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 4px 10px; border: 1px solid;
+}
+.pill.active { background: #893C3B; border-color: #893C3B; color: #fff; }
+.pill.ghost { border-color: rgba(26,26,26,0.2); color: #aaa; }
+
+/* ── RIGHT PAGE CONTENT ── */
+.vision-hl {
+  font-size: clamp(14px,2vw,20px); line-height: 1.4; color: #1a1a1a;
+  margin-bottom: clamp(14px,2.5vw,22px);
+}
+.vision-hl strong { color: #893C3B; }
+.block { padding-left: 14px; border-left: 2px solid; margin-bottom: clamp(10px,1.8vw,18px); }
+.block-label {
+  font-family: ui-monospace, monospace; font-size: clamp(7px,0.75vw,9px);
+  letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 4px;
+}
+.block-text {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10px,1.1vw,12px); line-height: 1.68; color: #777;
+}
+.lang-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.lang-pill {
+  font-family: system-ui, sans-serif; font-size: clamp(8px,0.9vw,10px);
+  padding: clamp(3px,0.5vw,5px) clamp(8px,1.2vw,12px);
+  border: 1px solid rgba(26,26,26,0.15); color: #aaa;
+}
+.lang-pill.hi { color: #893C3B; }
+
+/* ── COVER PAGE (the flipping page) ── */
+.cover-page {
+  position: absolute; inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: none; /* controlled by JS */
+  cursor: grab;
+  z-index: 20;
+}
+.cover-front, .cover-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1px;
+}
+.cover-front {
+  background: linear-gradient(158deg, #9e4848 0%, #893C3B 35%, #6b2c2c 65%, #4a1818 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.cover-spine {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 20px;
+  background: linear-gradient(90deg, #1e0505 0%, #3a1010 60%, #5a2020 100%);
+  box-shadow: inset -4px 0 10px rgba(0,0,0,0.35);
+}
+.cover-wm {
+  position: absolute;
+  font-size: min(42vw, 400px); font-weight: 900;
+  color: rgba(203,167,99,0.04); line-height: 1;
+  letter-spacing: -0.06em; pointer-events: none; user-select: none;
+}
+.cover-inner {
+  display: flex; flex-direction: column;
+  align-items: center; gap: clamp(8px,1.5vw,14px);
+  position: relative;
+}
+.cover-logo {
+  height: clamp(56px, 8vw, 96px); width: auto; object-fit: contain;
+  filter: brightness(0) invert(1) sepia(0.5) saturate(0.4);
+  opacity: 0.82;
+}
+.cover-name {
+  font-size: clamp(48px, 8vw, 88px); font-weight: 900;
+  color: #CBA763; letter-spacing: 0.14em; line-height: 1;
+}
+.cover-rule { width: 68px; height: 1px; background: rgba(203,167,99,0.3); }
+.cover-sub {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(9px,1.1vw,12px);
+  color: rgba(203,167,99,0.6); letter-spacing: 0.32em;
+  text-transform: uppercase; text-align: center; line-height: 1.7;
+}
+.cover-foot {
+  position: absolute; bottom: clamp(18px,3%,28px);
+  font-family: system-ui, sans-serif; font-size: 9px;
+  color: rgba(203,167,99,0.25); letter-spacing: 0.22em; text-transform: uppercase;
+}
+/* drag corner hint */
+.corner-hint {
+  position: absolute; bottom: 16px; right: 16px;
+  width: 36px; height: 36px;
+  cursor: pointer;
+  animation: cornerPulse 2s ease-in-out infinite;
+}
+.corner-hint::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 50%, rgba(203,167,99,0.25) 50%);
+}
+@keyframes cornerPulse { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+/* back of cover = page-r style */
+.cover-back {
+  background: #EDE5D5;
+  background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(26,26,26,0.038) 27px, rgba(26,26,26,0.038) 28px);
+  background-position: 0 56px;
+  transform: rotateY(180deg);
+}
+
+/* ── CURL SHADOW ── */
+.curl-shadow {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 5;
+  background: linear-gradient(to right, rgba(0,0,0,0) 0%, transparent);
+  opacity: 0;
+  transition: opacity 0.05s;
+}
+/* shadow cast onto spread beneath */
+.spread-shadow {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 80px;
+  background: linear-gradient(to right, rgba(0,0,0,0.22), transparent);
+  opacity: 0;
+  pointer-events: none; z-index: 4;
+}
+
+/* ── PROGRESS DOTS ── */
+.progress-dots {
+  position: absolute; bottom: -32px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 8px;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(203,167,99,0.2); border: 1px solid rgba(203,167,99,0.3);
+  transition: background 0.3s;
+  cursor: pointer;
+}
+.dot.active { background: #CBA763; }
+
+/* ── LABELS ── */
+.label-bar {
+  text-align: center; margin-top: 52px;
+  font-family: system-ui, sans-serif;
+  font-size: 11px; color: #444; letter-spacing: 0.15em; text-transform: uppercase;
+}
+.label-bar span { color: #CBA763; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <img src="logo.jpg" alt="JJT Logo" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Ch. I &nbsp;Subjects</a></li>
+    <li><a href="#">Ch. II &nbsp;Our Tutors</a></li>
+    <li><a href="#">Ch. III &nbsp;About</a></li>
+    <li><a href="#" class="nav-cta">Enroll →</a></li>
+  </ul>
+</nav>
+
+<!-- BOOK -->
+<div class="book-stage">
+  <div class="book-container" id="book">
+
+    <!-- BASE SPREAD (always visible behind cover) -->
+    <div class="page-spread">
+      <!-- Left page -->
+      <div class="page-l">
+        <div class="wm">JJ</div>
+        <div>
+          <div class="eyebrow">JJ Tutorial Singapore</div>
+          <img src="logo.jpg" alt="" class="logo-small" />
+          <h1 class="hero-h1">
+            Unlocking<br>
+            <span class="accent">Abilities.</span><br>
+            Maximising<br>
+            Potential.
+          </h1>
+          <p class="hero-body">Singapore's tuition centre built around educators who genuinely care. Not an app, not an algorithm — real tutors with empathy and expertise.</p>
+          <div class="cta-row">
+            <a href="#" class="btn-main">Begin Your Journey</a>
+            <a href="#" class="btn-ghost">Meet Our Tutors →</a>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(26,26,26,0.09);padding-top:10px">
+          <span class="pg-num">i</span>
+          <div class="mode-pills">
+            <span class="pill active">In-Person</span>
+            <span class="pill ghost">Online</span>
+          </div>
+        </div>
+      </div>
+      <!-- Right page -->
+      <div class="page-r">
+        <div class="ch-bg">I</div>
+        <div>
+          <p class="vision-hl">
+            Every partner and tutee,<br>
+            <strong>our pride and talent.</strong>
+          </p>
+          <div class="block" style="border-color:#CBA763">
+            <div class="block-label" style="color:#CBA763">Our Mission</div>
+            <div class="block-text">Developing professionals with future-ready skills and knowledge. Equipping youths with well-rounded education and mentorship.</div>
+          </div>
+          <div class="block" style="border-color:#893C3B">
+            <div class="block-label" style="color:#893C3B">Our Motto</div>
+            <div class="block-text" style="font-style:italic">Unlocking Abilities, Maximising Potential.</div>
+          </div>
+          <div class="lang-pills">
+            <span class="lang-pill hi">English</span>
+            <span class="lang-pill hi">中文</span>
+            <span class="lang-pill">தமிழ்</span>
+            <span class="lang-pill">Bahasa</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(26,26,26,0.09);padding-top:10px">
+          <span style="font-family:system-ui;font-size:10px;color:#bbb">Unlocking Abilities · Maximising Potential</span>
+          <span class="pg-num">ii</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- shadow cast by cover as it flips -->
+    <div class="spread-shadow" id="spreadShadow"></div>
+
+    <!-- COVER (flips away on interact) -->
+    <div class="cover-page" id="cover">
+      <div class="cover-front">
+        <div class="cover-spine"></div>
+        <div class="cover-wm">JJT</div>
+        <div class="cover-inner">
+          <img src="logo.jpg" alt="JJT Logo" class="cover-logo" />
+          <div class="cover-name">JJT</div>
+          <div class="cover-rule"></div>
+          <div class="cover-sub">JJ Tutorial Singapore<br>Est. Singapore</div>
+        </div>
+        <div class="cover-foot">Unlocking Abilities · Maximising Potential</div>
+        <!-- corner drag hint -->
+        <div class="corner-hint" id="cornerHint"></div>
+        <!-- curl gradient on front face -->
+        <div class="curl-shadow" id="curlFront"></div>
+      </div>
+      <div class="cover-back"></div>
+    </div>
+
+    <!-- progress dots -->
+    <div class="progress-dots">
+      <div class="dot active" id="dot0" onclick="goTo(0)"></div>
+      <div class="dot" id="dot1" onclick="goTo(1)"></div>
+    </div>
+
+  </div>
+  <div class="scroll-hint" id="scrollHint">
+    <div class="hint-line"></div>
+    scroll or drag corner
+  </div>
+</div>
+
+<div class="label-bar">
+  <span>↑</span> This is the book hero — scroll or drag the corner to flip open. The rest of the page scrolls normally below.
+</div>
+
+<script>
+const cover = document.getElementById('cover');
+const curlFront = document.getElementById('curlFront');
+const spreadShadow = document.getElementById('spreadShadow');
+const scrollHint = document.getElementById('scrollHint');
+const nav = document.getElementById('nav');
+const dot0 = document.getElementById('dot0');
+const dot1 = document.getElementById('dot1');
+
+let currentAngle = 0;
+let targetAngle = 0;
+let isDragging = false;
+let startX = 0;
+let startAngle = 0;
+let isOpen = false;
+let raf = null;
+
+function setAngle(angle) {
+  // clamp 0 → -180
+  angle = Math.max(-180, Math.min(0, angle));
+  currentAngle = angle;
+
+  cover.style.transform = `rotateY(${angle}deg)`;
+
+  // progress 0 (closed) → 1 (open)
+  const p = Math.abs(angle) / 180;
+
+  // curl shadow on front face: darkens on right edge at start, left edge at end
+  if (p < 0.5) {
+    const intensity = p * 2; // 0→1 as page reaches 90°
+    curlFront.style.background = `linear-gradient(to left, rgba(0,0,0,${0.28 * intensity}), transparent 55%)`;
+    curlFront.style.opacity = '1';
+  } else {
+    const intensity = (1 - p) * 2;
+    curlFront.style.background = `linear-gradient(to right, rgba(0,0,0,${0.22 * intensity}), transparent 55%)`;
+    curlFront.style.opacity = '1';
+  }
+
+  // shadow cast onto spread beneath
+  const shadowIntensity = Math.sin(p * Math.PI); // peaks at 90°
+  spreadShadow.style.opacity = shadowIntensity;
+  spreadShadow.style.width = `${40 + 60 * (1 - Math.abs(p - 0.5) * 2)}px`;
+
+  // dots
+  dot0.classList.toggle('active', p < 0.5);
+  dot1.classList.toggle('active', p >= 0.5);
+
+  // hide scroll hint once moving
+  if (p > 0.05) scrollHint.style.opacity = '0';
+  else scrollHint.style.opacity = '1';
+
+  // nav solid once open
+  nav.classList.toggle('solid', p > 0.8);
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function animate() {
+  if (Math.abs(targetAngle - currentAngle) > 0.3) {
+    setAngle(lerp(currentAngle, targetAngle, 0.1));
+    raf = requestAnimationFrame(animate);
+  } else {
+    setAngle(targetAngle);
+    raf = null;
+  }
+}
+
+function goTo(page) {
+  targetAngle = page === 0 ? 0 : -180;
+  isOpen = page === 1;
+  if (!raf) raf = requestAnimationFrame(animate);
+}
+
+// SCROLL
+let bookScrollProgress = 0;
+window.addEventListener('wheel', (e) => {
+  if (isOpen) return;
+  e.preventDefault();
+  bookScrollProgress += e.deltaY * 0.003;
+  bookScrollProgress = Math.max(0, Math.min(1, bookScrollProgress));
+  targetAngle = -180 * bookScrollProgress;
+  if (bookScrollProgress >= 0.95) isOpen = true;
+  if (!raf) raf = requestAnimationFrame(animate);
+}, { passive: false });
+
+// DRAG
+cover.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  startX = e.clientX;
+  startAngle = currentAngle;
+  cover.style.cursor = 'grabbing';
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+});
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  const dx = e.clientX - startX;
+  const bookW = cover.offsetWidth;
+  const delta = (dx / bookW) * -180;
+  const newAngle = Math.max(-180, Math.min(0, startAngle + delta));
+  setAngle(newAngle);
+});
+window.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  cover.style.cursor = 'grab';
+  // snap to nearest
+  targetAngle = currentAngle < -90 ? -180 : 0;
+  isOpen = targetAngle === -180;
+  bookScrollProgress = isOpen ? 1 : 0;
+  raf = requestAnimationFrame(animate);
+});
+
+// corner hint click
+document.getElementById('cornerHint').addEventListener('click', (e) => {
+  e.stopPropagation();
+  goTo(1);
+});
+
+// tap on cover (mobile friendly)
+cover.addEventListener('click', (e) => {
+  if (Math.abs(currentAngle) < 10) goTo(1);
+});
+</script>
+
+</body>
+</html>

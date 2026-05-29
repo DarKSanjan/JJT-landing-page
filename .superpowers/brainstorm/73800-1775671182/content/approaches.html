@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Implementation Approaches</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #111; color: #F5EFE3; font-family: Georgia, serif; padding: 32px 24px 60px; }
+
+h1 { font-size: 20px; color: #CBA763; letter-spacing: -0.02em; margin-bottom: 6px; }
+.sub { font-family: system-ui, sans-serif; font-size: 13px; color: #666; margin-bottom: 36px; }
+
+.options { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+.opt {
+  border: 2px solid rgba(203,167,99,0.12);
+  padding: 24px 28px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  position: relative;
+}
+.opt:hover { border-color: rgba(203,167,99,0.35); }
+.opt.selected { border-color: #CBA763; }
+.opt.recommended::before {
+  content: '★ Recommended';
+  position: absolute; top: -1px; right: 20px;
+  background: #CBA763; color: #111;
+  font-family: system-ui, sans-serif; font-size: 9px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; padding: 3px 10px;
+}
+
+.opt-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.opt-letter {
+  width: 28px; height: 28px; background: #893C3B; color: #F5EFE3;
+  font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.opt-title { font-size: 17px; color: #F5EFE3; letter-spacing: -0.02em; }
+.opt-desc { font-family: system-ui, sans-serif; font-size: 13px; color: #777; line-height: 1.65; margin-bottom: 14px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tag {
+  font-family: system-ui, sans-serif; font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; padding: 3px 10px;
+  border: 1px solid rgba(203,167,99,0.2); color: rgba(203,167,99,0.6);
+}
+.tag.good { border-color: rgba(100,180,100,0.3); color: rgba(100,200,100,0.7); }
+.tag.warn { border-color: rgba(200,150,80,0.3); color: rgba(200,160,80,0.7); }
+
+.tradeoffs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pro, .con {
+  font-family: system-ui, sans-serif; font-size: 12px; line-height: 1.6;
+  padding: 10px 14px;
+}
+.pro { background: rgba(100,180,100,0.05); border-left: 2px solid rgba(100,180,100,0.3); color: #999; }
+.con { background: rgba(180,100,100,0.05); border-left: 2px solid rgba(180,100,100,0.3); color: #999; }
+.pro strong, .con strong { display: block; color: #ccc; margin-bottom: 4px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<h1>3 Approaches — How We Build the Page Flip</h1>
+<p class="sub">All three give you scroll + drag. The difference is in how realistic the curl looks and how we drive it.</p>
+
+<div class="options">
+
+  <div class="opt" id="optA" onclick="sel('A')">
+    <div class="opt-header">
+      <div class="opt-letter">A</div>
+      <div class="opt-title">Pure CSS 3D — Framer Motion scroll driver</div>
+    </div>
+    <div class="tags">
+      <span class="tag">No new libraries</span>
+      <span class="tag warn">Flat flip (no curl)</span>
+      <span class="tag good">Easiest</span>
+    </div>
+    <p class="opt-desc">Replace react-pageflip with our own CSS <code>rotateY</code> + <code>transform-style: preserve-3d</code>. Framer Motion's <code>useScroll</code> drives the rotation value. A drag handler on the page corner also controls it. Gradient pseudo-elements fake the shadow on the fold. Simple, zero extra deps.</p>
+    <div class="tradeoffs">
+      <div class="pro"><strong>Pros</strong>No extra installs. Fast. Already know Framer Motion.</div>
+      <div class="con"><strong>Cons</strong>The page is a flat rigid rectangle rotating on an axis — you can see it's not real paper.</div>
+    </div>
+  </div>
+
+  <div class="opt recommended" id="optB" onclick="sel('B')">
+    <div class="opt-header">
+      <div class="opt-letter">B</div>
+      <div class="opt-title">CSS 3D Flip + Moving Curl Shadow — GSAP driver</div>
+    </div>
+    <div class="tags">
+      <span class="tag">+GSAP (free)</span>
+      <span class="tag good">Best realism without canvas</span>
+      <span class="tag good">All browsers</span>
+    </div>
+    <p class="opt-desc">CSS <code>rotateY</code> for the flip + a gradient overlay on the flipping page that shifts and darkens the leading edge as it turns — this is what makes it feel like paper lifting. GSAP ScrollTrigger with <code>scrub: 1</code> drives both scroll and smooths the drag. The curl shadow is a CSS gradient that animates in sync with the rotation, darkening at the fold and fading toward the far edge. This is the <strong>sweet spot</strong> — 90% of the realism of canvas at 10% the complexity.</p>
+    <div class="tradeoffs">
+      <div class="pro"><strong>Pros</strong>Looks genuinely like paper. Smooth scrubbing. Works on Safari/mobile. Small addition — GSAP is 30 KB.</div>
+      <div class="con"><strong>Cons</strong>Adds GSAP dependency. Curl is still technically a flat plane with a shading illusion — not mathematically curved.</div>
+    </div>
+  </div>
+
+  <div class="opt" id="optC" onclick="sel('C')">
+    <div class="opt-header">
+      <div class="opt-letter">C</div>
+      <div class="opt-title">Canvas Bezier Curl — mathematically curved page</div>
+    </div>
+    <div class="tags">
+      <span class="tag">No libraries</span>
+      <span class="tag warn">Most complex</span>
+      <span class="tag good">Most realistic</span>
+    </div>
+    <p class="opt-desc">Draws the page turn on a <code>&lt;canvas&gt;</code> using a quadratic Bezier curve — the page actually bends like paper (Turn.js uses this technique). The HTML content is rendered into the canvas as an image snapshot, then the canvas math handles the curl, shadow, and back-face. Scroll and drag both move the Bezier control point.</p>
+    <div class="tradeoffs">
+      <div class="pro"><strong>Pros</strong>Physically accurate page bend. The gold standard for realistic book flip on web.</div>
+      <div class="con"><strong>Cons</strong>Significant complexity — rendering HTML content onto canvas requires <code>html2canvas</code> or image snapshots. Harder to keep content live/interactive inside the canvas.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function sel(c) {
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  document.getElementById('opt'+c).classList.add('selected');
+  if (window.__companion) window.__companion.select(c);
+}
+</script>
+</body>
+</html>

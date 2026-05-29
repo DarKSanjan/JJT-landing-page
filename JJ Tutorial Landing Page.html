@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JJ Tutorial Singapore</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* ── TOKENS ──────────────────────────────────────── */
+    :root {
+      --maroon:  #893C3B;
+      --gold:    #CBA763;
+      --cream:   #F5EFE3;
+      --cream2:  #EDE5D5;
+      --ink:     #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px; padding: 0 clamp(24px,5vw,56px);
+      display: flex; align-items: center; justify-content: space-between;
+      transition: height 0.45s cubic-bezier(0.4,0,0.2,1),
+                  padding 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .nav.scrolled {
+      height: 46px;
+      padding: 0 clamp(20px,4vw,44px);
+    }
+    .nav-bg {
+      position: absolute; inset: 0;
+      background: rgba(76,14,14,0);
+      backdrop-filter: blur(0px) saturate(1);
+      border-bottom: 1px solid rgba(203,167,99,0);
+      transition: background 0.5s, backdrop-filter 0.5s,
+                  border-color 0.5s, opacity 0.5s;
+    }
+    .nav.scrolled .nav-bg {
+      background: rgba(58,10,10,0.55);
+      backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid rgba(203,167,99,0.1);
+    }
+    .nav-logo {
+      height: 36px; width: 36px; object-fit: contain; border-radius: 50%;
+      position: relative; z-index: 1;
+      mix-blend-mode: multiply;
+      transition: height 0.45s cubic-bezier(0.4,0,0.2,1),
+                  width  0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .nav.scrolled .nav-logo { height: 28px; width: 28px; }
+    .nav-links { display: flex; gap: 36px; align-items: center; position: relative; z-index: 1; }
+    .nav-links a {
+      font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(245,239,227,0.58);
+      text-decoration: none; transition: color 0.2s, font-size 0.45s;
+    }
+    .nav.scrolled .nav-links a { font-size: 9.5px; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-enrol {
+      background: var(--gold) !important; color: var(--ink) !important;
+      padding: 9px 22px; font-weight: 600 !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-enrol:hover { opacity: 0.84 !important; }
+
+    /* ── CYCLE WORD ──────────────────────────────────── */
+    #cycleWord {
+      display: inline-block;
+      position: relative;
+      white-space: nowrap;
+    }
+    #cycleWord::after {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      background: var(--gold);
+      margin-left: 3px;
+      vertical-align: baseline;
+      height: 0.75em;
+      opacity: 1;
+      animation: cursorBlink 0.7s step-end infinite;
+    }
+    @keyframes cursorBlink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+    /* hide cursor when idle (not animating) */
+    #cycleWord.idle::after { animation-play-state: running; }
+    #cycleWord.typing::after { animation: none; opacity: 1; }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(148deg, #4a1818 0%, #2e0c0c 40%, #1a0606 100%);
+    }
+    .hero-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 110% 90% at 18% 50%, rgba(137,60,59,0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    /* hero-lines removed for cleaner look */
+    /* hero-wm removed */
+    .hero-content {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 clamp(40px,5vw,80px);
+      align-items: center;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 100vh;
+      padding: 0 clamp(44px,7vw,110px);
+    }
+    .hero-left {
+      display: flex; flex-direction: column; align-items: flex-start;
+      padding: clamp(100px,13vh,150px) 0 clamp(80px,10vh,120px);
+    }
+    .hero-right {
+      display: flex; flex-direction: column; align-items: flex-end;
+      gap: 0;
+      padding-bottom: 6vh;
+      border-left: 1px solid rgba(203,167,99,0.12);
+      padding-left: clamp(32px,4vw,64px);
+    }
+    .hero-stat {
+      padding: clamp(16px,2.4vh,24px) 0;
+      border-bottom: 1px solid rgba(203,167,99,0.1);
+      text-align: right;
+      width: 100%;
+    }
+    .hero-stat:last-child { border-bottom: none; }
+    .hero-stat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px,3.2vw,44px); font-weight: 900;
+      color: var(--gold); line-height: 1; letter-spacing: -0.02em;
+      display: block;
+    }
+    .hero-stat-l {
+      font-size: 8.5px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: rgba(245,239,227,0.32); display: block; margin-top: 4px;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 500; letter-spacing: 0.38em;
+      text-transform: uppercase; color: rgba(203,167,99,0.46);
+      margin-bottom: clamp(22px,3.5vh,36px);
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 36px; height: 1px;
+      background: rgba(203,167,99,0.35); flex-shrink: 0;
+    }
+    /* .hero-logo-img not used in new layout */
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px,7.2vw,94px); font-weight: 900;
+      line-height: 1.03; letter-spacing: -0.034em; color: var(--cream);
+      margin-bottom: clamp(10px,1.5vh,18px);
+      text-align: left;
+    }
+    .hero-h1 .gold { color: var(--gold); }
+    .hero-rule {
+      width: 56px; height: 1px;
+      background: rgba(203,167,99,0.22);
+      margin: clamp(20px,3vh,32px) 0;
+    }
+    .hero-sub {
+      font-size: clamp(13px,1.35vw,16px); line-height: 1.78;
+      color: rgba(245,239,227,0.4); max-width: 440px;
+      margin-bottom: clamp(36px,5vh,56px);
+      text-align: left;
+    }
+    .hero-btns { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .btn-p {
+      background: var(--gold); color: var(--ink);
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+      padding: 15px 36px; text-decoration: none;
+      transition: opacity 0.2s, transform 0.18s; display: inline-block;
+    }
+    .btn-p:hover { opacity: 0.84; transform: translateY(-2px); }
+    .btn-g {
+      font-size: 10.5px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(245,239,227,0.36); text-decoration: underline;
+      text-underline-offset: 4px; transition: color 0.2s;
+    }
+    .btn-g:hover { color: rgba(245,239,227,0.68); }
+    .scroll-cue {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .scroll-cue-line {
+      width: 1px; height: 46px;
+      background: linear-gradient(to bottom, transparent, rgba(203,167,99,0.45));
+      animation: cueAnim 2.2s ease-in-out infinite;
+    }
+    @keyframes cueAnim { 0%,100%{opacity:.2;transform:scaleY(.8);} 55%{opacity:.9;transform:scaleY(1);} }
+    .scroll-cue-txt {
+      font-size: 8px; letter-spacing: 0.36em; text-transform: uppercase;
+      color: rgba(203,167,99,0.28);
+    }
+
+    /* ── BOOK SECTION ───────────────────────────────── */
+    #book-section {
+      width: 100%; height: 100vh;
+      background: #0b0908;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    #book-section::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -58%);
+      width: min(95vw, 1100px); height: 600px;
+      background: radial-gradient(ellipse at center,
+        rgba(137,60,59,0.18) 0%, rgba(203,167,99,0.05) 42%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .book-stage {
+      position: relative;
+    }
+
+    /* Book container */
+    .book-wrap {
+      position: relative;
+      width: min(90vw, 1020px);
+      height: min(70vh, 620px);
+      cursor: grab;
+      user-select: none;
+    }
+    .book-wrap:active { cursor: grabbing; }
+
+    /* Physical book dressing */
+    .b-spine {
+      position: absolute; left: -9px; top: 4px; bottom: 4px; width: 14px; z-index: 6;
+      background: linear-gradient(90deg, #060101 0%, #1a0404 42%, #350a0a 80%, #1a0404 100%);
+      border-radius: 3px 0 0 3px;
+      box-shadow: -3px 0 14px rgba(0,0,0,0.75), inset -2px 0 8px rgba(0,0,0,0.55);
+    }
+    .b-spine::after {
+      content: 'JJT';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%) rotate(90deg);
+      font-family: 'Playfair Display', serif;
+      font-size: 8.5px; font-weight: 700; letter-spacing: 0.46em;
+      color: rgba(203,167,99,0.28); white-space: nowrap;
+    }
+    .b-edges {
+      position: absolute; right: -5px; top: 8px; bottom: 8px; width: 7px; z-index: 2;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(240,237,228,0.76) 0px, rgba(240,237,228,0.76) 1px,
+        rgba(216,211,200,0.3) 1px, rgba(216,211,200,0.3) 2px
+      );
+    }
+    .b-shadow {
+      position: absolute; inset: 0; z-index: 0;
+      box-shadow:
+        0 54px 130px rgba(0,0,0,0.88),
+        0 22px 52px rgba(0,0,0,0.64),
+        0 0 0 1px rgba(0,0,0,0.18);
+      border-radius: 1px;
+      pointer-events: none;
+    }
+
+    /* Each flip page: full-spread width, rotate around left edge */
+    .book-page {
+      position: absolute; inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      border-radius: 1px;
+    }
+    .pf { /* page face */
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+    }
+    .pf-back {
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--cream2);
+      background-image: repeating-linear-gradient(
+        transparent, transparent 27px,
+        rgba(26,26,26,0.03) 27px, rgba(26,26,26,0.03) 28px
+      );
+    }
+    /* Right-edge curl highlight — updated via JS */
+    .p-curl {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 90px;
+      pointer-events: none; z-index: 3;
+    }
+
+    /* Left page half */
+    .pg-l {
+      flex: 1; height: 100%;
+      padding: clamp(28px,4.5%,54px) clamp(24px,4%,50px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; position: relative;
+      background: var(--cream);
+      background-image: repeating-linear-gradient(
+        transparent, transparent 27px,
+        rgba(26,26,26,0.042) 27px, rgba(26,26,26,0.042) 28px
+      );
+      background-position: 0 56px;
+      border-right: 3px solid rgba(137,60,59,0.48);
+    }
+    .pg-l::after {
+      content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 34px;
+      background: linear-gradient(to left, rgba(0,0,0,0.058), transparent);
+      pointer-events: none;
+    }
+
+    /* Right page half */
+    .pg-r {
+      flex: 1; height: 100%;
+      padding: clamp(28px,4.5%,54px) clamp(24px,4%,50px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; position: relative;
+      background: var(--cream2);
+      background-image: repeating-linear-gradient(
+        transparent, transparent 27px,
+        rgba(26,26,26,0.034) 27px, rgba(26,26,26,0.034) 28px
+      );
+      background-position: 0 56px;
+    }
+    .pg-r::before {
+      content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 34px;
+      background: linear-gradient(to right, rgba(0,0,0,0.048), transparent);
+      pointer-events: none;
+    }
+
+    /* Page type helpers */
+    .pg-ey {
+      display: flex; align-items: center; gap: 10px;
+      font-size: clamp(7px,0.7vw,8.5px); letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--maroon); font-weight: 600;
+      margin-bottom: clamp(8px,1.5vw,20px);
+    }
+    .pg-ey::before { content:''; width:22px; height:1px; background:var(--maroon); flex-shrink:0; }
+    .pg-h {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px,3.8vw,52px); font-weight: 900;
+      color: var(--ink); line-height: 1.03; letter-spacing: -0.04em;
+      margin-bottom: clamp(10px,1.6vw,20px);
+    }
+    .pg-h .a { color: var(--maroon); }
+    .pg-body {
+      font-size: clamp(10px,1vw,12.5px); line-height: 1.82; color: #666;
+      max-width: 295px; margin-bottom: clamp(12px,1.8vw,22px);
+    }
+    .pg-body::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2em; font-weight: 900; color: var(--maroon);
+      float: left; line-height: 0.68; margin-right: 6px; margin-top: 9px;
+    }
+    .pg-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .pg-btn {
+      background: var(--maroon); color: var(--cream);
+      font-size: clamp(7px,0.7vw,8.5px); font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: clamp(8px,1.1vw,12px) clamp(14px,1.9vw,20px);
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .pg-btn:hover { opacity: 0.82; }
+    .pg-lnk {
+      font-size: clamp(7px,0.7vw,8.5px); color: var(--maroon);
+      text-decoration: underline; text-underline-offset: 2px;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .pg-ft {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(26,26,26,0.09); padding-top: 10px;
+    }
+    .pg-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 10px; font-style: italic; color: #c0b8a8;
+    }
+    .pg-wm {
+      position: absolute; bottom: -10px; right: -8px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(80px,13vw,142px); font-weight: 900;
+      color: rgba(137,60,59,0.036); line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    .pg-vision {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(13px,1.65vw,20px); line-height: 1.44; color: var(--ink);
+      margin-bottom: clamp(12px,1.8vw,20px);
+    }
+    .pg-vision strong { color: var(--maroon); }
+    .pg-blk { padding-left: 12px; border-left: 2px solid; margin-bottom: clamp(10px,1.5vw,15px); }
+    .pg-blk-lbl {
+      font-size: clamp(6.5px,0.66vw,8px); letter-spacing: 0.26em;
+      text-transform: uppercase; margin-bottom: 4px; font-weight: 600;
+    }
+    .pg-blk-txt { font-size: clamp(10px,0.96vw,12px); line-height: 1.76; color: #777; }
+    .pill { font-size: clamp(6px,0.62vw,7.5px); letter-spacing: 0.2em; text-transform: uppercase; padding: 3px 9px; border: 1px solid; }
+    .pill-on  { background:var(--maroon); border-color:var(--maroon); color:#fff; }
+    .pill-off { border-color:rgba(26,26,26,0.14); color:#c0b8a8; }
+    .s-row { display:flex; align-items:baseline; gap:8px; padding:5.5px 0; border-bottom:1px solid rgba(26,26,26,0.07); }
+    .s-row:last-child { border-bottom:none; }
+    .s-n { font-size:8px; color:var(--gold); min-width:18px; font-weight:500; }
+    .s-nm { font-family:'Playfair Display',serif; font-size:clamp(11px,1.05vw,13.5px); font-weight:700; color:var(--ink); flex:1; }
+    .s-lv { font-size:7.5px; color:#c0b8a8; letter-spacing:0.06em; }
+    .tc { display:flex; align-items:center; gap:11px; padding:8px 0; border-bottom:1px solid rgba(26,26,26,0.07); }
+    .tc:last-child { border-bottom:none; }
+    .tc-av {
+      width:36px; height:36px; border-radius:50%; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Playfair Display',serif; font-size:13px; font-weight:700; color:rgba(255,255,255,.9);
+      overflow:hidden; position:relative;
+    }
+    .tc-av img { width:100%; height:100%; object-fit:cover; display:block; }
+    .tc-av-photo { background:#2a0c0c; }
+    .tc-nm { font-family:'Playfair Display',serif; font-size:12px; font-weight:700; color:var(--ink); }
+    .tc-sb { font-size:8.5px; color:#999; margin-top:2px; }
+    .lg-row { display:flex; gap:5px; flex-wrap:wrap; }
+    .lg { font-size:clamp(7px,.72vw,9px); padding:2px 9px; border:1px solid rgba(26,26,26,.13); color:#aaa; }
+    .lg-hi { color:var(--maroon); border-color:rgba(137,60,59,.22)!important; }
+
+    /* ── MAROON COVER ─────────────────────────────── */
+    .cover {
+      width:100%; height:100%;
+      background: linear-gradient(148deg, #3d1212 0%, #2a0c0c 55%, #160606 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      overflow:hidden; position:relative;
+    }
+    /* Subtle noise texture via repeating pattern */
+    .cov-gr {
+      position:absolute;inset:0;
+      background-image:
+        repeating-linear-gradient(transparent,transparent 27px,rgba(203,167,99,.022) 27px,rgba(203,167,99,.022) 28px),
+        repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(203,167,99,.006) 80px,rgba(203,167,99,.006) 81px);
+      pointer-events:none;
+    }
+    /* Inset frame */
+    .cov-frame {
+      position:absolute;
+      top:16px;right:16px;bottom:16px;left:16px;
+      border:1px solid rgba(203,167,99,.22);
+      pointer-events:none;
+    }
+    .cov-frame::before {
+      content:'';position:absolute;
+      top:6px;right:6px;bottom:6px;left:6px;
+      border:1px solid rgba(203,167,99,.08);
+    }
+    /* Spine accent */
+    .cov-sa { position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#060101 0%,#160404 55%,#300808 100%);box-shadow:inset -4px 0 12px rgba(0,0,0,.6); }
+    .cov-in { display:flex;flex-direction:column;align-items:center;gap:0;position:relative;padding:0 clamp(28px,5%,52px);text-align:center;width:100%; }
+    .cov-top-label { font-size:clamp(7px,.68vw,8.5px);letter-spacing:.5em;text-transform:uppercase;color:rgba(203,167,99,.38);margin-bottom:clamp(16px,2.8vw,28px); }
+    .cov-logo {
+      height:clamp(56px,8vw,88px);width:clamp(56px,8vw,88px);
+      object-fit:cover;border-radius:50%;
+      display:block;margin:0 auto clamp(14px,2.2vw,22px);
+      box-shadow:
+        0 4px 14px rgba(0,0,0,.5),
+        0 0 0 1px rgba(203,167,99,.3),
+        0 0 0 4px rgba(137,60,59,.4);
+    }
+    .cov-monogram {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(58px,9.5vw,108px);font-weight:900;color:var(--gold);
+      letter-spacing:-.02em;line-height:1;
+      margin-bottom:clamp(10px,1.6vw,18px);
+    }
+    .cov-divider {
+      display:flex;align-items:center;gap:12px;
+      width:min(220px,60%);margin-bottom:clamp(10px,1.6vw,18px);
+    }
+    .cov-divider-line { flex:1;height:1px;background:rgba(203,167,99,.28); }
+    .cov-divider-dot { width:4px;height:4px;border-radius:50%;background:rgba(203,167,99,.4);flex-shrink:0; }
+    .cov-name { font-size:clamp(8px,.82vw,10px);letter-spacing:.46em;text-transform:uppercase;color:rgba(203,167,99,.44);line-height:1;margin-bottom:clamp(3px,.5vw,5px); }
+    .cov-motto { font-family:'Playfair Display',serif;font-size:clamp(9px,.95vw,12px);font-style:italic;color:rgba(203,167,99,.32);line-height:1.6;margin-top:clamp(14px,2vw,20px); }
+    .cov-yr { position:absolute;bottom:clamp(28px,4%,42px);font-size:7.5px;color:rgba(203,167,99,.2);letter-spacing:.32em;text-transform:uppercase; }
+    .cov-corner {
+      position:absolute;bottom:0;right:0;width:58px;height:58px;
+      background:transparent;border:none;cursor:pointer;overflow:hidden;
+    }
+    .cov-corner::before {
+      content:'';position:absolute;bottom:0;right:0;
+      border-style:solid;border-width:0 0 58px 58px;
+      border-color:transparent transparent rgba(203,167,99,.15) transparent;
+      transition:border-color .22s;
+    }
+    .cov-corner:hover::before { border-color:transparent transparent rgba(203,167,99,.42) transparent; }
+    .cov-corner::after {
+      content:'↗';position:absolute;bottom:9px;right:11px;
+      font-size:10px;color:rgba(203,167,99,.44);
+      animation:cCorner 2.6s ease-in-out infinite;
+    }
+    @keyframes cCorner { 0%,100%{opacity:.18;} 60%{opacity:.9;} }
+
+    /* Cast shadow */
+    .cast-shad {
+      position:absolute;top:0;bottom:0;left:0;width:72px;z-index:15;
+      background:linear-gradient(to right,rgba(0,0,0,.32),transparent);
+      pointer-events:none;opacity:0;
+      will-change:opacity,width;
+    }
+
+    /* Progress dots */
+    .p-dots {
+      position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);
+      display:flex;gap:10px;
+    }
+    .pdot {
+      width:7px;height:7px;border-radius:50%;
+      background:rgba(203,167,99,.1);border:1px solid rgba(203,167,99,.2);
+      transition:background .3s,transform .28s;cursor:pointer;padding:0;
+    }
+    .pdot.on { background:var(--gold);transform:scale(1.42); }
+
+    .book-hint {
+      position:absolute;bottom:26px;right:clamp(24px,4vw,52px);
+      font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;
+      color:rgba(203,167,99,.18);
+    }
+
+    /* ── READY SECTION (hero-matched) ────────────── */
+    .ready {
+      position: relative;
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .ready-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(148deg, #4a1818 0%, #2e0c0c 40%, #1a0606 100%);
+    }
+    .ready-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 110% 90% at 82% 50%, rgba(137,60,59,0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .ready-content {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 clamp(40px,5vw,80px);
+      align-items: center;
+      width: 100%;
+      max-width: 1280px;
+      padding: clamp(88px,12vh,140px) clamp(44px,7vw,110px);
+    }
+    .ready-left {
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .ready-right {
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: 0;
+      border-left: 1px solid rgba(203,167,99,0.12);
+      padding-left: clamp(32px,4vw,64px);
+    }
+    .ready-step {
+      padding: clamp(16px,2.4vh,24px) 0;
+      border-bottom: 1px solid rgba(203,167,99,0.1);
+      width: 280px; max-width: 36vw;
+    }
+    .ready-step:last-child { border-bottom: none; }
+    .ready-step-n {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px,2.4vw,32px); font-weight: 900;
+      color: var(--gold); line-height: 1; letter-spacing: -0.02em;
+      display: block;
+    }
+    .ready-step-l {
+      font-size: 8.5px; letter-spacing: 0.26em; text-transform: uppercase;
+      color: rgba(245,239,227,0.32); display: block; margin-top: 6px;
+    }
+    .ready-step-d {
+      font-size: 12px; line-height: 1.6;
+      color: rgba(245,239,227,0.46); margin-top: 8px;
+    }
+    .ready-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 9px; font-weight: 500; letter-spacing: 0.38em;
+      text-transform: uppercase; color: rgba(203,167,99,0.46);
+      margin-bottom: clamp(22px,3.5vh,36px);
+    }
+    .ready-eyebrow::before {
+      content: ''; width: 36px; height: 1px;
+      background: rgba(203,167,99,0.35); flex-shrink: 0;
+    }
+    .ready-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px,6vw,78px); font-weight: 900;
+      line-height: 1.03; letter-spacing: -0.034em; color: var(--cream);
+      margin-bottom: clamp(10px,1.5vh,18px);
+      text-align: left;
+    }
+    .ready-h2 .gold { color: var(--gold); }
+    .ready-rule {
+      width: 56px; height: 1px;
+      background: rgba(203,167,99,0.22);
+      margin: clamp(20px,3vh,32px) 0;
+    }
+    .ready-sub {
+      font-size: clamp(13px,1.35vw,16px); line-height: 1.78;
+      color: rgba(245,239,227,0.4); max-width: 440px;
+      margin-bottom: clamp(36px,5vh,56px);
+      text-align: left;
+    }
+    .ready-btns { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .rbtn-p {
+      background: var(--gold); color: var(--ink);
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+      padding: 15px 36px; text-decoration: none;
+      transition: opacity 0.2s, transform 0.18s; display: inline-block;
+    }
+    .rbtn-p:hover { opacity: 0.84; transform: translateY(-2px); }
+    .rbtn-g {
+      font-size: 10.5px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(245,239,227,0.36); text-decoration: underline;
+      text-underline-offset: 4px; transition: color 0.2s;
+    }
+    .rbtn-g:hover { color: rgba(245,239,227,0.68); }
+    @media (max-width: 880px) {
+      .ready-content { grid-template-columns: 1fr; gap: 56px 0; }
+      .ready-right { border-left: none; border-top: 1px solid rgba(203,167,99,0.12); padding-left: 0; padding-top: 32px; }
+      .ready-step { width: 100%; max-width: none; }
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer { background:#0d0b0a;color:var(--cream); }
+    .ft-grid {
+      padding:clamp(52px,7vw,90px) clamp(40px,7vw,82px) clamp(36px,4vw,54px);
+      display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:52px;
+    }
+    .ft-brand-row { display:flex;align-items:center;gap:14px;margin-bottom:18px; }
+    .ft-logo {
+      height:52px;width:52px;object-fit:contain;border-radius:50%;
+      background:rgba(245,239,227,.04);
+      padding:3px;
+      border:1px solid rgba(203,167,99,.18);
+    }
+    .ft-brand-text { display:flex;flex-direction:column;gap:2px; }
+    .ft-brand-name { font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--cream);letter-spacing:-.01em;line-height:1; }
+    .ft-brand-loc { font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500; }
+    .ft-tag { font-size:11px;line-height:1.8;color:rgba(245,239,227,.25); }
+    .ft-lbl { font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px; }
+    .ft-a { display:block;font-size:12px;margin-bottom:11px;color:rgba(245,239,227,.34);text-decoration:none;transition:color .2s; }
+    .ft-a:hover { color:var(--gold); }
+    .ft-bot {
+      padding:20px clamp(40px,7vw,82px);
+      border-top:1px solid rgba(245,239,227,.044);
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .ft-copy { font-size:10px;color:rgba(245,239,227,.17); }
+    .ft-langs { font-size:13px;letter-spacing:.15em;color:rgba(245,239,227,.09); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ══════════════════════════════════ -->
+  <nav class="nav" id="siteNav">
+    <div class="nav-bg"></div>
+    <img src="jjtutorial_logo.jpg" alt="JJT" class="nav-logo">
+    <div class="nav-links">
+      <a href="Subjects.html">Subjects</a>
+      <a href="Tutors.html">Our Tutors</a>
+      <a href="#book-section">About</a>
+      <a href="https://wa.me/" target="_blank" class="nav-enrol">Enrol →</a>
+    </div>
+  </nav>
+
+  <!-- ═══════ HERO ══════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <p class="hero-eyebrow">JJ Tutorial Singapore</p>
+        <h1 class="hero-h1">
+          Unlocking<br>
+          Abilities.<br>
+          <span class="gold">Maximising<br>
+          <span id="cycleWord" class="idle">Potential</span>.</span>
+        </h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="hero-sub">
+          Singapore's tuition centre built around educators who genuinely care —
+          not an app, not an algorithm.
+        </p>
+        <div class="hero-btns">
+          <a href="https://wa.me/" target="_blank" class="btn-p">Enrol via WhatsApp →</a>
+          <a href="#book-section" class="btn-g">Explore our story ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-stat">
+          <span class="hero-stat-n">12</span>
+          <span class="hero-stat-l">Subjects</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-n">PSLE</span>
+          <span class="hero-stat-l">to A-Level</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-n">2021</span>
+          <span class="hero-stat-l">Est. Singapore</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <div class="scroll-cue-line"></div>
+      <span class="scroll-cue-txt">scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════ BOOK SECTION ══════════════════════════ -->
+  <div id="book-section">
+    <div class="book-stage">
+      <div class="book-wrap" id="bookWrap">
+
+        <div class="b-shadow" aria-hidden="true"></div>
+        <div class="b-spine"  aria-hidden="true"></div>
+        <div class="b-edges"  aria-hidden="true"></div>
+
+        <!-- PAGE 4 — permanent base: CTA / About (z:1) -->
+        <div class="book-page" style="z-index:1;pointer-events:none;">
+          <div class="pf">
+            <div class="pg-l">
+              <div class="pg-wm" aria-hidden="true">IV</div>
+              <div>
+                <div class="pg-ey">Chapter III · About JJT</div>
+                <div class="pg-blk" style="border-color:var(--gold);margin-top:6px;">
+                  <div class="pg-blk-lbl" style="color:var(--gold);">Our Mission</div>
+                  <div class="pg-blk-txt">Developing professionals with future-ready skills. Equipping youths with well-rounded education and mentorship.</div>
+                </div>
+                <div class="pg-blk" style="border-color:var(--maroon);">
+                  <div class="pg-blk-lbl" style="color:var(--maroon);">Our Vision</div>
+                  <div class="pg-blk-txt">To be Singapore's most trusted tuition network — where every learner feels seen and every tutor is valued.</div>
+                </div>
+                <div class="pg-blk" style="border-color:var(--maroon);">
+                  <div class="pg-blk-lbl" style="color:var(--maroon);">Our Motto</div>
+                  <div class="pg-blk-txt" style="font-style:italic;">Unlocking Abilities, Maximising Potential.</div>
+                </div>
+              </div>
+              <div class="pg-ft">
+                <span class="pg-num">vii</span>
+              </div>
+            </div>
+            <div class="pg-r">
+              <div>
+                <div class="pg-ey" style="margin-bottom:clamp(14px,2.4vw,28px);">Ready to begin?</div>
+                <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,4.6vw,58px);font-weight:900;color:var(--ink);line-height:1.03;letter-spacing:-.04em;margin-bottom:clamp(10px,1.5vw,18px);">
+                  Join JJT<br><span style="color:var(--maroon);">Today.</span>
+                </h2>
+                <p style="font-size:clamp(10px,1vw,12.5px);color:#777;line-height:1.8;max-width:255px;margin-bottom:clamp(16px,2.2vw,26px);">
+                  Online or in-person — we're here for you. Message us on WhatsApp to find your tutor and get started this week.
+                </p>
+                <a href="https://wa.me/" target="_blank" class="pg-btn">Enrol via WhatsApp →</a>
+                <p style="font-size:8px;color:#c0b8a8;margin-top:16px;letter-spacing:.06em;">Or scroll down to explore more ↓</p>
+              </div>
+              <div class="pg-ft">
+                <span style="font-size:8px;color:#c0b8a8;">Unlocking Abilities · Maximising Potential</span>
+                <span class="pg-num">viii</span>
+              </div>
+            </div>
+          </div>
+          <div class="pf pf-back"></div>
+        </div>
+
+        <!-- PAGE 3 — Tutors (z:10) -->
+        <div class="book-page" id="pg3" style="z-index:10;">
+          <div class="pf">
+            <div class="pg-l">
+              <div class="pg-wm" aria-hidden="true">III</div>
+              <div>
+                <div class="pg-ey">Chapter II · Our Tutors</div>
+                <h2 class="pg-h">Real Tutors.<br><span class="a">Real Care.</span></h2>
+                <p class="pg-body">
+                  Every tutor at JJT is trained, vetted, and equipped with our own resources. We hire for empathy first, credentials second.
+                </p>
+                <div class="pg-row">
+                  <a href="Tutors.html" class="pg-btn">Meet All Tutors →</a>
+                </div>
+              </div>
+              <div class="pg-ft">
+                <span class="pg-num">v</span>
+                <span style="font-size:7.5px;color:#c0b8a8;letter-spacing:.06em;">NUS · NTU · SMU</span>
+              </div>
+            </div>
+            <div class="pg-r">
+              <div>
+                <div class="pg-ey" style="margin-bottom:clamp(10px,1.6vw,18px);">Tutor Highlights</div>
+                <div data-live-tutor-highlights>
+                  <div class="tc">
+                    <div class="tc-av" style="background:linear-gradient(135deg,#893C3B,#CBA763);">JJ</div>
+                    <div><div class="tc-nm">Co-Founder &amp; Lead</div><div class="tc-sb">Mathematics · Chinese</div></div>
+                  </div>
+                  <div class="tc">
+                    <div class="tc-av" style="background:linear-gradient(135deg,#4a1818,#893C3B);">SR</div>
+                    <div><div class="tc-nm">Senior Tutor</div><div class="tc-sb">English · Literature</div></div>
+                  </div>
+                  <div class="tc">
+                    <div class="tc-av" style="background:linear-gradient(135deg,#1a3a1a,#3a6a3a);">TK</div>
+                    <div><div class="tc-nm">Subject Specialist</div><div class="tc-sb">Physics · Chemistry</div></div>
+                  </div>
+                </div>
+                <p style="font-size:8.5px;color:#bbb;margin-top:14px;line-height:1.68;">
+                  Full profiles &amp; availability at<br>
+                  <span style="color:var(--maroon);">jjtutorial.sg/tutors</span>
+                </p>
+              </div>
+              <div class="pg-ft">
+                <span style="font-size:8px;color:#c0b8a8;">Graduate educators</span>
+                <span class="pg-num">vi</span>
+              </div>
+            </div>
+          </div>
+          <div class="pf pf-back"></div>
+          <div class="p-curl" id="curl3"></div>
+        </div>
+
+        <!-- PAGE 2 — Subjects (z:20) -->
+        <div class="book-page" id="pg2" style="z-index:20;">
+          <div class="pf">
+            <div class="pg-l">
+              <div class="pg-wm" aria-hidden="true">II</div>
+              <div>
+                <div class="pg-ey">Chapter I · Subjects</div>
+                <h2 class="pg-h">12 Subjects.<br><span class="a">Every Level.</span></h2>
+                <p class="pg-body">
+                  From PSLE to A-Levels — sciences, humanities and the arts, taught by tutors who specialise, not generalise.
+                </p>
+                <div class="pg-row" style="margin-top:6px;">
+                  <a href="Subjects.html" class="pg-btn">View All Subjects →</a>
+                </div>
+              </div>
+              <div class="pg-ft">
+                <span class="pg-num">iii</span>
+                <span class="pill pill-on" style="font-size:6px;">12 Subjects</span>
+              </div>
+            </div>
+            <div class="pg-r">
+              <div style="flex:1;overflow:hidden;">
+                <div class="pg-ey" style="margin-bottom:clamp(4px,.8vw,10px);">Programme List</div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">01</span><span class="s-nm">English</span><span class="s-lv">PSLE · O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">02</span><span class="s-nm">English Literature</span><span class="s-lv">O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">03</span><span class="s-nm">Chinese</span><span class="s-lv">PSLE · O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">04</span><span class="s-nm">Mathematics</span><span class="s-lv">PSLE · O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">05</span><span class="s-nm">Chemistry</span><span class="s-lv">O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">06</span><span class="s-nm">Biology</span><span class="s-lv">O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">07</span><span class="s-nm">Physics</span><span class="s-lv">O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">08</span><span class="s-nm">Computer Science</span><span class="s-lv">O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">09</span><span class="s-nm">Geography</span><span class="s-lv">O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">10</span><span class="s-nm">History</span><span class="s-lv">O · A</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">11</span><span class="s-nm">Economics</span><span class="s-lv">A-Level</span></div>
+                <div class="s-row" style="padding:3.5px 0;"><span class="s-n">12</span><span class="s-nm">Art &amp; Design</span><span class="s-lv">O · A</span></div>
+              </div>
+              <div class="pg-ft">
+                <span style="font-size:8px;color:#c0b8a8;">PSLE · O-Level · A-Level</span>
+                <span class="pg-num">iv</span>
+              </div>
+            </div>
+          </div>
+          <div class="pf pf-back"></div>
+          <div class="p-curl" id="curl2"></div>
+        </div>
+
+        <!-- PAGE 1 — Intro / Mission (z:30) -->
+        <div class="book-page" id="pg1" style="z-index:30;">
+          <div class="pf">
+            <div class="pg-l">
+              <div class="pg-wm" aria-hidden="true">JJ</div>
+              <div>
+                <div class="pg-ey">JJ Tutorial Singapore</div>
+                <h1 class="pg-h">
+                  Unlocking<br>
+                  <span class="a">Abilities.</span><br>
+                  Maximising<br>
+                  Potential.
+                </h1>
+                <p class="pg-body">
+                  Singapore's tuition centre built around educators who genuinely care. Not an app, not an algorithm — real tutors with empathy and expertise.
+                </p>
+                <div class="pg-row">
+                  <a href="https://wa.me/" target="_blank" class="pg-btn">Begin Your Journey</a>
+                  <a href="Tutors.html" class="pg-lnk">Meet Tutors →</a>
+                </div>
+              </div>
+              <div class="pg-ft">
+                <span class="pg-num">i</span>
+                <div style="display:flex;gap:5px;">
+                  <span class="pill pill-on">In-Person</span>
+                  <span class="pill pill-off">Online</span>
+                </div>
+              </div>
+            </div>
+            <div class="pg-r">
+              <div>
+                <p class="pg-vision">
+                  Every partner and tutee,<br>
+                  <strong>our pride and talent.</strong>
+                </p>
+                <div class="pg-blk" style="border-color:var(--gold);">
+                  <div class="pg-blk-lbl" style="color:var(--gold);">Our Mission</div>
+                  <div class="pg-blk-txt">Developing professionals with future-ready skills and knowledge. Equipping youths with well-rounded education and mentorship.</div>
+                </div>
+                <div class="pg-blk" style="border-color:var(--maroon);">
+                  <div class="pg-blk-lbl" style="color:var(--maroon);">Our Motto</div>
+                  <div class="pg-blk-txt" style="font-style:italic;">Unlocking Abilities, Maximising Potential.</div>
+                </div>
+                <div class="lg-row">
+                  <span class="lg lg-hi">English</span>
+                  <span class="lg lg-hi">中文</span>
+                  <span class="lg">தமிழ்</span>
+                  <span class="lg">Bahasa</span>
+                </div>
+              </div>
+              <div class="pg-ft">
+                <span style="font-size:8.5px;color:#c0b8a8;">Unlocking Abilities · Maximising Potential</span>
+                <span class="pg-num">ii</span>
+              </div>
+            </div>
+          </div>
+          <div class="pf pf-back"></div>
+          <div class="p-curl" id="curl1"></div>
+        </div>
+
+        <!-- PAGE 0 — Maroon Cover (z:40) -->
+        <div class="book-page" id="pg0" style="z-index:40;">
+          <div class="pf">
+            <div class="cover">
+              <div class="cov-sa"    aria-hidden="true"></div>
+              <div class="cov-gr"    aria-hidden="true"></div>
+              <div class="cov-frame" aria-hidden="true"></div>
+              <div class="cov-in">
+                <p class="cov-top-label">JJ Tutorial · Singapore</p>
+                <img src="jjtutorial_logo.jpg" alt="" class="cov-logo">
+                <div class="cov-monogram">JJT</div>
+                <div class="cov-divider" aria-hidden="true">
+                  <div class="cov-divider-line"></div>
+                  <div class="cov-divider-dot"></div>
+                  <div class="cov-divider-line"></div>
+                </div>
+                <p class="cov-name">JJ Tutorial Singapore</p>
+                <p class="cov-motto">Unlocking Abilities,<br>Maximising Potential.</p>
+              </div>
+              <div class="cov-yr">Est. 2021 · Singapore</div>
+              <button class="cov-corner" id="cornerBtn" aria-label="Open book"></button>
+            </div>
+          </div>
+          <div class="pf pf-back"></div>
+          <div class="p-curl" id="curl0"></div>
+        </div>
+
+        <!-- Cast shadow -->
+        <div class="cast-shad" id="castShad" aria-hidden="true"></div>
+
+        <!-- Progress dots -->
+        <nav class="p-dots" aria-label="Book navigation">
+          <button class="pdot on" id="dot0" aria-label="Cover"></button>
+          <button class="pdot"    id="dot1" aria-label="Intro"></button>
+          <button class="pdot"    id="dot2" aria-label="Subjects"></button>
+          <button class="pdot"    id="dot3" aria-label="Tutors"></button>
+          <button class="pdot"    id="dot4" aria-label="CTA"></button>
+        </nav>
+
+      </div><!-- /.book-wrap -->
+    </div><!-- /.book-stage -->
+    <span class="book-hint" aria-hidden="true">scroll to turn pages</span>
+  </div><!-- /#book-section -->
+
+  <!-- ═══════ READY ════════════════════════════════ -->
+  <section class="ready" id="ready">
+    <div class="ready-bg"></div>
+    <div class="ready-vignette" aria-hidden="true"></div>
+
+    <div class="ready-content">
+      <div class="ready-left">
+        <p class="ready-eyebrow">Begin Your Journey</p>
+        <h2 class="ready-h2">
+          Ready to<br>
+          begin?<br>
+          <span class="gold">We're ready<br>for you.</span>
+        </h2>
+        <div class="ready-rule" aria-hidden="true"></div>
+        <p class="ready-sub">
+          Join JJT Singapore — online or in person. Real tutors, real care,
+          real results. Your first lesson is one message away.
+        </p>
+        <div class="ready-btns">
+          <a href="https://wa.me/" target="_blank" class="rbtn-p">Enrol via WhatsApp →</a>
+          <a href="Subjects.html" class="rbtn-g">Browse subjects ↗</a>
+        </div>
+      </div>
+
+      <div class="ready-right">
+        <div class="ready-step">
+          <span class="ready-step-n">01</span>
+          <span class="ready-step-l">Reach Out</span>
+          <p class="ready-step-d">Message us on WhatsApp with your child's level and subject.</p>
+        </div>
+        <div class="ready-step">
+          <span class="ready-step-n">02</span>
+          <span class="ready-step-l">Get Matched</span>
+          <p class="ready-step-d">We pair you with a tutor who fits in personality and pedagogy.</p>
+        </div>
+        <div class="ready-step">
+          <span class="ready-step-n">03</span>
+          <span class="ready-step-l">Begin Lessons</span>
+          <p class="ready-step-d">Trial lesson within the week, in-person or online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ════════════════════════════════ -->
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand-row">
+          <img src="jjtutorial_logo.jpg" alt="JJ Tutorial" class="ft-logo">
+          <div class="ft-brand-text">
+            <div class="ft-brand-name">JJ Tutorial</div>
+            <div class="ft-brand-loc">Singapore</div>
+          </div>
+        </div>
+        <p class="ft-tag">Unlocking Abilities,<br>Maximising Potential.</p>
+      </div>
+      <div>
+        <p class="ft-lbl">Navigate</p>
+        <a href="Subjects.html" class="ft-a">Subjects</a>
+        <a href="Tutors.html" class="ft-a">Our Tutors</a>
+        <a href="#book-section" class="ft-a">About Us</a>
+        <a href="https://wa.me/" target="_blank" class="ft-a">Contact</a>
+      </div>
+      <div>
+        <p class="ft-lbl">Contact</p>
+        <a href="https://wa.me/" target="_blank" class="ft-a">WhatsApp Us</a>
+        <p class="ft-lbl" style="margin-top:18px;">Follow</p>
+        <a href="#" class="ft-a">Instagram</a>
+        <a href="#" class="ft-a">LinkedIn</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© 2026 JJ Tutorial Singapore. All rights reserved.</span>
+      <span class="ft-langs">学习 · கல்வி · Belajar</span>
+    </div>
+  </footer>
+
+  <script src="public/js/live-tutors.js?v=20260529-4"></script>
+  <script>
+    // ── Cycling headline word ──────────────────────
+    (function() {
+      const words        = ['Potential', 'Abilities', 'Futures', 'Confidence', 'Results'];
+      const el           = document.getElementById('cycleWord');
+      let wordIdx        = 0;
+      const TYPE_SPEED   = 68;
+      const DELETE_SPEED = 42;
+      const PAUSE_AFTER  = 2400;
+      const PAUSE_BEFORE = 320;
+
+      function typeWord(word, cb) {
+        el.classList.remove('idle'); el.classList.add('typing');
+        let i = 0;
+        (function step() {
+          el.textContent = word.slice(0, ++i);
+          if (i < word.length) setTimeout(step, TYPE_SPEED);
+          else { el.classList.remove('typing'); el.classList.add('idle'); cb(); }
+        })();
+      }
+
+      function deleteWord(cb) {
+        el.classList.remove('idle'); el.classList.add('typing');
+        (function step() {
+          const txt = el.textContent;
+          if (!txt.length) { el.classList.remove('typing'); el.classList.add('idle'); return cb(); }
+          el.textContent = txt.slice(0, -1);
+          setTimeout(step, DELETE_SPEED);
+        })();
+      }
+
+      function cycle() {
+        setTimeout(() => {
+          deleteWord(() => {
+            wordIdx = (wordIdx + 1) % words.length;
+            setTimeout(() => typeWord(words[wordIdx], cycle), PAUSE_BEFORE);
+          });
+        }, PAUSE_AFTER);
+      }
+
+      setTimeout(cycle, PAUSE_AFTER);
+    })();
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Init book after a short delay so layout is fully painted
+    setTimeout(initBook, 150);
+
+    // ── Nav ───────────────────────────────────────
+    ScrollTrigger.create({
+      trigger: '#hero',
+      start: 'bottom 80%',
+      onEnter:     () => document.getElementById('siteNav').classList.add('scrolled'),
+      onLeaveBack: () => document.getElementById('siteNav').classList.remove('scrolled'),
+    });
+
+    function initBook() {
+
+    // ── Book Setup ────────────────────────────────
+    const FLIPS   = 4;
+    const pages   = ['pg0','pg1','pg2','pg3'].map(id => document.getElementById(id));
+    const curls   = ['curl0','curl1','curl2','curl3'].map(id => document.getElementById(id));
+    const dots    = [0,1,2,3,4].map(i => document.getElementById('dot'+i));
+    const cast    = document.getElementById('castShad');
+    const bookEl  = document.getElementById('bookWrap');
+
+    // Give each page its own perspective (avoids shared 3D context z-index issues)
+    gsap.set(pages, { transformPerspective: 1900, transformOrigin: 'left center' });
+
+    // Sequential flip timeline
+    const tl = gsap.timeline({ paused: true });
+    pages.forEach(pg => tl.to(pg, { rotationY: -180, ease: 'none', duration: 1 }));
+
+    // ── Visual feedback ───────────────────────────
+    function applyVisuals(progress) {
+      const active = Math.min(FLIPS - 1, Math.floor(progress * FLIPS));
+      const local  = (progress * FLIPS) % 1;
+
+      // Curl highlight on the active page's right edge
+      for (let i = 0; i < FLIPS; i++) {
+        if (!curls[i]) continue;
+        if (i === active) {
+          // Bell-shaped shine: peaks at localP=0.5
+          const bell   = Math.sin(local * Math.PI);
+          const fade   = local < 0.5 ? local * 2 : (1 - local) * 2;
+          const shine  = bell * fade * 0.34;
+          curls[i].style.background = shine > 0.005
+            ? `linear-gradient(to left,
+                rgba(255,255,255,${(shine * 0.72).toFixed(3)}) 0%,
+                rgba(255,255,255,${(shine * 0.22).toFixed(3)}) 28%,
+                transparent 62%)`
+            : 'none';
+        } else {
+          curls[i].style.background = 'none';
+        }
+      }
+
+      // Cast shadow: waxes then wanes as page turns
+      const shadowPeak = Math.sin(local * Math.PI);
+      cast.style.opacity = (shadowPeak * 0.56).toFixed(3);
+      cast.style.width   = Math.round(40 + 52 * Math.max(0, 0.5 - Math.abs(local - 0.5))) + 'px';
+
+      // Dots
+      const cur = Math.round(progress * FLIPS);
+      dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+    }
+
+    // ── ScrollTrigger ─────────────────────────────
+    let stRef;
+    stRef = ScrollTrigger.create({
+      trigger:   '#book-section',
+      start:     'top top',
+      end:       `+=${FLIPS * 100}%`,
+      pin:       true,
+      scrub:     1.1,
+      animation: tl,
+      onUpdate:  self => applyVisuals(self.progress),
+    });
+
+    // ── Snap helper ───────────────────────────────
+    function snapTo(page) {
+      const target = page / FLIPS;
+      stRef.disable();
+      gsap.killTweensOf(tl);
+      gsap.to(tl, {
+        progress: target,
+        duration: 0.68,
+        ease: 'power3.out',
+        onUpdate:   () => applyVisuals(tl.progress()),
+        onComplete: () => {
+          stRef.enable();
+          window.scrollTo({ top: stRef.start + target * (stRef.end - stRef.start) });
+        },
+      });
+    }
+
+    // Corner button
+    document.getElementById('cornerBtn').addEventListener('click', () => snapTo(1));
+
+    // Dot clicks
+    dots.forEach((d, i) => d.addEventListener('click', () => snapTo(i)));
+
+    // ── Pointer drag ──────────────────────────────
+    let drag = false, dStartX = 0, dStartP = 0;
+
+    bookEl.addEventListener('pointerdown', e => {
+      drag    = true;
+      dStartX = e.clientX;
+      dStartP = tl.progress();
+      stRef.disable();
+      gsap.killTweensOf(tl);
+      bookEl.setPointerCapture(e.pointerId);
+    });
+
+    bookEl.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const delta = (dStartX - e.clientX) / bookEl.offsetWidth * 0.42;
+      const p     = Math.max(0, Math.min(1, dStartP + delta));
+      tl.progress(p);
+      applyVisuals(p);
+    });
+
+    const endDrag = () => {
+      if (!drag) return;
+      drag = false;
+      snapTo(Math.round(tl.progress() * FLIPS));
+    };
+    bookEl.addEventListener('pointerup',     endDrag);
+    bookEl.addEventListener('pointercancel', endDrag);
+
+    // Force ScrollTrigger to re-measure now that layout is stable
+    ScrollTrigger.refresh();
+
+    } // end initBook
+  </script>
+</body>
+</html>
