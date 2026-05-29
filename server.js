@@ -46,23 +46,6 @@ function getTutorCache() {
   return tutorCache;
 }
 
-app.get('/api/debug', async (req, res) => {
-  const { MongoClient } = require('mongodb');
-  const uri = process.env.MONGODB_URI;
-  const db = process.env.MONGODB_DB;
-  const col = process.env.MONGODB_TUTORS_COLLECTION || 'tutors';
-  if (!uri) return res.json({ error: 'NO_URI', env: Object.keys(process.env).filter(k => k.startsWith('MONGO')) });
-  try {
-    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 8000 });
-    await client.connect();
-    const count = await client.db(db).collection(col).countDocuments({ role: 'tutor', isActive: true });
-    const total = await client.db(db).collection(col).countDocuments({});
-    await client.close();
-    res.json({ db, col, matchingTutors: count, totalDocs: total });
-  } catch (e) {
-    res.json({ error: e.message });
-  }
-});
 
 app.get('/api/tutors', async (req, res) => {
   try {
