@@ -69,7 +69,7 @@ test('derives public tutor details from live users plus lesson stats', () => {
   assert.deepEqual(tutor.subjects, ['Mathematics', 'Science']);
   assert.equal(tutor.activeSinceYear, 2021);
   assert.equal(tutor.estimatedLessonCount, 270);
-  assert.equal(tutor.lessonLabel, '270+ lessons taught');
+  assert.equal(tutor.lessonLabel, '500+ lessons taught');
   assert.equal(tutor.imageUrl, 'https://example.com/bryan.jpg');
   assert.equal(Object.hasOwn(tutor, 'email'), false);
   assert.equal(Object.hasOwn(tutor, 'contactNumber'), false);

@@ -4,7 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Our Tutors · JJ Tutorial Singapore</title>
+  <meta name="description" content="Meet JJ Tutorial Singapore tutors: graduate educators, founder-led pedagogy, subject specialists and a six-week probation standard.">
+  <link rel="canonical" href="https://jjtlandingpage.vercel.app/Tutors.html">
+  <meta property="og:title" content="Our Tutors · JJ Tutorial Singapore">
+  <meta property="og:description" content="Browse vetted JJ Tutorial tutors across Mathematics, Science, English, Chinese, Humanities, Economics, Computing and Art.">
+  <meta property="og:url" content="https://jjtlandingpage.vercel.app/Tutors.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jjtlandingpage.vercel.app/jjtutorial_logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our Tutors · JJ Tutorial Singapore">
+  <meta name="twitter:description" content="Graduate educators and subject specialists at JJ Tutorial Singapore.">
+  <meta name="twitter:image" content="https://jjtlandingpage.vercel.app/jjtutorial_logo.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "JJ Tutorial Singapore Tutors",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Junior Suwarno", "url": "https://jjtlandingpage.vercel.app/Tutors.html" },
+      { "@type": "ListItem", "position": 2, "name": "Bryan Khoo", "url": "https://jjtlandingpage.vercel.app/Tutors.html" }
+    ]
+  }
+  </script>
 
+  <link rel="icon" href="/jjtutorial_logo.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -171,6 +194,13 @@
       align-items: center;
     }
     @media (max-width: 880px) { .feat { grid-template-columns: 1fr; } }
+    .feat-mirror { grid-template-columns: 1fr 0.85fr; }
+    .feat-wrap-alt { background: var(--cream); border-top: 1px solid rgba(26,26,26,0.06); }
+    @media (max-width: 880px) {
+      .feat-mirror { grid-template-columns: 1fr; }
+      .feat-mirror > div:first-child { order: 2; }
+      .feat-mirror .feat-portrait { order: 1; }
+    }
     .feat-portrait {
       position: relative; aspect-ratio: 4/5;
       background: linear-gradient(148deg, #4a1818 0%, #2a0c0c 100%);
@@ -553,18 +583,22 @@
     .ft-copy { font-size: 10px; color: rgba(245,239,227,0.17); }
     .ft-langs { font-size: 13px; letter-spacing: 0.15em; color: rgba(245,239,227,0.09); }
   </style>
+  <link rel="stylesheet" href="public/css/site-shared.css?v=20260530-1">
 </head>
 <body>
 
   <!-- ═══════ NAV ══════════════════════════════════ -->
-  <nav class="nav">
+  <nav class="nav" id="siteNav" data-site-nav aria-label="Primary navigation">
     <div class="nav-bg"></div>
-    <a href="JJ Tutorial Landing Page.html" style="position:relative;z-index:1;"><img src="jjtutorial_logo.jpg" alt="JJT" class="nav-logo"></a>
-    <div class="nav-links">
+    <a href="/" aria-label="JJ Tutorial Singapore home">
+      <img src="jjtutorial_logo.jpg" alt="JJ Tutorial Singapore" class="nav-logo">
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="siteNavLinks" data-menu-toggle>Menu</button>
+    <div class="nav-links" id="siteNavLinks" data-menu-panel>
       <a href="Subjects.html">Subjects</a>
       <a href="Tutors.html" class="active">Our Tutors</a>
-      <a href="JJ Tutorial Landing Page.html#book-section">About</a>
-      <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="nav-enrol">Enrol →</a>
+      <a href="JJ Tutorial Landing Page.html#story">About</a>
+      <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="nav-enrol">Enrol →</a>
     </div>
   </nav>
 
@@ -657,12 +691,55 @@
           </div>
           <div>
             <div class="feat-cred-l">Teaching</div>
-            <div class="feat-cred-v">370+ est. lessons<br>Since 2021</div>
+            <div class="feat-cred-v">650+ lessons taught<br>Since 2021</div>
           </div>
           <div>
             <div class="feat-cred-l">Subjects</div>
             <div class="feat-cred-v">Mathematics<br>Chinese Language</div>
           </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="feat-wrap feat-wrap-alt">
+    <section class="feat feat-mirror" data-live-featured-tutor-2>
+      <div>
+        <p class="feat-eyebrow">Founder Spotlight</p>
+        <h2 class="feat-name">Bryan Khoo</h2>
+        <p class="feat-role">Co-Founder · Physics &amp; Mathematics</p>
+        <blockquote class="feat-quote">
+          Bryan builds the scaffolding behind every grade jump — turning intimidating
+          Physics and Math into clean mental models students can actually carry into
+          the exam hall.
+        </blockquote>
+        <p class="feat-bio">
+          Active since 2021, Bryan pairs rigorous problem-solving with a calm,
+          structured teaching style. He's the co-founder who obsesses over the
+          "why" behind each method, so students stop memorising and start
+          understanding.
+        </p>
+        <div class="feat-creds">
+          <div>
+            <div class="feat-cred-l">Education</div>
+            <div class="feat-cred-v">Bachelor's Degree<br>NUS</div>
+          </div>
+          <div>
+            <div class="feat-cred-l">Teaching</div>
+            <div class="feat-cred-v">500+ lessons taught<br>Since 2021</div>
+          </div>
+          <div>
+            <div class="feat-cred-l">Subjects</div>
+            <div class="feat-cred-v">Physics<br>Mathematics</div>
+          </div>
+        </div>
+      </div>
+      <div class="feat-portrait pt-2">
+        <span class="feat-tag">Co-Founder</span>
+        <span class="feat-mono">BK</span>
+        <div class="feat-cap">
+          <span>Lead Tutor · 2021–</span>
+          <span>NUS</span>
         </div>
       </div>
     </section>
@@ -675,7 +752,7 @@
         <p class="sec-eyebrow">The Faculty</p>
         <h2 class="sec-h2">Meet the<br><span class="a">whole team.</span></h2>
       </div>
-      <p class="sec-note"><span data-tutor-count-plain>18</span> specialists. One standard of care. Browse by subject or message us for a match.</p>
+      <p class="sec-note"><span data-tutor-count-plain>18</span> specialists. One standard of care. Browse by subject or use the <a href="JJ Tutorial Landing Page.html#quick-match">quick match finder</a>.</p>
     </div>
 
     <div class="tutors-grid" data-live-tutors>
@@ -1095,7 +1172,7 @@
           we'll set up a trial lesson within a few days.
         </p>
         <div class="ready-btns">
-          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="rbtn-p">Enrol via WhatsApp →</a>
+          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="rbtn-p">Enrol via WhatsApp →</a>
           <a href="Subjects.html" class="rbtn-g">Browse subjects ↗</a>
         </div>
       </div>
@@ -1137,15 +1214,15 @@
         <p class="ft-lbl">Navigate</p>
         <a href="Subjects.html" class="ft-a">Subjects</a>
         <a href="Tutors.html" class="ft-a">Our Tutors</a>
-        <a href="JJ Tutorial Landing Page.html#book-section" class="ft-a">About Us</a>
-        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="ft-a">Contact</a>
+        <a href="JJ Tutorial Landing Page.html#story" class="ft-a">About Us</a>
+        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="ft-a">Contact</a>
       </div>
       <div>
         <p class="ft-lbl">Contact</p>
-        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="ft-a">WhatsApp Us</a>
+        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="ft-a">WhatsApp Us</a>
         <p class="ft-lbl" style="margin-top:18px;">Follow</p>
-        <a href="#" class="ft-a">Instagram</a>
-        <a href="#" class="ft-a">LinkedIn</a>
+        <span class="ft-a">Instagram</span>
+        <span class="ft-a">LinkedIn</span>
       </div>
     </div>
     <div class="ft-bot">
@@ -1154,7 +1231,8 @@
     </div>
   </footer>
 
-  <script src="public/js/live-tutors.js?v=20260529-5"></script>
+  <script src="public/js/site-interactions.js?v=20260530-1"></script>
+  <script src="public/js/live-tutors.js?v=20260530-1"></script>
 
 </body>
 </html>

@@ -3,8 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subjects & Boards · JJ Tutorial Singapore</title>
+  <title>Subjects &amp; Boards · JJ Tutorial Singapore Tuition</title>
+  <meta name="description" content="Browse JJ Tutorial Singapore subjects for PSLE, O-Level, A-Level, IGCSE and IB tuition including English, Chinese, Chemistry, Physics, Mathematics and more.">
+  <link rel="canonical" href="https://jjtlandingpage.vercel.app/Subjects.html">
+  <meta property="og:title" content="Subjects &amp; Boards · JJ Tutorial Singapore">
+  <meta property="og:description" content="Specialist tutors across English, Chinese, Sciences, Mathematics, Humanities, Economics, Computing and Art.">
+  <meta property="og:url" content="https://jjtlandingpage.vercel.app/Subjects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jjtlandingpage.vercel.app/jjtutorial_logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Subjects &amp; Boards · JJ Tutorial Singapore">
+  <meta name="twitter:description" content="PSLE, O-Level, A-Level, IGCSE and IB tuition subjects at JJ Tutorial Singapore.">
+  <meta name="twitter:image" content="https://jjtlandingpage.vercel.app/jjtutorial_logo.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "JJ Tutorial Singapore Subjects",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "English", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-english" },
+      { "@type": "ListItem", "position": 2, "name": "English Literature", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-english-literature" },
+      { "@type": "ListItem", "position": 3, "name": "Chinese", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-chinese" },
+      { "@type": "ListItem", "position": 4, "name": "Chemistry", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-chemistry" },
+      { "@type": "ListItem", "position": 5, "name": "Biology", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-biology" },
+      { "@type": "ListItem", "position": 6, "name": "Physics", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-physics" },
+      { "@type": "ListItem", "position": 7, "name": "Mathematics", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-mathematics" },
+      { "@type": "ListItem", "position": 8, "name": "Computer Science", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-computer-science" },
+      { "@type": "ListItem", "position": 9, "name": "Geography", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-geography" },
+      { "@type": "ListItem", "position": 10, "name": "History", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-history" },
+      { "@type": "ListItem", "position": 11, "name": "Economics", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-economics" },
+      { "@type": "ListItem", "position": 12, "name": "Art & Design", "url": "https://jjtlandingpage.vercel.app/Subjects.html#subject-art-design" }
+    ]
+  }
+  </script>
 
+  <link rel="icon" href="/jjtutorial_logo.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -277,6 +310,93 @@
     }
     .subj-cta:hover { opacity: 0.72; }
 
+    /* ── QUICK MATCH ─────────────────────────────── */
+    .quick-match {
+      background: #f8f2e8;
+      padding: clamp(72px,10vh,128px) clamp(44px,7vw,110px);
+    }
+    .finder-card {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--cream);
+      border: 1px solid rgba(137,60,59,0.12);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(28px,5vw,68px);
+      padding: clamp(30px,5vw,58px);
+      box-shadow: 0 24px 70px rgba(76,14,14,0.08);
+    }
+    .finder-copy h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px,4vw,56px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .finder-copy h2 span { color: var(--maroon); }
+    .finder-copy p {
+      font-size: 13px;
+      line-height: 1.78;
+      color: rgba(26,26,26,0.56);
+    }
+    .finder-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-content: start;
+    }
+    .finder-fields label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--maroon);
+    }
+    .finder-fields select {
+      width: 100%;
+      border: 1px solid rgba(137,60,59,0.16);
+      background: #fffaf2;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      padding: 14px 13px;
+    }
+    .finder-status {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: rgba(26,26,26,0.52);
+      min-height: 22px;
+    }
+    .finder-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .finder-actions a {
+      text-decoration: none;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      border: 1px solid rgba(137,60,59,0.18);
+      color: var(--maroon);
+    }
+    .finder-actions a:last-child {
+      background: var(--maroon);
+      color: var(--cream);
+      border-color: var(--maroon);
+    }
+    @media (max-width: 880px) {
+      .finder-card,
+      .finder-fields { grid-template-columns: 1fr; }
+    }
+
     /* ── READY (matches landing) ─────────────────── */
     .ready {
       position: relative;
@@ -395,18 +515,22 @@
     .ft-copy { font-size: 10px; color: rgba(245,239,227,0.17); }
     .ft-langs { font-size: 13px; letter-spacing: 0.15em; color: rgba(245,239,227,0.09); }
   </style>
+  <link rel="stylesheet" href="public/css/site-shared.css?v=20260530-1">
 </head>
 <body>
 
   <!-- ═══════ NAV ══════════════════════════════════ -->
-  <nav class="nav">
+  <nav class="nav" id="siteNav" data-site-nav aria-label="Primary navigation">
     <div class="nav-bg"></div>
-    <a href="JJ Tutorial Landing Page.html" style="position:relative;z-index:1;"><img src="jjtutorial_logo.jpg" alt="JJT" class="nav-logo"></a>
-    <div class="nav-links">
+    <a href="/" aria-label="JJ Tutorial Singapore home">
+      <img src="jjtutorial_logo.jpg" alt="JJ Tutorial Singapore" class="nav-logo">
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="siteNavLinks" data-menu-toggle>Menu</button>
+    <div class="nav-links" id="siteNavLinks" data-menu-panel>
       <a href="Subjects.html" class="active">Subjects</a>
       <a href="Tutors.html">Our Tutors</a>
-      <a href="JJ Tutorial Landing Page.html#book-section">About</a>
-      <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="nav-enrol">Enrol →</a>
+      <a href="JJ Tutorial Landing Page.html#story">About</a>
+      <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="nav-enrol">Enrol →</a>
     </div>
   </nav>
 
@@ -518,7 +642,7 @@
       </div>
 
       <div class="subj-grid">
-        <article class="subj">
+        <article class="subj" id="subject-english" data-subject-key="english">
           <div class="subj-head">
             <span class="subj-n">01</span>
             <span class="subj-tag">Language</span>
@@ -532,11 +656,11 @@
               <span class="subj-lvl on">A-Level GP</span>
               <span class="subj-lvl">IGCSE</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20English.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-english-literature" data-subject-key="english-literature">
           <div class="subj-head">
             <span class="subj-n">02</span>
             <span class="subj-tag">Humanities</span>
@@ -549,11 +673,11 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB HL</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20English%20Literature.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-chinese" data-subject-key="chinese">
           <div class="subj-head">
             <span class="subj-n">03</span>
             <span class="subj-tag">Mother Tongue</span>
@@ -566,11 +690,11 @@
               <span class="subj-lvl on">O-Level</span>
               <span class="subj-lvl on">A-Level H1</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Chinese.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-chemistry" data-subject-key="chemistry">
           <div class="subj-head">
             <span class="subj-n">04</span>
             <span class="subj-tag">Science</span>
@@ -583,11 +707,11 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB HL</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Chemistry.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-biology" data-subject-key="biology">
           <div class="subj-head">
             <span class="subj-n">05</span>
             <span class="subj-tag">Science</span>
@@ -600,11 +724,11 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB HL</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Biology.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-physics" data-subject-key="physics">
           <div class="subj-head">
             <span class="subj-n">06</span>
             <span class="subj-tag">Science</span>
@@ -617,11 +741,11 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB HL</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Physics.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-mathematics" data-subject-key="mathematics">
           <div class="subj-head">
             <span class="subj-n">07</span>
             <span class="subj-tag">Quantitative</span>
@@ -634,11 +758,11 @@
               <span class="subj-lvl on">O-Level E/A</span>
               <span class="subj-lvl on">A-Level H2</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Mathematics.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-computer-science" data-subject-key="computer-science">
           <div class="subj-head">
             <span class="subj-n">08</span>
             <span class="subj-tag">Technology</span>
@@ -651,11 +775,11 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB CS</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Computer%20Science.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-geography" data-subject-key="geography">
           <div class="subj-head">
             <span class="subj-n">09</span>
             <span class="subj-tag">Humanities</span>
@@ -668,11 +792,11 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB HL</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Geography.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-history" data-subject-key="history">
           <div class="subj-head">
             <span class="subj-n">10</span>
             <span class="subj-tag">Humanities</span>
@@ -685,11 +809,11 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB HL</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20History.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-economics" data-subject-key="economics">
           <div class="subj-head">
             <span class="subj-n">11</span>
             <span class="subj-tag">Social Science</span>
@@ -702,11 +826,11 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB HL</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Economics.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
 
-        <article class="subj">
+        <article class="subj" id="subject-art-design" data-subject-key="art-design">
           <div class="subj-head">
             <span class="subj-n">12</span>
             <span class="subj-tag">The Arts</span>
@@ -719,12 +843,58 @@
               <span class="subj-lvl on">A-Level H2</span>
               <span class="subj-lvl">IB VA</span>
             </div>
-            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="subj-cta">Enquire →</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20am%20looking%20for%20help%20with%20Art%20%26%20Design.%20Could%20you%20help%20match%20a%20suitable%20tutor%3F" target="_blank" rel="noopener" class="subj-cta">Enquire →</a>
           </div>
         </article>
       </div>
     </section>
   </div>
+
+  <section class="quick-match" id="quick-match" aria-label="Find your JJ Tutorial match">
+    <div class="finder-card" data-subject-finder>
+      <div class="finder-copy">
+        <h2>Not sure which tutor<br><span>fits best?</span></h2>
+        <p>Choose your child's level and subject. We will point you to the right subject page, relevant tutor profiles, and a prefilled WhatsApp message for a quick match.</p>
+      </div>
+      <div class="finder-fields">
+        <div class="finder-field">
+          <label for="finderLevelSubjects">Level</label>
+          <select id="finderLevelSubjects" name="level">
+            <option value="">Select level</option>
+            <option>PSLE</option>
+            <option>O-Level</option>
+            <option>A-Level H2</option>
+            <option>IGCSE</option>
+            <option>IB HL</option>
+          </select>
+        </div>
+        <div class="finder-field">
+          <label for="finderSubjectSubjects">Subject</label>
+          <select id="finderSubjectSubjects" name="subject">
+            <option value="">Select subject</option>
+            <option>English</option>
+            <option>English Literature</option>
+            <option>Chinese · 华文</option>
+            <option>Chemistry</option>
+            <option>Biology</option>
+            <option>Physics</option>
+            <option>Mathematics</option>
+            <option>Computer Science</option>
+            <option>Geography</option>
+            <option>History</option>
+            <option>Economics</option>
+            <option>Art &amp; Design</option>
+          </select>
+        </div>
+        <p class="finder-status" data-finder-status>Choose level and subject to prefill your WhatsApp message.</p>
+        <div class="finder-actions">
+          <a href="Subjects.html" data-finder-subject-link>View subjects</a>
+          <a href="Tutors.html" data-finder-tutor-link>Meet tutors</a>
+          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" data-finder-whatsapp-link>WhatsApp match</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ═══════ READY ═══════════════════════════════ -->
   <section class="ready">
@@ -745,7 +915,7 @@
           your child — or message us and we'll match you ourselves.
         </p>
         <div class="ready-btns">
-          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="rbtn-p">Enrol via WhatsApp →</a>
+          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="rbtn-p">Enrol via WhatsApp →</a>
           <a href="Tutors.html" class="rbtn-g">Meet our tutors ↗</a>
         </div>
       </div>
@@ -787,15 +957,15 @@
         <p class="ft-lbl">Navigate</p>
         <a href="Subjects.html" class="ft-a">Subjects</a>
         <a href="Tutors.html" class="ft-a">Our Tutors</a>
-        <a href="JJ Tutorial Landing Page.html#book-section" class="ft-a">About Us</a>
-        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="ft-a">Contact</a>
+        <a href="JJ Tutorial Landing Page.html#story" class="ft-a">About Us</a>
+        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="ft-a">Contact</a>
       </div>
       <div>
         <p class="ft-lbl">Contact</p>
-        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="ft-a">WhatsApp Us</a>
+        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="ft-a">WhatsApp Us</a>
         <p class="ft-lbl" style="margin-top:18px;">Follow</p>
-        <a href="#" class="ft-a">Instagram</a>
-        <a href="#" class="ft-a">LinkedIn</a>
+        <span class="ft-a">Instagram</span>
+        <span class="ft-a">LinkedIn</span>
       </div>
     </div>
     <div class="ft-bot">
@@ -804,5 +974,6 @@
     </div>
   </footer>
 
+  <script src="public/js/site-interactions.js?v=20260530-1"></script>
 </body>
 </html>

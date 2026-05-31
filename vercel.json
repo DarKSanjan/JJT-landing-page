@@ -10,7 +10,9 @@
           "Tutors.html",
           "Subjects.html",
           "jjtutorial_logo.jpg",
-          "public/**"
+          "public/**",
+          "robots.txt",
+          "sitemap.xml"
         ]
       }
     }

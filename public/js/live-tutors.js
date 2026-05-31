@@ -22,7 +22,7 @@
     return `
       <article class="tutor" data-live-tutor-id="${escapeHtml(tutor.id)}">
         <div class="tutor-portrait ${escapeHtml(tutor.portraitClass || 'pt-1')}${imageUrl ? ' has-photo' : ''}">
-          ${imageUrl ? `<img class="tutor-photo" src="${escapeHtml(imageUrl)}" alt="">` : ''}
+          ${imageUrl ? `<img class="tutor-photo" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(tutor.name || 'JJ Tutorial tutor')}" loading="lazy" decoding="async">` : ''}
           <span class="tutor-tag">${escapeHtml(tutor.tag || 'Tutor')}</span>
           ${initials}
         </div>
@@ -52,7 +52,7 @@
     const subline = [lessonText, subjectsText].filter(Boolean).join(' · ');
     const imageUrl = safeImageUrl(tutor.imageUrl);
     const avatar = imageUrl
-      ? `<div class="tc-av tc-av-photo"><img src="${escapeHtml(imageUrl)}" alt=""></div>`
+      ? `<div class="tc-av tc-av-photo"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(tutor.name || 'JJ Tutorial tutor')}" loading="lazy" decoding="async"></div>`
       : `<div class="tc-av" style="background:linear-gradient(135deg,${backgrounds[index % backgrounds.length]});">${escapeHtml(tutor.initials || 'JT')}</div>`;
 
     return `
@@ -89,9 +89,21 @@
     return String(tutor.name || '').toLowerCase() === 'junior suwarno';
   }
 
+  function isBryanKhoo(tutor) {
+    return String(tutor.name || '').toLowerCase() === 'bryan khoo';
+  }
+
+  function selectSecondFounder(tutors) {
+    return tutors.find((tutor) => isBryanKhoo(tutor))
+      || tutors.find((tutor) => tutor.tag === 'Co-Founder' && !isJuniorSuwarno(tutor));
+  }
+
   function featuredQuote(tutor) {
     if (isJuniorSuwarno(tutor)) {
       return 'From MOE classrooms to the JJT floor, Junior turns messy gaps into clear, repeatable breakthroughs — part teacher, part diagnostician, part calm in the exam storm.';
+    }
+    if (isBryanKhoo(tutor)) {
+      return 'Bryan builds the scaffolding behind every grade jump — turning intimidating Physics and Math into clean mental models students can actually carry into the exam hall.';
     }
     return 'Students move faster when the tutor slows down enough to diagnose the real gap first.';
   }
@@ -100,14 +112,16 @@
     if (isJuniorSuwarno(tutor)) {
       return "Active since 2021, Junior anchors JJT's teaching culture: precise Math diagnosis, sharp Chinese coaching, and the kind of patient follow-through that keeps students moving after confidence has cracked.";
     }
+    if (isBryanKhoo(tutor)) {
+      return 'Active since 2021, Bryan pairs rigorous problem-solving with a calm, structured teaching style. He obsesses over the "why" behind each method, so students stop memorising and start understanding.';
+    }
     return tutor.bio || 'JJ Tutorial educator.';
   }
 
-  function featuredTutorMarkup(tutor) {
-    const subjects = Array.isArray(tutor.subjects) ? tutor.subjects : [];
+  function featPortrait(tutor) {
     const imageUrl = safeImageUrl(tutor.imageUrl);
     const portraitBody = imageUrl
-      ? `<img class="feat-photo" src="${escapeHtml(imageUrl)}" alt="">`
+      ? `<img class="feat-photo" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(tutor.name || 'JJ Tutorial tutor')}" loading="lazy" decoding="async">`
       : `<span class="feat-mono">${escapeHtml(tutor.initials || 'JT')}</span>`;
     const activeSince = tutor.activeSinceYear ? `Since ${escapeHtml(tutor.activeSinceYear)}` : escapeHtml(tutor.teaching || 'Available');
 
@@ -120,6 +134,14 @@
           <span>${escapeHtml(institutionLabel(tutor))}</span>
         </div>
       </div>
+    `;
+  }
+
+  function featInfo(tutor) {
+    const subjects = Array.isArray(tutor.subjects) ? tutor.subjects : [];
+    const activeSince = tutor.activeSinceYear ? `Since ${escapeHtml(tutor.activeSinceYear)}` : escapeHtml(tutor.teaching || 'Available');
+
+    return `
       <div>
         <p class="feat-eyebrow">Founder Spotlight</p>
         <h2 class="feat-name">${escapeHtml(tutor.name || 'JJ Tutor')}</h2>
@@ -144,6 +166,14 @@
         </div>
       </div>
     `;
+  }
+
+  function featuredTutorMarkup(tutor) {
+    return featPortrait(tutor) + featInfo(tutor);
+  }
+
+  function featuredTutorMarkupMirror(tutor) {
+    return featInfo(tutor) + featPortrait(tutor);
   }
 
   const ONES = ['zero','one','two','three','four','five','six','seven','eight','nine',
@@ -183,6 +213,16 @@
 
     document.querySelectorAll('[data-live-featured-tutor]').forEach((element) => {
       element.innerHTML = featuredTutorMarkup(featuredTutor);
+    });
+  }
+
+  function updateSecondFounder(tutors) {
+    const featuredTutor = selectFeaturedTutor(tutors);
+    const secondFounder = selectSecondFounder(tutors);
+    if (!secondFounder || (featuredTutor && secondFounder.id === featuredTutor.id)) return;
+
+    document.querySelectorAll('[data-live-featured-tutor-2]').forEach((element) => {
+      element.innerHTML = featuredTutorMarkupMirror(secondFounder);
     });
   }
 
@@ -258,6 +298,7 @@
       updateTutorCounts(tutors.length);
       updateTutorHighlights(tutors);
       updateFeaturedTutor(tutors);
+      updateSecondFounder(tutors);
       if (gridEl) initPagination(Array.from(gridEl.querySelectorAll('.tutor')));
     } catch (error) {
       console.warn('Live tutor data unavailable; using static fallback.', error);

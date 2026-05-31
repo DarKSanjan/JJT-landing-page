@@ -179,11 +179,18 @@ function estimatedLessonCountFor(document) {
   return Math.max(lessonCount, Math.round(estimate / 10) * 10);
 }
 
-const SENIOR_FOUNDERS = ['junior suwarno', 'bryan khoo'];
+const FOUNDER_LESSON_LABELS = new Map([
+  ['junior suwarno', '650+ lessons taught'],
+  ['bryan khoo', '500+ lessons taught']
+]);
 
 function lessonLabelFor(estimatedLessonCount, lessonCount, name) {
-  if (SENIOR_FOUNDERS.includes(String(name || '').toLowerCase())) return '500+ lessons taught';
-  if (lessonCount > 0) return `${lessonCount} lessons taught`;
+  const founderLabel = FOUNDER_LESSON_LABELS.get(String(name || '').toLowerCase());
+  if (founderLabel) return founderLabel;
+  const estimatedLessons = Number(estimatedLessonCount);
+  if (Number.isFinite(estimatedLessons) && estimatedLessons > 0) return `${estimatedLessons}+ lessons taught`;
+  const loggedLessons = Number(lessonCount);
+  if (Number.isFinite(loggedLessons) && loggedLessons > 0) return `${loggedLessons} lessons taught`;
   return 'Lesson data pending';
 }
 

@@ -3,8 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JJ Tutorial Singapore</title>
+  <title>JJ Tutorial Singapore · PSLE, O-Level, A-Level &amp; IB Tuition</title>
+  <meta name="description" content="JJ Tutorial Singapore offers human tutor matching and specialist tuition for PSLE, O-Level, A-Level, IGCSE and IB students.">
+  <link rel="canonical" href="https://jjtlandingpage.vercel.app/">
+  <meta property="og:title" content="JJ Tutorial Singapore">
+  <meta property="og:description" content="Specialist Singapore tuition built around real tutors, careful matching and parent-facing care.">
+  <meta property="og:url" content="https://jjtlandingpage.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jjtlandingpage.vercel.app/jjtutorial_logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JJ Tutorial Singapore">
+  <meta name="twitter:description" content="PSLE, O-Level, A-Level, IGCSE and IB tuition with vetted Singapore tutors.">
+  <meta name="twitter:image" content="https://jjtlandingpage.vercel.app/jjtutorial_logo.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "JJ Tutorial Singapore",
+    "url": "https://jjtlandingpage.vercel.app/",
+    "logo": "https://jjtlandingpage.vercel.app/jjtutorial_logo.jpg",
+    "areaServed": "Singapore",
+    "sameAs": [],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+65 9862 4677",
+      "contactType": "customer service",
+      "availableLanguage": ["English", "Chinese"]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "JJ Tutorial Singapore",
+    "url": "https://jjtlandingpage.vercel.app/"
+  }
+  </script>
 
+  <link rel="icon" href="/jjtutorial_logo.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -215,6 +252,165 @@
     .scroll-cue-txt {
       font-size: 8px; letter-spacing: 0.36em; text-transform: uppercase;
       color: rgba(203,167,99,0.28);
+    }
+
+    /* ── PROOF + FINDER SECTIONS ───────────────────── */
+    .hero-proof,
+    .quick-match,
+    .mobile-story,
+    .trust-proof {
+      background: var(--cream);
+      padding: clamp(52px,7vw,90px) clamp(28px,7vw,96px);
+    }
+    .hero-proof { border-bottom: 1px solid rgba(137,60,59,0.08); }
+    .hero-proof-grid {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(137,60,59,0.12);
+      border: 1px solid rgba(137,60,59,0.12);
+    }
+    .proof-card {
+      background: var(--cream);
+      padding: clamp(24px,3vw,38px);
+      min-height: 132px;
+    }
+    .proof-value {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px,4vw,54px);
+      font-weight: 900;
+      color: var(--maroon);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .proof-label {
+      display: block;
+      margin-top: 12px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.48);
+    }
+    .quick-match { background: #f8f2e8; }
+    .finder-card {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--cream);
+      border: 1px solid rgba(137,60,59,0.12);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(28px,5vw,68px);
+      padding: clamp(30px,5vw,58px);
+      box-shadow: 0 24px 70px rgba(76,14,14,0.08);
+    }
+    .finder-copy h2,
+    .story-card h3,
+    .trust-item h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+    .finder-copy h2 {
+      font-size: clamp(32px,4vw,56px);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .finder-copy p,
+    .story-card p,
+    .trust-item p {
+      font-size: 13px;
+      line-height: 1.78;
+      color: rgba(26,26,26,0.56);
+    }
+    .finder-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-content: start;
+    }
+    .finder-fields label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--maroon);
+    }
+    .finder-fields select {
+      width: 100%;
+      border: 1px solid rgba(137,60,59,0.16);
+      background: #fffaf2;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      padding: 14px 13px;
+    }
+    .finder-status {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: rgba(26,26,26,0.52);
+      min-height: 22px;
+    }
+    .finder-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .finder-actions a {
+      text-decoration: none;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      border: 1px solid rgba(137,60,59,0.18);
+      color: var(--maroon);
+    }
+    .finder-actions a:last-child {
+      background: var(--maroon);
+      color: var(--cream);
+      border-color: var(--maroon);
+    }
+    .mobile-story {
+      display: none;
+      background: #120707;
+    }
+    .story-grid,
+    .trust-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .story-card,
+    .trust-item {
+      border: 1px solid rgba(137,60,59,0.12);
+      padding: clamp(24px,3vw,38px);
+      background: var(--cream);
+    }
+    .story-card h3,
+    .trust-item h3 {
+      font-size: clamp(24px,2.6vw,34px);
+      margin-bottom: 12px;
+    }
+    .story-card h3 { color: var(--gold); }
+    .story-card {
+      background: rgba(245,239,227,0.04);
+      border-color: rgba(203,167,99,0.12);
+    }
+    .story-card p { color: rgba(245,239,227,0.5); }
+    .trust-proof {
+      background: #f8f2e8;
+      border-top: 1px solid rgba(137,60,59,0.08);
     }
 
     /* ── BOOK SECTION ───────────────────────────────── */
@@ -637,6 +833,12 @@
     }
     .rbtn-g:hover { color: rgba(245,239,227,0.68); }
     @media (max-width: 880px) {
+      .hero-proof-grid,
+      .finder-card,
+      .story-grid,
+      .trust-grid { grid-template-columns: 1fr; }
+      .finder-fields { grid-template-columns: 1fr; }
+      .mobile-story { display: block; }
       .ready-content { grid-template-columns: 1fr; gap: 56px 0; }
       .ready-right { border-left: none; border-top: 1px solid rgba(203,167,99,0.12); padding-left: 0; padding-top: 32px; }
       .ready-step { width: 100%; max-width: none; }
@@ -670,18 +872,22 @@
     .ft-copy { font-size:10px;color:rgba(245,239,227,.17); }
     .ft-langs { font-size:13px;letter-spacing:.15em;color:rgba(245,239,227,.09); }
   </style>
+  <link rel="stylesheet" href="public/css/site-shared.css?v=20260530-1">
 </head>
 <body>
 
   <!-- ═══════ NAV ══════════════════════════════════ -->
-  <nav class="nav" id="siteNav">
+  <nav class="nav" id="siteNav" data-site-nav aria-label="Primary navigation">
     <div class="nav-bg"></div>
-    <img src="jjtutorial_logo.jpg" alt="JJT" class="nav-logo">
-    <div class="nav-links">
+    <a href="/" aria-label="JJ Tutorial Singapore home">
+      <img src="jjtutorial_logo.jpg" alt="JJ Tutorial Singapore" class="nav-logo">
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="siteNavLinks" data-menu-toggle>Menu</button>
+    <div class="nav-links" id="siteNavLinks" data-menu-panel>
       <a href="Subjects.html">Subjects</a>
       <a href="Tutors.html">Our Tutors</a>
-      <a href="#book-section">About</a>
-      <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="nav-enrol">Enrol →</a>
+      <a href="#story">About</a>
+      <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="nav-enrol">Enrol →</a>
     </div>
   </nav>
 
@@ -705,8 +911,8 @@
           not an app, not an algorithm.
         </p>
         <div class="hero-btns">
-          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="btn-p">Enrol via WhatsApp →</a>
-          <a href="#book-section" class="btn-g">Explore our story ↓</a>
+          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="btn-p">Enrol via WhatsApp →</a>
+          <a href="#story" class="btn-g">Explore our story ↓</a>
         </div>
       </div>
 
@@ -731,6 +937,75 @@
       <span class="scroll-cue-txt">scroll</span>
     </div>
   </section>
+
+  <section class="hero-proof" aria-label="JJ Tutorial proof points">
+    <div class="hero-proof-grid">
+      <div class="proof-card">
+        <span class="proof-value" data-tutor-count>22+</span>
+        <span class="proof-label">Active Tutors</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">650+</span>
+        <span class="proof-label">Founder Lessons</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">6wk</span>
+        <span class="proof-label">Probation Period</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">100%</span>
+        <span class="proof-label">Graduate Educators</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-match" id="quick-match" aria-label="Find your JJ Tutorial match">
+    <div class="finder-card" data-subject-finder>
+      <div class="finder-copy">
+        <h2>Find your tutor fit.</h2>
+        <p>Choose level and subject. We will point you to relevant subjects, tutor profiles, and a prefilled WhatsApp message.</p>
+      </div>
+      <div class="finder-fields">
+        <div class="finder-field">
+          <label for="finderLevelHome">Level</label>
+          <select id="finderLevelHome" name="level">
+            <option value="">Select level</option>
+            <option>PSLE</option>
+            <option>O-Level</option>
+            <option>A-Level H2</option>
+            <option>IGCSE</option>
+            <option>IB HL</option>
+          </select>
+        </div>
+        <div class="finder-field">
+          <label for="finderSubjectHome">Subject</label>
+          <select id="finderSubjectHome" name="subject">
+            <option value="">Select subject</option>
+            <option>English</option>
+            <option>English Literature</option>
+            <option>Chinese · 华文</option>
+            <option>Chemistry</option>
+            <option>Biology</option>
+            <option>Physics</option>
+            <option>Mathematics</option>
+            <option>Computer Science</option>
+            <option>Geography</option>
+            <option>History</option>
+            <option>Economics</option>
+            <option>Art &amp; Design</option>
+          </select>
+        </div>
+        <p class="finder-status" data-finder-status>Choose level and subject to prefill your WhatsApp message.</p>
+        <div class="finder-actions">
+          <a href="Subjects.html" data-finder-subject-link>View subjects</a>
+          <a href="Tutors.html" data-finder-tutor-link>Meet tutors</a>
+          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" data-finder-whatsapp-link>WhatsApp match</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="story" class="story-anchor" aria-hidden="true"></div>
 
   <!-- ═══════ BOOK SECTION ══════════════════════════ -->
   <div id="book-section">
@@ -774,7 +1049,7 @@
                 <p style="font-size:clamp(10px,1vw,12.5px);color:#777;line-height:1.8;max-width:255px;margin-bottom:clamp(16px,2.2vw,26px);">
                   Online or in-person — we're here for you. Message us on WhatsApp to find your tutor and get started this week.
                 </p>
-                <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="pg-btn">Enrol via WhatsApp →</a>
+                <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="pg-btn">Enrol via WhatsApp →</a>
                 <p style="font-size:8px;color:#c0b8a8;margin-top:16px;letter-spacing:.06em;">Or scroll down to explore more ↓</p>
               </div>
               <div class="pg-ft">
@@ -901,7 +1176,7 @@
                   Singapore's tuition centre built around educators who genuinely care. Not an app, not an algorithm — real tutors with empathy and expertise.
                 </p>
                 <div class="pg-row">
-                  <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="pg-btn">Begin Your Journey</a>
+                  <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="pg-btn">Begin Your Journey</a>
                   <a href="Tutors.html" class="pg-lnk">Meet Tutors →</a>
                 </div>
               </div>
@@ -988,6 +1263,40 @@
     <span class="book-hint" aria-hidden="true">scroll to turn pages</span>
   </div><!-- /#book-section -->
 
+  <section class="mobile-story" id="mobile-story" aria-label="JJ Tutorial story">
+    <div class="story-grid">
+      <article class="story-card">
+        <h3>Diagnose</h3>
+        <p>We start by understanding goals, gaps, learning habits, and family priorities.</p>
+      </article>
+      <article class="story-card">
+        <h3>Match</h3>
+        <p>We pair each learner by level, subject need, and tutor personality fit.</p>
+      </article>
+      <article class="story-card">
+        <h3>Teach</h3>
+        <p>Lessons stay structured, warm, and accountable through founder-led standards.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="trust-proof" id="trust-proof" aria-label="Why families trust JJ Tutorial">
+    <div class="trust-grid">
+      <article class="trust-item">
+        <h3>Interview, teaching demo, probation.</h3>
+        <p>Every tutor passes founder review, a teaching demo, and a six-week probation period.</p>
+      </article>
+      <article class="trust-item">
+        <h3>Matched by level, subject, and personality.</h3>
+        <p>Students are matched by level, subject, and personality — not availability alone.</p>
+      </article>
+      <article class="trust-item">
+        <h3>Founder-led teaching culture.</h3>
+        <p>Our team shares resources, feedback, and teaching standards shaped by founder lessons.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- ═══════ READY ════════════════════════════════ -->
   <section class="ready" id="ready">
     <div class="ready-bg"></div>
@@ -1007,7 +1316,7 @@
           real results. Your first lesson is one message away.
         </p>
         <div class="ready-btns">
-          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="rbtn-p">Enrol via WhatsApp →</a>
+          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="rbtn-p">Enrol via WhatsApp →</a>
           <a href="Subjects.html" class="rbtn-g">Browse subjects ↗</a>
         </div>
       </div>
@@ -1049,15 +1358,15 @@
         <p class="ft-lbl">Navigate</p>
         <a href="Subjects.html" class="ft-a">Subjects</a>
         <a href="Tutors.html" class="ft-a">Our Tutors</a>
-        <a href="#book-section" class="ft-a">About Us</a>
-        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="ft-a">Contact</a>
+        <a href="#story" class="ft-a">About Us</a>
+        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="ft-a">Contact</a>
       </div>
       <div>
         <p class="ft-lbl">Contact</p>
-        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" class="ft-a">WhatsApp Us</a>
+        <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" class="ft-a">WhatsApp Us</a>
         <p class="ft-lbl" style="margin-top:18px;">Follow</p>
-        <a href="#" class="ft-a">Instagram</a>
-        <a href="#" class="ft-a">LinkedIn</a>
+        <span class="ft-a">Instagram</span>
+        <span class="ft-a">LinkedIn</span>
       </div>
     </div>
     <div class="ft-bot">
@@ -1066,17 +1375,24 @@
     </div>
   </footer>
 
+  <script src="public/js/site-interactions.js?v=20260530-1"></script>
   <script src="public/js/live-tutors.js?v=20260529-4"></script>
   <script>
     // ── Cycling headline word ──────────────────────
     (function() {
       const words        = ['Potential', 'Abilities', 'Futures', 'Confidence', 'Results'];
       const el           = document.getElementById('cycleWord');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let wordIdx        = 0;
       const TYPE_SPEED   = 68;
       const DELETE_SPEED = 42;
       const PAUSE_AFTER  = 2400;
       const PAUSE_BEFORE = 320;
+
+      if (reduceMotion) {
+        el.textContent = words[0];
+        return;
+      }
 
       function typeWord(word, cb) {
         el.classList.remove('idle'); el.classList.add('typing');
@@ -1110,18 +1426,29 @@
       setTimeout(cycle, PAUSE_AFTER);
     })();
 
-    gsap.registerPlugin(ScrollTrigger);
+    const canAnimateBook = window.matchMedia('(min-width: 881px)').matches
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      && window.gsap
+      && window.ScrollTrigger;
 
-    // Init book after a short delay so layout is fully painted
-    setTimeout(initBook, 150);
+    if (canAnimateBook) {
+      gsap.registerPlugin(ScrollTrigger);
+      setTimeout(initBook, 150);
+    }
 
     // ── Nav ───────────────────────────────────────
-    ScrollTrigger.create({
-      trigger: '#hero',
-      start: 'bottom 80%',
-      onEnter:     () => document.getElementById('siteNav').classList.add('scrolled'),
-      onLeaveBack: () => document.getElementById('siteNav').classList.remove('scrolled'),
-    });
+    if (canAnimateBook) {
+      ScrollTrigger.create({
+        trigger: '#hero',
+        start: 'bottom 80%',
+        onEnter:     () => document.getElementById('siteNav').classList.add('scrolled'),
+        onLeaveBack: () => document.getElementById('siteNav').classList.remove('scrolled'),
+      });
+    } else {
+      window.addEventListener('scroll', () => {
+        document.getElementById('siteNav').classList.toggle('scrolled', window.scrollY > 24);
+      }, { passive: true });
+    }
 
     function initBook() {
 
