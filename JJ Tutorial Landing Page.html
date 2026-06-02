@@ -872,9 +872,9 @@
     .ft-copy { font-size:10px;color:rgba(245,239,227,.17); }
     .ft-langs { font-size:13px;letter-spacing:.15em;color:rgba(245,239,227,.09); }
   </style>
-  <link rel="stylesheet" href="public/css/site-shared.css?v=20260530-1">
+  <link rel="stylesheet" href="public/css/site-shared.css?v=20260602-1">
 </head>
-<body>
+<body class="home-page">
 
   <!-- ═══════ NAV ══════════════════════════════════ -->
   <nav class="nav" id="siteNav" data-site-nav aria-label="Primary navigation">
@@ -939,67 +939,90 @@
   </section>
 
   <section class="hero-proof" aria-label="JJ Tutorial proof points">
-    <div class="hero-proof-grid">
-      <div class="proof-card">
-        <span class="proof-value" data-tutor-count>22+</span>
-        <span class="proof-label">Active Tutors</span>
+    <div class="hero-proof-inner">
+      <div class="proof-intro">
+        <p class="proof-kicker">Evidence, not promises</p>
+        <h2 class="proof-title">Small team. High standards.</h2>
+        <p class="proof-copy">Every number here points back to people we know, train, and stand behind.</p>
       </div>
-      <div class="proof-card">
-        <span class="proof-value">650+</span>
-        <span class="proof-label">Founder Lessons</span>
-      </div>
-      <div class="proof-card">
-        <span class="proof-value">6wk</span>
-        <span class="proof-label">Probation Period</span>
-      </div>
-      <div class="proof-card">
-        <span class="proof-value">100%</span>
-        <span class="proof-label">Graduate Educators</span>
+      <div class="hero-proof-grid">
+        <article class="proof-card">
+          <span class="proof-value" data-tutor-count>22+</span>
+          <span class="proof-label">Active Tutors</span>
+          <p>Subject specialists across PSLE, O-Level, A-Level, IB and IGCSE tracks.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-value">650+</span>
+          <span class="proof-label">Founder Lessons</span>
+          <p>Teaching standards shaped directly by lessons taught, reviewed, and refined.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-value">6wk</span>
+          <span class="proof-label">Probation Period</span>
+          <p>New educators are observed before they become part of the long-term team.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-value">100%</span>
+          <span class="proof-label">Graduate Educators</span>
+          <p>Every tutor is vetted for credentials, clarity, and the ability to care.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="quick-match" id="quick-match" aria-label="Find your JJ Tutorial match">
-    <div class="finder-card" data-subject-finder>
+    <div class="finder-card concierge-card" data-subject-finder>
       <div class="finder-copy">
-        <h2>Find your tutor fit.</h2>
-        <p>Choose level and subject. We will point you to relevant subjects, tutor profiles, and a prefilled WhatsApp message.</p>
+        <p class="finder-kicker">Concierge Match</p>
+        <h2>Tell us what your child needs.</h2>
+        <p>Choose a level and subject. We will route you to the right subject page, relevant tutor profiles, and a WhatsApp message that already explains the request.</p>
+        <div class="finder-note" aria-label="JJ Tutorial matching standards">
+          <span>Founder-led match</span>
+          <span>Subject-specific tutor</span>
+          <span>Online or in-person</span>
+        </div>
       </div>
-      <div class="finder-fields">
-        <div class="finder-field">
-          <label for="finderLevelHome">Level</label>
-          <select id="finderLevelHome" name="level">
-            <option value="">Select level</option>
-            <option>PSLE</option>
-            <option>O-Level</option>
-            <option>A-Level H2</option>
-            <option>IGCSE</option>
-            <option>IB HL</option>
-          </select>
+      <div class="finder-panel">
+        <div class="finder-panel-head">
+          <span>Quick intake</span>
+          <strong>2 fields</strong>
         </div>
-        <div class="finder-field">
-          <label for="finderSubjectHome">Subject</label>
-          <select id="finderSubjectHome" name="subject">
-            <option value="">Select subject</option>
-            <option>English</option>
-            <option>English Literature</option>
-            <option>Chinese · 华文</option>
-            <option>Chemistry</option>
-            <option>Biology</option>
-            <option>Physics</option>
-            <option>Mathematics</option>
-            <option>Computer Science</option>
-            <option>Geography</option>
-            <option>History</option>
-            <option>Economics</option>
-            <option>Art &amp; Design</option>
-          </select>
-        </div>
-        <p class="finder-status" data-finder-status>Choose level and subject to prefill your WhatsApp message.</p>
-        <div class="finder-actions">
-          <a href="Subjects.html" data-finder-subject-link>View subjects</a>
-          <a href="Tutors.html" data-finder-tutor-link>Meet tutors</a>
-          <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" data-finder-whatsapp-link>WhatsApp match</a>
+        <div class="finder-fields">
+          <div class="finder-field">
+            <label for="finderLevelHome">Level</label>
+            <select id="finderLevelHome" name="level">
+              <option value="">Select level</option>
+              <option>PSLE</option>
+              <option>O-Level</option>
+              <option>A-Level H2</option>
+              <option>IGCSE</option>
+              <option>IB HL</option>
+            </select>
+          </div>
+          <div class="finder-field">
+            <label for="finderSubjectHome">Subject</label>
+            <select id="finderSubjectHome" name="subject">
+              <option value="">Select subject</option>
+              <option>English</option>
+              <option>English Literature</option>
+              <option>Chinese · 华文</option>
+              <option>Chemistry</option>
+              <option>Biology</option>
+              <option>Physics</option>
+              <option>Mathematics</option>
+              <option>Computer Science</option>
+              <option>Geography</option>
+              <option>History</option>
+              <option>Economics</option>
+              <option>Art &amp; Design</option>
+            </select>
+          </div>
+          <p class="finder-status" data-finder-status>Choose level and subject to prefill your WhatsApp message.</p>
+          <div class="finder-actions">
+            <a href="Subjects.html" data-finder-subject-link>View subjects</a>
+            <a href="Tutors.html" data-finder-tutor-link>Meet tutors</a>
+            <a href="https://wa.me/6598624677?text=Hi%20JJ%20Tutorial%2C%20I%20would%20like%20to%20enrol.%20Could%20you%20help%20me%20get%20started%3F" target="_blank" rel="noopener" data-finder-whatsapp-link>WhatsApp match</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1263,37 +1286,66 @@
     <span class="book-hint" aria-hidden="true">scroll to turn pages</span>
   </div><!-- /#book-section -->
 
-  <section class="mobile-story" id="mobile-story" aria-label="JJ Tutorial story">
-    <div class="story-grid">
-      <article class="story-card">
-        <h3>Diagnose</h3>
-        <p>We start by understanding goals, gaps, learning habits, and family priorities.</p>
-      </article>
-      <article class="story-card">
-        <h3>Match</h3>
-        <p>We pair each learner by level, subject need, and tutor personality fit.</p>
-      </article>
-      <article class="story-card">
-        <h3>Teach</h3>
-        <p>Lessons stay structured, warm, and accountable through founder-led standards.</p>
-      </article>
+  <section class="mobile-story care-path" id="mobile-story" aria-label="JJ Tutorial story">
+    <div class="care-path-inner">
+      <p class="care-kicker">Care Path</p>
+      <h2>How we move from first message to first lesson.</h2>
+      <div class="story-grid care-steps">
+        <article class="story-card care-step">
+          <span class="care-step-n">01</span>
+          <div>
+            <h3>Diagnose</h3>
+            <p>We start with goals, gaps, learning habits, and family priorities.</p>
+          </div>
+        </article>
+        <article class="story-card care-step">
+          <span class="care-step-n">02</span>
+          <div>
+            <h3>Match</h3>
+            <p>Each learner is paired by level, subject need, and tutor personality fit.</p>
+          </div>
+        </article>
+        <article class="story-card care-step">
+          <span class="care-step-n">03</span>
+          <div>
+            <h3>Teach</h3>
+            <p>Lessons stay structured, warm, and accountable through founder-led standards.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="trust-proof" id="trust-proof" aria-label="Why families trust JJ Tutorial">
-    <div class="trust-grid">
-      <article class="trust-item">
-        <h3>Interview, teaching demo, probation.</h3>
-        <p>Every tutor passes founder review, a teaching demo, and a six-week probation period.</p>
-      </article>
-      <article class="trust-item">
-        <h3>Matched by level, subject, and personality.</h3>
-        <p>Students are matched by level, subject, and personality — not availability alone.</p>
-      </article>
-      <article class="trust-item">
-        <h3>Founder-led teaching culture.</h3>
-        <p>Our team shares resources, feedback, and teaching standards shaped by founder lessons.</p>
-      </article>
+  <section class="trust-proof founder-standards" id="trust-proof" aria-label="Why families trust JJ Tutorial">
+    <div class="trust-grid founder-grid">
+      <div class="trust-copy">
+        <p class="trust-kicker">Founder Standards</p>
+        <h2>Care is a system, not a slogan.</h2>
+        <p>Families do not need more options. They need the right educator, clear standards, and someone accountable for both.</p>
+      </div>
+      <div class="standard-list">
+        <article class="trust-item standard-row">
+          <span class="standard-n">01</span>
+          <div>
+            <h3>Vetting before teaching.</h3>
+            <p>Every tutor passes founder review, a teaching demo, and a six-week probation period.</p>
+          </div>
+        </article>
+        <article class="trust-item standard-row">
+          <span class="standard-n">02</span>
+          <div>
+            <h3>Matched by fit, not availability.</h3>
+            <p>Students are matched by level, subject, goals, and personality — never by empty slots alone.</p>
+          </div>
+        </article>
+        <article class="trust-item standard-row">
+          <span class="standard-n">03</span>
+          <div>
+            <h3>Teaching culture stays founder-led.</h3>
+            <p>Our team shares resources, feedback, and standards shaped by lessons we have taught ourselves.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
